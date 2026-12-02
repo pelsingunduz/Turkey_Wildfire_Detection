@@ -76,7 +76,8 @@ def test_region_report_for_active_grid(active_grid_id):
     assert report['next_day_hotspot_forecast'] is None or report['next_day_hotspot_forecast'] >= 0
     if report['anomaly'] is not None:
         assert isinstance(report['anomaly']['is_anomaly'], bool)
-    assert pd.Timestamp(report['target_date']) == pd.Timestamp(report['data_end_date']) + pd.Timedelta(days=1)
+    tomorrow = inference.today_in_turkey() + pd.Timedelta(days=1)
+    assert report['target_date'] == str(tomorrow.date())
 
 
 def test_region_report_is_json_serializable(active_grid_id):
