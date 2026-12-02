@@ -312,6 +312,14 @@ def get_top_risk_regions(n=10, fetch_weather=True, province=None):
     bölgenin ayrıntısı için get_region_report kullanılmalı."""
     features, target_date = build_all_occurrence_features(fetch_weather=fetch_weather)
     X = features[OCCURRENCE_FEATURES].astype(float)
+    # Hücrelerin bir kısmı hava durumuyla, bir kısmı hava durumu olmadan
+    # puanlanırsa sıralama gerçek riske değil hangi API isteğinin başarılı
+    # olduğuna bağlı olur. Adil karşılaştırma için bu durumda hepsini hava
+    # durumu olmadan puanlıyoruz (weather_used alanı da hepsinde False olur).
+    has_weather = ~X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1)
+    if has_weather.any() and not has_weather.all():
+        X[WEATHER_FEATURE_COLUMNS] = np.nan
+
     features['fire_probability'] = _load_models()['occurrence'].predict_proba(X)[:, 1]
     features['weather_used'] = ~X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1)
 

@@ -264,22 +264,26 @@ def fetch_forecast_weather_batch(coords, target_date, batch_size=100):
     results = [None] * len(coords)
     for start in range(0, len(coords), batch_size):
         chunk = coords[start:start + batch_size]
-        try:
-            response = requests.get(
-                "https://api.open-meteo.com/v1/forecast",
-                params={
-                    "latitude": ",".join(str(round(lat, 4)) for lat, _ in chunk),
-                    "longitude": ",".join(str(round(lon, 4)) for _, lon in chunk),
-                    "daily": "temperature_2m_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant",
-                    "timezone": "Europe/Istanbul",
-                    "forecast_days": 3,
-                },
-                timeout=30,
-            )
-            if response.status_code != 200:
-                continue
-            payload = response.json()
-        except requests.exceptions.RequestException:
+        payload = None
+        for _attempt in range(2):  # başarısız olursa bir kez daha dene
+            try:
+                response = requests.get(
+                    "https://api.open-meteo.com/v1/forecast",
+                    params={
+                        "latitude": ",".join(str(round(lat, 4)) for lat, _ in chunk),
+                        "longitude": ",".join(str(round(lon, 4)) for _, lon in chunk),
+                        "daily": "temperature_2m_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant",
+                        "timezone": "Europe/Istanbul",
+                        "forecast_days": 3,
+                    },
+                    timeout=30,
+                )
+                if response.status_code == 200:
+                    payload = response.json()
+                    break
+            except requests.exceptions.RequestException:
+                pass
+        if payload is None:
             continue
         # Tek konum gönderilirse API liste yerine tek nesne döndürüyor
         if isinstance(payload, dict):

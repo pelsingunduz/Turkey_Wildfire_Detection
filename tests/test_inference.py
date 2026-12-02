@@ -132,3 +132,17 @@ def test_top_risk_regions_matches_region_report():
 def test_top_risk_regions_province_filter():
     top = inference.get_top_risk_regions(n=3, fetch_weather=False, province="antalya")
     assert top and all(r['province'] == 'Antalya' for r in top)
+
+def test_partial_weather_is_dropped_for_fair_ranking(monkeypatch):
+    """Hava durumu hücrelerin sadece yarısında gelirse, sıralama tamamen
+    hava durumsuz sıralamayla aynı olmalı (yarı yarıya karışık değil)."""
+    def half_weather(coords, target_date):
+        sample = {'temp_max': 30.0, 'precip_sum': 0.0, 'wind_speed_max': 20.0, 'wind_direction_dominant': 180.0}
+        return [sample if i < len(coords) // 2 else None for i in range(len(coords))]
+
+    monkeypatch.setattr(inference, "fetch_forecast_weather_batch", half_weather)
+    top = inference.get_top_risk_regions(n=20)
+    assert not any(r['weather_used'] for r in top)
+
+    expected = inference.get_top_risk_regions(n=20, fetch_weather=False)
+    assert [r['grid_id'] for r in top] == [r['grid_id'] for r in expected]
