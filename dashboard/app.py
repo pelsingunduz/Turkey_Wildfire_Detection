@@ -16,7 +16,8 @@ from openai import OpenAI
 
 load_dotenv()
 STALE_DATA_DAYS = 3  # son tespit bundan eskiyse veri akışı uyarısı gösterilir
-
+# Model adı ortam değişkeninden okunur (.env ya da Streamlit Secrets).
+# OpenAI eski modelleri kaldırdığında kodu değiştirmeden güncellenebilsin diye.
 # Streamlit Cloud'da .env dosyası yok -- key'ler yerine "Secrets" mekanizması
 # kullanılıyor (st.secrets). Yerelde .env'den zaten okunuyor; bulutta da
 # aynı os.environ üzerinden erişilebilmesi için buraya köprülüyoruz.
@@ -25,8 +26,13 @@ STALE_DATA_DAYS = 3  # son tespit bundan eskiyse veri akışı uyarısı göster
 try:
     if "OPENAI_API_KEY" in st.secrets:
         os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
+    if "OPENAI_MODEL" in st.secrets:
+        os.environ["OPENAI_MODEL"] = st.secrets["OPENAI_MODEL"]
 except Exception:
     pass
+# Model adı ortam değişkeninden okunur (.env ya da Streamlit Secrets).
+# OpenAI eski modelleri kaldırdığında kodu değiştirmeden güncellenebilsin diye.
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
 sys.path.append(os.path.abspath('src'))
 from inference import load_grid_catalog, get_region_report, today_in_turkey # type: ignore
@@ -62,7 +68,7 @@ def generate_llm_explanation(region_name, target_date_str, probability_pct,
     )
 
     response = client.chat.completions.create(
-        model="gpt-4.1-nano",
+        model=OPENAI_MODEL,
         messages=[
             {"role": "system", "content": (
                 "Sen bir orman yangını erken uyarı sisteminde, teknik bilgisi "
@@ -75,7 +81,7 @@ def generate_llm_explanation(region_name, target_date_str, probability_pct,
             {"role": "user", "content": facts},
         ],
         max_completion_tokens=200,
-        temperature=0.4,
+        reasoning_effort="none",
     )
     content = response.choices[0].message.content
     if not content or not content.strip():
