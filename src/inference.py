@@ -57,6 +57,7 @@ DAILY_SUMMARY_PATH = "data/processed/daily_grid_summary.csv"
 LOCATION_NAMES_PATH = "data/processed/grid_location_names.csv"
 MODEL_DIR = "outputs/models"
 UNKNOWN = "Bilinmiyor"
+TIMEZONE = "Europe/Istanbul"
 
 _TR_ASCII = str.maketrans("çğıİöşüÇĞÖŞÜâîû", "cgiiosucgosuaiu")
 
@@ -150,6 +151,12 @@ def _region_info(row):
         'grid_lon': float(row['grid_lon']),
     }
 
+def today_in_turkey():
+    """Türkiye saatine göre bugünün tarihi (saat kısmı 00:00).
+
+    Sunucu UTC'de çalışabilir (GitHub Actions, Streamlit Cloud); gece 00:00-03:00
+    arasında UTC hâlâ 'dün' olur. Saat dilimini açıkça vermek bu kaymayı önler."""
+    return pd.Timestamp.now(tz=TIMEZONE).normalize().tz_localize(None)
 
 def _float_or_none(value):
     return None if value is None or pd.isna(value) else float(value)
@@ -210,6 +217,7 @@ def get_region_report(grid_id, fetch_weather=True):
         grid_id=grid_id,
         grid_lat=row['grid_lat'],
         grid_lon=row['grid_lon'],
+        as_of_date=today_in_turkey(),
         fetch_weather=fetch_weather,
     )
     # Hava durumu alınamadığında sütunlar None (object tipi) oluyor; XGBoost
@@ -310,8 +318,16 @@ def get_top_risk_regions(n=10, fetch_weather=True, province=None):
     Zamanlanmış uyarılar (n8n) ve "en riskli yerler neresi?" gibi agent
     soruları için tasarlandı. Sadece olasılık modelini çalıştırır; bir
     bölgenin ayrıntısı için get_region_report kullanılmalı."""
-    features, target_date = build_all_occurrence_features(fetch_weather=fetch_weather)
+    features, target_date = build_all_occurrence_features(as_of_date=today_in_turkey(), fetch_weather=fetch_weather)
     X = features[OCCURRENCE_FEATURES].astype(float)
+    # Hücrelerin bir kısmı hava durumuyla, bir kısmı hava durumu olmadan
+    # puanlanırsa sıralama gerçek riske değil hangi API isteğinin başarılı
+    # olduğuna bağlı olur. Adil karşılaştırma için bu durumda hepsini hava
+    # durumu olmadan puanlıyoruz (weather_used alanı da hepsinde False olur).
+    has_weather = ~X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1)
+    if has_weather.any() and not has_weather.all():
+        X[WEATHER_FEATURE_COLUMNS] = np.nan
+
     features['fire_probability'] = _load_models()['occurrence'].predict_proba(X)[:, 1]
     features['weather_used'] = ~X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1)
 

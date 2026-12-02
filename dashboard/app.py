@@ -15,7 +15,9 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
-
+STALE_DATA_DAYS = 3  # son tespit bundan eskiyse veri akışı uyarısı gösterilir
+# Model adı ortam değişkeninden okunur (.env ya da Streamlit Secrets).
+# OpenAI eski modelleri kaldırdığında kodu değiştirmeden güncellenebilsin diye.
 # Streamlit Cloud'da .env dosyası yok -- key'ler yerine "Secrets" mekanizması
 # kullanılıyor (st.secrets). Yerelde .env'den zaten okunuyor; bulutta da
 # aynı os.environ üzerinden erişilebilmesi için buraya köprülüyoruz.
@@ -24,11 +26,16 @@ load_dotenv()
 try:
     if "OPENAI_API_KEY" in st.secrets:
         os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
+    if "OPENAI_MODEL" in st.secrets:
+        os.environ["OPENAI_MODEL"] = st.secrets["OPENAI_MODEL"]
 except Exception:
     pass
+# Model adı ortam değişkeninden okunur (.env ya da Streamlit Secrets).
+# OpenAI eski modelleri kaldırdığında kodu değiştirmeden güncellenebilsin diye.
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
 sys.path.append(os.path.abspath('src'))
-from inference import load_grid_catalog, get_region_report # type: ignore
+from inference import load_grid_catalog, get_region_report, today_in_turkey # type: ignore
 from streamlit_folium import st_folium
 
 @st.cache_resource
@@ -53,14 +60,15 @@ def generate_llm_explanation(region_name, target_date_str, probability_pct,
         f"- Tahmin edilen gün: {target_date_str}\n"
         f"- Yangın olasılığı: %{probability_pct:.1f}\n"
         f"- Şiddet sınıfı (varsa, en son tespite göre): {severity or 'veri yok'}\n"
-        f"- Zaman serisi tahmini (varsa): "
+        f"- Son tespitin ertesi günü için sıcak nokta tahmini (yarın için DEĞİL) (varsa): "
+
         f"{f'{ts_prediction:.1f} sıcak nokta' if ts_prediction is not None else 'veri yok'}\n"
         f"- Anomali durumu (varsa): "
         f"{(('anomali' if is_anomaly else 'normal') + f' (z-score: {z_score:.2f})') if z_score is not None else 'veri yok'}"
     )
 
     response = client.chat.completions.create(
-        model="gpt-4.1-nano",
+        model=OPENAI_MODEL,
         messages=[
             {"role": "system", "content": (
                 "Sen bir orman yangını erken uyarı sisteminde, teknik bilgisi "
@@ -73,7 +81,7 @@ def generate_llm_explanation(region_name, target_date_str, probability_pct,
             {"role": "user", "content": facts},
         ],
         max_completion_tokens=200,
-        temperature=0.4,
+        reasoning_effort="none",
     )
     content = response.choices[0].message.content
     if not content or not content.strip():
@@ -191,6 +199,15 @@ if map_data.get("last_object_clicked_tooltip"):
         latest_row = report['last_detection']  # None: bu hücrede hiç tespit yok
         # Hava durumu alınamadıysa olasılık panelinde uyarı gösterilir (bkz. aşağısı)
         weather_missing = not report['weather_used']
+        # Uydu verisi birkaç gündür gelmiyorsa model gelmeyen günleri "yangın yok"
+        # sayar ve olasılığı düşük gösterir -- kullanıcıyı uyarıyoruz.
+        data_end = pd.to_datetime(report['data_end_date'])
+        data_lag_days = (today_in_turkey() - data_end).days
+        if data_lag_days >= STALE_DATA_DAYS:
+            st.warning(
+                f"Uydu verisi {data_lag_days} gündür güncellenmedi (son tespit: {data_end.date()}). "
+                "Veri akışında bir sorun varsa yangın olasılığı olduğundan düşük görünebilir."
+            )
 
         # --- Doğal dilde özet ---
         summary = (
@@ -203,7 +220,7 @@ if map_data.get("last_object_clicked_tooltip"):
                 f"şiddeti **{severity_prediction}** olarak sınıflandırıldı. "
             )
             if ts_prediction is not None:
-                summary += f"Yarın için tahmini **{ts_prediction:.1f}** sıcak nokta bekleniyor. "
+                summary += f"Son tespitin ertesi günü için tahmini **{ts_prediction:.1f}** sıcak nokta hesaplanmıştı. "
             if z_score is not None:
                 if is_anomaly:
                     summary += f"Bu, bölgenin normal seviyesinin **belirgin şekilde üzerinde** (z-score: {z_score:.2f})."
@@ -272,11 +289,15 @@ if map_data.get("last_object_clicked_tooltip"):
                 st.subheader("📈 Zaman Serisi Tahmini")
                 if ts_prediction is not None:
                     st.metric(
-                        "Tahmini Sonraki Gün", f"{ts_prediction:.1f} sıcak nokta",
+                        "Son Tespitin Ertesi Günü", f"{ts_prediction:.1f} sıcak nokta",
                         help="Geçmiş sıcak nokta sayılarına bakarak, bir sonraki gün için "
                              "beklenen sıcak nokta sayısı (regresyon modeli)."
                     )
-                    st.caption(f"Dünkü değer: {report['previous_fire_count']:.0f}")
+                    ts_day = pd.to_datetime(latest_row['date']) + pd.Timedelta(days=1)
+                    st.caption(
+                        f"Tahmin edilen gün: {ts_day.date()} · "
+                        f"Bir önceki tespitteki değer: {report['previous_fire_count']:.0f}"
+                    )
                 else:
                     st.info("Bu bölge için henüz yeterli geçmiş veri yok (en az 2 gün gerekiyor).")
 
@@ -289,7 +310,8 @@ if map_data.get("last_object_clicked_tooltip"):
                     else:
                         st.success(f"Normal aralıkta (z-score: {z_score:.2f})")
                     st.caption(
-                        "z-score, bugünkü aktivitenin bölgenin kendi geçmiş ortalamasından "
+                        f"Son tespit günü ({latest_row['date']}) için. "
+                        "z-score, o günkü aktivitenin bölgenin kendi geçmiş ortalamasından "
                         "kaç standart sapma uzakta olduğunu gösterir. |z| ≥ 3 anomali sayılır."
                     )
                 else:

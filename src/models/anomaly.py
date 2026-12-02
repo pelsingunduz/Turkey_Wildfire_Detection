@@ -41,6 +41,7 @@ import pandas as pd
 from sklearn.ensemble import IsolationForest
 
 Z_SCORE_ANOMALY_THRESHOLD = 3  # kaç sigma üstü "anomali" sayılır (istatistikte yaygın eşik)
+MIN_BASELINE_STD = 1.0  # z-score paydası için alt sınır (bkz. calculate_zscore_features)
 ISOLATION_FOREST_FEATURES = ['fire_count', 'avg_brightness', 'avg_frp', 'max_frp']
 ISOLATION_FOREST_CONTAMINATION = 0.03  # z-score'un |z|>=3 eşiğiyle kabaca uyumlu beklenen anomali payı
 
@@ -48,9 +49,10 @@ ISOLATION_FOREST_CONTAMINATION = 0.03  # z-score'un |z|>=3 eşiğiyle kabaca uyu
 def calculate_zscore_features(df):
     """Her satır için baseline_mean, baseline_std ve z_score hesaplar.
     
-    baseline_std == 0 olduğunda (çok az gözlemden hiç varyans çıkmadığında),
-    z_score NaN olarak bırakılır -- bu matematiksel bir "sonsuz anomali" değil,
-    örneklem yetersizliğinin işaretidir ve anomali olarak sayılmamalıdır.
+    baseline_std, z-score paydasında en az MIN_BASELINE_STD (1 sıcak nokta)
+    kabul edilir: 0 olduğunda sıfıra bölme yaşanmaz, 1'den küçük olduğunda
+    da z yapay olarak şişmez. Geçmişte tek gözlem varsa std hesaplanamaz
+    (NaN) ve z_score NaN kalır -- bu "yetersiz veri" demektir.
     """
     df = df.copy()
     df['baseline_mean'] = (
@@ -61,9 +63,12 @@ def calculate_zscore_features(df):
         df.groupby('grid_id')['fire_count']
         .transform(lambda x: x.shift(1).expanding().std())
     )
-    df['z_score'] = (df['fire_count'] - df['baseline_mean']) / df['baseline_std']
-    # std == 0 durumunda z_score'u NaN yap (sıfıra bölme / sahte-sonsuz anomali önleme)
-    df.loc[df['baseline_std'] == 0, 'z_score'] = float('nan')
+    # Sıcak nokta sayıları tam sayı; geçmişteki sapmanın 1'den küçük olması
+    # "bu hücre hep aynı" demek ama 1 sıcak noktalık fark yine de doğal bir
+    # oynama. std'yi en az 1 kabul ediyoruz: hem sıfıra bölmeyi önlüyor hem de
+    # 1,1,1 -> 16 gibi belirgin sıçramaların kaçmasını engelliyor.
+    std_for_z = df['baseline_std'].clip(lower=MIN_BASELINE_STD)
+    df['z_score'] = (df['fire_count'] - df['baseline_mean']) / std_for_z
     return df
 
 
