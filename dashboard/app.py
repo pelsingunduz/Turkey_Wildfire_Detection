@@ -37,6 +37,7 @@ OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 sys.path.append(os.path.abspath('src'))
 from inference import load_grid_catalog, get_region_report, today_in_turkey # type: ignore
 from streamlit_folium import st_folium
+from chat import render_chat
 
 @st.cache_resource
 def get_openai_client():
@@ -142,179 +143,185 @@ def load_grid_points():
     çakışma olmasın diye her isimden sadece bir tanesi gösteriliyor."""
     return load_grid_catalog().drop_duplicates(subset='display_name', keep='first')
 
+tab_map, tab_chat = st.tabs(["🗺️ Harita", "💬 Asistan"])
 
-grid_points = load_grid_points()
+with tab_map:
 
-st.write(f"Toplam {len(grid_points)} grid hücresi izleniyor.")
+    grid_points = load_grid_points()
 
-m = folium.Map(location=[39.0, 35.0], zoom_start=6)
+    st.write(f"Toplam {len(grid_points)} grid hücresi izleniyor.")
 
-marker_names = []
-for _, row in grid_points.iterrows():
-    marker = folium.CircleMarker(
-        location=[row['grid_lat'] + 0.125, row['grid_lon'] + 0.125],
-        radius=6,
-        popup=row['display_name'],
-        tooltip=row['display_name'],
-        color='red',
-        fill=True,
-        fill_color='red',
-        opacity=0,
-        fill_opacity=0,
-    )
-    marker.add_to(m)
-    marker_names.append(marker.get_name())
+    m = folium.Map(location=[39.0, 35.0], zoom_start=6)
 
-# Marker'lar varsayılan olarak görünmez (opacity=0) -- estetik açıdan
-# haritayı sade tutmak için. Fareyle üzerine gelindiğinde (mouseover)
-# görünür hale gelir, uzaklaşınca (mouseout) tekrar kaybolur. Tıklama ve
-# tooltip işlevselliği opaklıktan bağımsız çalışır, bu yüzden bu sadece
-# görsel bir tercih, işlevsellik kaybı yok.
-hover_js = "\n".join(
-    f"{name}.on('mouseover', function(e) {{ this.setStyle({{opacity: 1, fillOpacity: 0.7}}); }});"
-    f"{name}.on('mouseout', function(e) {{ this.setStyle({{opacity: 0, fillOpacity: 0}}); }});"
-    for name in marker_names
-)
-m.get_root().html.add_child(folium.Element(f"<script>{hover_js}</script>"))
-
-map_data = st_folium(m, width=900, height=500)
-
-if map_data.get("last_object_clicked_tooltip"):
-    selected_display_name = map_data['last_object_clicked_tooltip']
-    matching_row = grid_points[grid_points['display_name'] == selected_display_name]
-
-    if len(matching_row) > 0:
-        selected_grid_row = matching_row.iloc[0]
-        selected_grid = selected_grid_row['grid_id']
-        st.success(f"Seçilen bölge: {selected_display_name}")
-
-        # Dört modelin hesaplaması src/inference.py'de (agent/otomasyonlarla ortak).
-        report = get_region_report(selected_grid)
-        target_date = pd.to_datetime(report['target_date'])
-        probability = report['fire_probability']
-        severity_prediction = report['severity']
-        ts_prediction = report['next_day_hotspot_forecast']
-        z_score = report['anomaly']['z_score'] if report['anomaly'] else None
-        is_anomaly = report['anomaly']['is_anomaly'] if report['anomaly'] else None
-        latest_row = report['last_detection']  # None: bu hücrede hiç tespit yok
-        # Hava durumu alınamadıysa olasılık panelinde uyarı gösterilir (bkz. aşağısı)
-        weather_missing = not report['weather_used']
-        # Uydu verisi birkaç gündür gelmiyorsa model gelmeyen günleri "yangın yok"
-        # sayar ve olasılığı düşük gösterir -- kullanıcıyı uyarıyoruz.
-        data_end = pd.to_datetime(report['data_end_date'])
-        data_lag_days = (today_in_turkey() - data_end).days
-        if data_lag_days >= STALE_DATA_DAYS:
-            st.warning(
-                f"Uydu verisi {data_lag_days} gündür güncellenmedi (son tespit: {data_end.date()}). "
-                "Veri akışında bir sorun varsa yangın olasılığı olduğundan düşük görünebilir."
-            )
-
-        # --- Doğal dilde özet ---
-        summary = (
-            f"**{selected_display_name}** bölgesinde yarın (**{target_date.date()}**) "
-            f"yangın çıkma ihtimali **%{probability * 100:.1f}**. "
+    marker_names = []
+    for _, row in grid_points.iterrows():
+        marker = folium.CircleMarker(
+            location=[row['grid_lat'] + 0.125, row['grid_lon'] + 0.125],
+            radius=6,
+            popup=row['display_name'],
+            tooltip=row['display_name'],
+            color='red',
+            fill=True,
+            fill_color='red',
+            opacity=0,
+            fill_opacity=0,
         )
-        if latest_row is not None:
-            summary += (
-                f"Bu bölgede en son **{latest_row['date']}** tarihinde bir tespit oldu ve "
-                f"şiddeti **{severity_prediction}** olarak sınıflandırıldı. "
-            )
-            if ts_prediction is not None:
-                summary += f"Son tespitin ertesi günü için tahmini **{ts_prediction:.1f}** sıcak nokta hesaplanmıştı. "
-            if z_score is not None:
-                if is_anomaly:
-                    summary += f"Bu, bölgenin normal seviyesinin **belirgin şekilde üzerinde** (z-score: {z_score:.2f})."
-                else:
-                    summary += f"Bu, bölgenin normal aktivite aralığında (z-score: {z_score:.2f})."
-        else:
-            summary += "Bu bölgede daha önce hiç sıcak nokta tespiti kaydedilmemiş, bu yüzden diğer üç panel için yeterli veri yok."
+        marker.add_to(m)
+        marker_names.append(marker.get_name())
 
-        try:
-            llm_explanation = generate_llm_explanation(
-                region_name=selected_display_name,
-                target_date_str=str(target_date.date()),
-                probability_pct=probability * 100,
-                severity=severity_prediction,
-                ts_prediction=ts_prediction,
-                z_score=z_score,
-                is_anomaly=is_anomaly,
-            )
-            st.info(f"🤖 {llm_explanation}")
-        except Exception as e:
-            st.info(summary)
-            st.caption(f"(LLM açıklaması şu an alınamıyor, yukarıda şablon özet gösteriliyor. Hata: {e})")
+    # Marker'lar varsayılan olarak görünmez (opacity=0) -- estetik açıdan
+    # haritayı sade tutmak için. Fareyle üzerine gelindiğinde (mouseover)
+    # görünür hale gelir, uzaklaşınca (mouseout) tekrar kaybolur. Tıklama ve
+    # tooltip işlevselliği opaklıktan bağımsız çalışır, bu yüzden bu sadece
+    # görsel bir tercih, işlevsellik kaybı yok.
+    hover_js = "\n".join(
+        f"{name}.on('mouseover', function(e) {{ this.setStyle({{opacity: 1, fillOpacity: 0.7}}); }});"
+        f"{name}.on('mouseout', function(e) {{ this.setStyle({{opacity: 0, fillOpacity: 0}}); }});"
+        for name in marker_names
+    )
+    m.get_root().html.add_child(folium.Element(f"<script>{hover_js}</script>"))
 
-        # Panellerin üst şeritleri için renkler -- keyfi değil, zaten var olan
-        # kategorilerden türetiliyor (classifier.py'daki düşük/orta/yüksek,
-        # anomaly.py'daki is_anomaly eşiği).
-        SEVERITY_COLORS = {'düşük': '#4C8C6B', 'orta': '#E8590C', 'yüksek': '#C7361B'}
-        severity_color = SEVERITY_COLORS.get(severity_prediction, '#E8590C')
-        if z_score is not None:
-            anomaly_color = '#C7361B' if is_anomaly else '#4C8C6B'
-        else:
-            anomaly_color = '#5A6660'
+    map_data = st_folium(m, width=900, height=500)
 
-        # --- Panel gösterimi ---
-        col0, col1, col2, col3 = st.columns(4)
+    if map_data.get("last_object_clicked_tooltip"):
+        selected_display_name = map_data['last_object_clicked_tooltip']
+        matching_row = grid_points[grid_points['display_name'] == selected_display_name]
 
-        with col0:
-            st.markdown('<div class="panel-accent" style="border-top-color:#E8590C;"></div>', unsafe_allow_html=True)
-            st.subheader("🔥 Yangın Olasılığı")
-            st.metric(
-                "Yarınki Tahmini Risk", f"%{probability * 100:.1f}",
-                help="Bu bölgede yarın en az bir sıcak nokta tespit edilme ihtimali. "
-                     "Geçmiş aktivite ve mevsimsel örüntülere dayanır (yaz ayları daha riskli). "
-                     "%0 kesinlikle olmayacağı, %100 kesinlikle olacağı anlamına gelmez."
-            )
-            st.caption(f"Tahmin edilen gün: {target_date.date()}")
-            if weather_missing:
+        if len(matching_row) > 0:
+            selected_grid_row = matching_row.iloc[0]
+            selected_grid = selected_grid_row['grid_id']
+            st.success(f"Seçilen bölge: {selected_display_name}")
+
+            # Dört modelin hesaplaması src/inference.py'de (agent/otomasyonlarla ortak).
+            report = get_region_report(selected_grid)
+            target_date = pd.to_datetime(report['target_date'])
+            probability = report['fire_probability']
+            severity_prediction = report['severity']
+            ts_prediction = report['next_day_hotspot_forecast']
+            z_score = report['anomaly']['z_score'] if report['anomaly'] else None
+            is_anomaly = report['anomaly']['is_anomaly'] if report['anomaly'] else None
+            latest_row = report['last_detection']  # None: bu hücrede hiç tespit yok
+            # Hava durumu alınamadıysa olasılık panelinde uyarı gösterilir (bkz. aşağısı)
+            weather_missing = not report['weather_used']
+            # Uydu verisi birkaç gündür gelmiyorsa model gelmeyen günleri "yangın yok"
+            # sayar ve olasılığı düşük gösterir -- kullanıcıyı uyarıyoruz.
+            data_end = pd.to_datetime(report['data_end_date'])
+            data_lag_days = (today_in_turkey() - data_end).days
+            if data_lag_days >= STALE_DATA_DAYS:
                 st.warning(
-                    "Yarının hava durumu tahmini şu an alınamadı; bu olasılık hava durumu "
-                    "olmadan hesaplandı ve gerçek riski olduğundan düşük gösterebilir."
+                    f"Uydu verisi {data_lag_days} gündür güncellenmedi (son tespit: {data_end.date()}). "
+                    "Veri akışında bir sorun varsa yangın olasılığı olduğundan düşük görünebilir."
                 )
 
-        if latest_row is not None:
-            with col1:
-                st.markdown(f'<div class="panel-accent" style="border-top-color:{severity_color};"></div>', unsafe_allow_html=True)
-                st.subheader("🎯 Risk Seviyesi")
-                st.metric(
-                    "Tahmini Risk", severity_prediction,
-                    help="Bu bölgede EN SON tespit edilen yangının şiddeti (düşük/orta/yüksek). "
-                         "Yeni bir tahmin değil, geçmişteki en güncel tespitin sınıflandırmasıdır."
+            # --- Doğal dilde özet ---
+            summary = (
+                f"**{selected_display_name}** bölgesinde yarın (**{target_date.date()}**) "
+                f"yangın çıkma ihtimali **%{probability * 100:.1f}**. "
+            )
+            if latest_row is not None:
+                summary += (
+                    f"Bu bölgede en son **{latest_row['date']}** tarihinde bir tespit oldu ve "
+                    f"şiddeti **{severity_prediction}** olarak sınıflandırıldı. "
                 )
-                st.caption(f"Bu bölgede son sıcak nokta tespiti: {latest_row['date']}")
-
-            with col2:
-                st.markdown('<div class="panel-accent" style="border-top-color:#4C8C6B;"></div>', unsafe_allow_html=True)
-                st.subheader("📈 Zaman Serisi Tahmini")
                 if ts_prediction is not None:
-                    st.metric(
-                        "Son Tespitin Ertesi Günü", f"{ts_prediction:.1f} sıcak nokta",
-                        help="Geçmiş sıcak nokta sayılarına bakarak, bir sonraki gün için "
-                             "beklenen sıcak nokta sayısı (regresyon modeli)."
-                    )
-                    ts_day = pd.to_datetime(latest_row['date']) + pd.Timedelta(days=1)
-                    st.caption(
-                        f"Tahmin edilen gün: {ts_day.date()} · "
-                        f"Bir önceki tespitteki değer: {report['previous_fire_count']:.0f}"
-                    )
-                else:
-                    st.info("Bu bölge için henüz yeterli geçmiş veri yok (en az 2 gün gerekiyor).")
-
-            with col3:
-                st.markdown(f'<div class="panel-accent" style="border-top-color:{anomaly_color};"></div>', unsafe_allow_html=True)
-                st.subheader("🚨 Anomali Durumu")
+                    summary += f"Son tespitin ertesi günü için tahmini **{ts_prediction:.1f}** sıcak nokta hesaplanmıştı. "
                 if z_score is not None:
                     if is_anomaly:
-                        st.error(f"⚠️ Anomali tespit edildi! (z-score: {z_score:.2f})")
+                        summary += f"Bu, bölgenin normal seviyesinin **belirgin şekilde üzerinde** (z-score: {z_score:.2f})."
                     else:
-                        st.success(f"Normal aralıkta (z-score: {z_score:.2f})")
-                    st.caption(
-                        f"Son tespit günü ({latest_row['date']}) için. "
-                        "z-score, o günkü aktivitenin bölgenin kendi geçmiş ortalamasından "
-                        "kaç standart sapma uzakta olduğunu gösterir. |z| ≥ 3 anomali sayılır."
+                        summary += f"Bu, bölgenin normal aktivite aralığında (z-score: {z_score:.2f})."
+            else:
+                summary += "Bu bölgede daha önce hiç sıcak nokta tespiti kaydedilmemiş, bu yüzden diğer üç panel için yeterli veri yok."
+
+            try:
+                llm_explanation = generate_llm_explanation(
+                    region_name=selected_display_name,
+                    target_date_str=str(target_date.date()),
+                    probability_pct=probability * 100,
+                    severity=severity_prediction,
+                    ts_prediction=ts_prediction,
+                    z_score=z_score,
+                    is_anomaly=is_anomaly,
+                )
+                st.info(f"🤖 {llm_explanation}")
+            except Exception as e:
+                st.info(summary)
+                st.caption(f"(LLM açıklaması şu an alınamıyor, yukarıda şablon özet gösteriliyor. Hata: {e})")
+
+            # Panellerin üst şeritleri için renkler -- keyfi değil, zaten var olan
+            # kategorilerden türetiliyor (classifier.py'daki düşük/orta/yüksek,
+            # anomaly.py'daki is_anomaly eşiği).
+            SEVERITY_COLORS = {'düşük': '#4C8C6B', 'orta': '#E8590C', 'yüksek': '#C7361B'}
+            severity_color = SEVERITY_COLORS.get(severity_prediction, '#E8590C')
+            if z_score is not None:
+                anomaly_color = '#C7361B' if is_anomaly else '#4C8C6B'
+            else:
+                anomaly_color = '#5A6660'
+
+            # --- Panel gösterimi ---
+            col0, col1, col2, col3 = st.columns(4)
+
+            with col0:
+                st.markdown('<div class="panel-accent" style="border-top-color:#E8590C;"></div>', unsafe_allow_html=True)
+                st.subheader("🔥 Yangın Olasılığı")
+                st.metric(
+                    "Yarınki Tahmini Risk", f"%{probability * 100:.1f}",
+                    help="Bu bölgede yarın en az bir sıcak nokta tespit edilme ihtimali. "
+                        "Geçmiş aktivite ve mevsimsel örüntülere dayanır (yaz ayları daha riskli). "
+                        "%0 kesinlikle olmayacağı, %100 kesinlikle olacağı anlamına gelmez."
+                )
+                st.caption(f"Tahmin edilen gün: {target_date.date()}")
+                if weather_missing:
+                    st.warning(
+                        "Yarının hava durumu tahmini şu an alınamadı; bu olasılık hava durumu "
+                        "olmadan hesaplandı ve gerçek riski olduğundan düşük gösterebilir."
                     )
-                else:
-                    st.info("Bu bölge için henüz yeterli geçmiş veri yok (en az 3 gün gerekiyor).")
-        else:
-            st.info("Bu bölge için hiç sıcak nokta tespiti kaydı yok -- sadece yangın olasılığı paneli gösterilebiliyor.")
+
+            if latest_row is not None:
+                with col1:
+                    st.markdown(f'<div class="panel-accent" style="border-top-color:{severity_color};"></div>', unsafe_allow_html=True)
+                    st.subheader("🎯 Risk Seviyesi")
+                    st.metric(
+                        "Tahmini Risk", severity_prediction,
+                        help="Bu bölgede EN SON tespit edilen yangının şiddeti (düşük/orta/yüksek). "
+                            "Yeni bir tahmin değil, geçmişteki en güncel tespitin sınıflandırmasıdır."
+                    )
+                    st.caption(f"Bu bölgede son sıcak nokta tespiti: {latest_row['date']}")
+
+                with col2:
+                    st.markdown('<div class="panel-accent" style="border-top-color:#4C8C6B;"></div>', unsafe_allow_html=True)
+                    st.subheader("📈 Zaman Serisi Tahmini")
+                    if ts_prediction is not None:
+                        st.metric(
+                            "Son Tespitin Ertesi Günü", f"{ts_prediction:.1f} sıcak nokta",
+                            help="Geçmiş sıcak nokta sayılarına bakarak, bir sonraki gün için "
+                                "beklenen sıcak nokta sayısı (regresyon modeli)."
+                        )
+                        ts_day = pd.to_datetime(latest_row['date']) + pd.Timedelta(days=1)
+                        st.caption(
+                            f"Tahmin edilen gün: {ts_day.date()} · "
+                            f"Bir önceki tespitteki değer: {report['previous_fire_count']:.0f}"
+                        )
+                    else:
+                        st.info("Bu bölge için henüz yeterli geçmiş veri yok (en az 2 gün gerekiyor).")
+
+                with col3:
+                    st.markdown(f'<div class="panel-accent" style="border-top-color:{anomaly_color};"></div>', unsafe_allow_html=True)
+                    st.subheader("🚨 Anomali Durumu")
+                    if z_score is not None:
+                        if is_anomaly:
+                            st.error(f"⚠️ Anomali tespit edildi! (z-score: {z_score:.2f})")
+                        else:
+                            st.success(f"Normal aralıkta (z-score: {z_score:.2f})")
+                        st.caption(
+                            f"Son tespit günü ({latest_row['date']}) için. "
+                            "z-score, o günkü aktivitenin bölgenin kendi geçmiş ortalamasından "
+                            "kaç standart sapma uzakta olduğunu gösterir. |z| ≥ 3 anomali sayılır."
+                        )
+                    else:
+                        st.info("Bu bölge için henüz yeterli geçmiş veri yok (en az 3 gün gerekiyor).")
+            else:
+                st.info("Bu bölge için hiç sıcak nokta tespiti kaydı yok -- sadece yangın olasılığı paneli gösterilebiliyor.")
+
+with tab_chat:
+    render_chat() 
