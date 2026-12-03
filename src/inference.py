@@ -273,7 +273,7 @@ def get_region_report(grid_id, fetch_weather=True):
     return report
 
 
-def build_all_occurrence_features(as_of_date=None, window_days=30, fetch_weather=True):
+def build_all_occurrence_features(as_of_date=None, window_days=30, fetch_weather=True, province=None):
     """build_latest_occurrence_features'ın tüm hücreler için vektörel versiyonu.
 
     ~1300 hücre için tek tek döngü kurmak yerine aynı feature'ları tek
@@ -281,6 +281,9 @@ def build_all_occurrence_features(as_of_date=None, window_days=30, fetch_weather
     sonucu verdiği tests/test_inference.py'de doğrulanıyor."""
     daily_summary = _load_daily_summary()
     catalog = load_grid_catalog()
+    if province is not None:
+        catalog = catalog[catalog['province'].map(normalize_text) == normalize_text(province)]
+
 
     as_of = pd.to_datetime(as_of_date) if as_of_date is not None else daily_summary['date'].max()
     target_date = as_of + pd.Timedelta(days=1)
@@ -318,7 +321,9 @@ def get_top_risk_regions(n=10, fetch_weather=True, province=None):
     Zamanlanmış uyarılar (n8n) ve "en riskli yerler neresi?" gibi agent
     soruları için tasarlandı. Sadece olasılık modelini çalıştırır; bir
     bölgenin ayrıntısı için get_region_report kullanılmalı."""
-    features, target_date = build_all_occurrence_features(as_of_date=today_in_turkey(), fetch_weather=fetch_weather)
+    features, target_date = build_all_occurrence_features(
+        as_of_date=today_in_turkey(), fetch_weather=fetch_weather, province=province
+    )
     X = features[OCCURRENCE_FEATURES].astype(float)
     # Hücrelerin bir kısmı hava durumuyla, bir kısmı hava durumu olmadan
     # puanlanırsa sıralama gerçek riske değil hangi API isteğinin başarılı
@@ -332,8 +337,7 @@ def get_top_risk_regions(n=10, fetch_weather=True, province=None):
     features['weather_used'] = ~X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1)
 
     ranked = features.merge(load_grid_catalog()[['grid_id', 'province', 'district', 'display_name']], on='grid_id')
-    if province is not None:
-        ranked = ranked[ranked['province'].map(normalize_text) == normalize_text(province)]
+    
     ranked = ranked.sort_values('fire_probability', ascending=False).head(n)
 
     return [

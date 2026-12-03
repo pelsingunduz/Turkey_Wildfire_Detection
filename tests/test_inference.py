@@ -147,3 +147,18 @@ def test_partial_weather_is_dropped_for_fair_ranking(monkeypatch):
 
     expected = inference.get_top_risk_regions(n=20, fetch_weather=False)
     assert [r['grid_id'] for r in top] == [r['grid_id'] for r in expected]
+
+
+
+def test_province_query_fetches_weather_only_for_that_province(monkeypatch):
+    requested = []
+
+    def record_batch(coords, target_date):
+        requested.append(len(coords))
+        return [None] * len(coords)
+
+    monkeypatch.setattr(inference, "fetch_forecast_weather_batch", record_batch)
+    inference.get_top_risk_regions(n=3, province="antalya")
+
+    antalya_cells = (inference.load_grid_catalog()['province'] == 'Antalya').sum()
+    assert requested == [antalya_cells]
