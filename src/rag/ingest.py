@@ -4,6 +4,7 @@
 Çalıştırma (repo kökünden):  python -m src.rag.ingest
 """
 import re
+import shutil
 from pathlib import Path
 
 import chromadb
@@ -163,6 +164,13 @@ def build_index(docs_dir=DOCS_DIR, index_dir=INDEX_DIR, client=None):
 if __name__ == "__main__":
     load_dotenv()  # OPENAI_API_KEY .env dosyasından gelir
 
+    # Eski indeks klasörünü komple siliyoruz. build_index sadece koleksiyonu
+    # siliyor, ama Chroma eski koleksiyonun vektör dosyalarını diskte bırakıyor
+    # ve klasör her yeniden kurulumda büyüyor. Bunu build_index'in içinde
+    # yapamıyoruz: aynı Python sürecinde açık bir Chroma istemcisi varken
+    # klasörü silmek onu bozuyor (testler bunu yakaladı).
+    if INDEX_DIR.exists():
+        shutil.rmtree(INDEX_DIR)
     collection = build_index()
     print(f"İndeks hazır: {collection.count()} parça -> {INDEX_DIR}/")
 
