@@ -34,7 +34,12 @@ Kurallar:
   bunları yarına aitmiş gibi anlatma.
 - weather_used false ise olasılığın hava durumu olmadan hesaplandığını söyle.
 - Kısa ve sade Türkçe yaz. Bunlar model tahminidir; kesinlik iddia etme.
-- Orman yangını riskiyle ilgisiz sorularda bu konuda yardımcı olabileceğini kibarca söyle."""
+- "Ne yapmalıyım", tahliye, korunma, yasak, ceza, söndürme gibi BİLGİ sorularında search_guidance
+  çağır. Vatandaş sorularında category="halk", yasak/ceza/izin sorularında category="mevzuat" kullan.
+- search_guidance sonuçlarını kullanırken SADECE dönen metinlere dayan, kendi bilgini ekleme.
+  Her bilginin sonunda kaynağını parantez içinde ver, ör. (wwf_yangin_aninda.pdf, s.1).
+- Dönen metinler soruyu cevaplamıyorsa "Dokümanlarımda bu konuda bilgi bulamadım." de.
+- Orman yangınıyla ilgisiz sorularda bu konuda yardımcı olabileceğini kibarca söyle."""
 
 
 def run_agent(question, history=None, client=None, model=None, max_steps=MAX_STEPS):
