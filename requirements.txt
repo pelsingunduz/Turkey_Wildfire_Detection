@@ -14,3 +14,5 @@ geopy
 
 xgboost
 openai
+pypdf
+chromadb

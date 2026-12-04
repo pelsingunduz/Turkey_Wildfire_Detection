@@ -20,7 +20,9 @@ MAX_HISTORY = 10  # LLM'e gönderilen en fazla önceki mesaj (token = maliyet)
 
 def render_chat():
     st.caption(
-        "Örnek sorular: \"Fethiye'de yarın risk ne?\", \"Antalya'da en riskli 3 yer neresi?\" "
+               "Örnek sorular: \"Fethiye'de yarın risk ne?\", \"Antalya'da en riskli 3 yer neresi?\", "
+        "\"Ormanda yangın görürsem ne yapmalıyım?\" "
+
         "Cevaplar model tahminidir, resmî bir uyarı değildir."
     )
 
@@ -31,8 +33,7 @@ def render_chat():
 
     # Mesajlar bu kutunun içinde, yazma alanı onun altında dursun diye.
     history_box = st.container()
-    question = st.chat_input("Bir bölge ya da yangın riski hakkında sor...")
-
+    question = st.chat_input("Yangın riski ya da yangında ne yapmalı hakkında sor...")
     with history_box:
         for message in st.session_state.messages:
             with st.chat_message(message["role"]):

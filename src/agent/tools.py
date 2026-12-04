@@ -14,6 +14,8 @@ LLM kod çalıştıramaz; sadece "şu aracı şu argümanlarla çağır" diye bi
 import json
 
 from src.inference import find_regions, get_region_report, get_top_risk_regions
+from src.rag.ingest import CATEGORIES
+from src.rag.retriever import search_documents
 
 MAX_TOP_N = 20  # LLM'in bir seferde isteyebileceği en fazla bölge sayısı
 
@@ -90,6 +92,40 @@ TOOLS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "search_guidance",
+            "description": (
+                "Orman yangınlarıyla ilgili resmi dokümanlarda (OGM, ÇSGB, MGM, WWF, Hacettepe, "
+                "Orman Kanunu, yangın yönetmeliği) anlamca arama yapar ve en ilgili metin "
+                "parçalarını kaynak dosya ve sayfa numarasıyla döndürür. 'Yangın görürsem ne "
+                "yapmalıyım?', 'tahliye nasıl olur?', 'ormanda ateş yakmanın cezası ne?' gibi "
+                "BİLGİ sorularında kullan. Risk, olasılık ve tahmin soruları için KULLANMA, "
+                "onlar için diğer araçlar var."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description": "Aranacak soru, kullanıcının sorusunun kendisi ya da sade hali.",
+                    },
+                    "category": {
+                        "type": "string",
+                        "enum": list(CATEGORIES),
+                        "description": (
+                            "Aramayı daraltmak için doküman kitlesi: 'halk' = vatandaşa yönelik "
+                            "ne yapmalı rehberleri, 'mevzuat' = yasaklar, cezalar, izinler, "
+                            "'profesyonel' = söndürme ekipleri için müdahale ve iş güvenliği, "
+                            "'bilimsel' = hava durumu ve yangın ilişkisi. Emin değilsen boş bırak."
+                        ),
+                    },
+                },
+                "required": ["query"],
+            },
+        },
+    },
 ]
 
 
@@ -99,12 +135,19 @@ def _top_risk(n=10, province=None):
     return get_top_risk_regions(n=n, province=province)
 
 
+def _search_guidance(query, category=None):
+    """Doküman araması. LLM'e mesafeyi değil, sadece kaynak, sayfa ve metni veriyoruz."""
+    hits = search_documents(query, category=category)
+    return [{"source": h["source"], "page": h["page"], "text": h["text"]} for h in hits]
+
+
 # Araç adı -> gerçek Python fonksiyonu. LLM'in uydurduğu bir isim burada yoksa
 # hiçbir kod çalışmaz; bu, LLM'in neyi çağırabileceğini sınırlayan "beyaz liste".
 _FUNCTIONS = {
     "find_regions": find_regions,
     "get_region_report": get_region_report,
     "get_top_risk_regions": _top_risk,
+    "search_guidance": _search_guidance,
 }
 
 
