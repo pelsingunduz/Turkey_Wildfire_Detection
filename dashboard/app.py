@@ -122,9 +122,15 @@ with st.expander("ℹ️ Bu sistem ne yapıyor? (açıklama için tıklayın)", 
     - 🚨 **Anomali Durumu** — Bölgenin bugünkü aktivitesinin, kendi geçmiş
       ortalamasından ne kadar saptığı (istatistiksel olarak sıra dışı mı).
 
-    **Nasıl kullanılır:** Haritanın üzerinde gezinin — kırmızı noktalar
-    sadece fareniz üzerlerine geldiğinde görünür. İlgilendiğiniz bölgeye
-    tıklayın, sonuçlar altta görünecek.
+    **Nasıl kullanılır:**
+    - 🗺️ **Harita** sekmesi: Haritanın üzerinde gezinin, kırmızı noktalar
+      sadece fareniz üzerlerine geldiğinde görünür. İlgilendiğiniz bölgeye
+      tıklayın, dört modelin sonucu altta görünecek.
+    - 💬 **Asistan** sekmesi: Türkçe soru sorun. Asistan risk sorularını
+      ("Antalya'da en riskli yerler neresi?") yukarıdaki modelleri çalıştırarak,
+      bilgi sorularını ("Yangın görürsem ne yapmalıyım?") OGM, Orman Kanunu ve
+      diğer resmi dokümanlardan **kaynak göstererek** cevaplar.
+
 
     ⚠️ **Bilinmesi gerekenler:** Bu bir portföy/öğrenme projesidir, resmi
     bir afet yönetim aracı değildir. Bir grid hücresi bazen birden fazla
