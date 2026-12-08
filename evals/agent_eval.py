@@ -35,7 +35,9 @@ from src.inference import normalize_text
 CITATION_RE = re.compile(r"([\w\-]+\.pdf)\s*,\s*s\.?\s*(\d+(?:\s*[,–\-]\s*\d+)*)", re.IGNORECASE)
 PERCENT_RE = re.compile(r"%\s?(\d+(?:[.,]\d+)?)")
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)?")
-NO_ANSWER_PHRASES = ("bulamad", "bilmiyorum", "bilgi yok", "bilgi bulunmuyor")  # normalize edilmiş metinde aranır
+# normalize edilmiş metinde aranır. "söyleyemiyorum" ve "belirtilmiyor" noans-01'de
+# görüldü: model doğru şekilde reddetti ama checker bu ifadeleri tanımıyordu.
+NO_ANSWER_PHRASES = ("bulamad", "bilmiyorum", "bilgi yok", "bilgi bulunmuyor", "soyleyemiyorum", "belirtilmiyor")
 PERCENT_TOLERANCE = 0.15      # %32,7 ile 0.3271 aynı sayı sayılsın diye (yuvarlama payı)
 
 
@@ -213,8 +215,9 @@ def run_eval(cases, agent_fn):
         try:
             result = agent_fn(case["question"], history=case.get("history"))
             answer, trace, error = result["answer"], result["trace"], None
+            fixes = result.get("citation_fixes", [])
         except Exception as exc:  # noqa: BLE001 -- bir vaka patlarsa diğerleri devam etsin
-            answer, trace, error = "", [], f"{type(exc).__name__}: {exc}"
+            answer, trace, error, fixes = "", [], f"{type(exc).__name__}: {exc}", []
         checks = check_case(case, answer, trace)
         rows.append({
             "id": case["id"],
@@ -226,6 +229,9 @@ def run_eval(cases, agent_fn):
             "answer": answer,
             "calls": [{"tool": s["tool"], "arguments": s["arguments"]} for s in trace],
             "trace": trace,  # araç sonuçları da saklanır: --rescore bunlarla tekrar puanlar
+            # Kaynak doğrulamanın düzelttiği dosya adları. Puanlama düzeltilmiş (kullanıcının
+            # gördüğü) cevaba yapılır; modelin ham hatası burada görünür kalır.
+            "citation_fixes": fixes,
         })
     return rows
 
@@ -251,7 +257,13 @@ def rescore(path, cases):
 
 def summarize(rows):
     """Her kontrol için geçme oranı (sadece uygulandığı vakalarda) ve tür bazında tam geçme oranı."""
-    summary = {"cases": len(rows), "passed": sum(r["passed"] for r in rows), "checks": {}, "by_type": {}}
+    summary = {
+        "cases": len(rows),
+        "passed": sum(r["passed"] for r in rows),
+        "citation_fixed_cases": sum(1 for r in rows if r.get("citation_fixes")),
+        "checks": {},
+        "by_type": {},
+    }
     names = sorted({name for r in rows for name in r["checks"]})
     for name in names:
         applied = [r["checks"][name] for r in rows if r["checks"].get(name) is not None]
@@ -273,7 +285,11 @@ def print_report(rows, summary):
         print(f"         başarısız: {', '.join(failed) or '-'}{' | ' + r['error'] if r['error'] else ''}")
         print(f"         araçlar  : {', '.join(c['tool'] + c['arguments'] for c in r['calls']) or 'yok'}")
         print(f"         cevap    : {(r['answer'] or '').replace(chr(10), ' ')[:300]}")
+    for r in rows:
+        for fix in r.get("citation_fixes") or []:
+            print(f"  DÜZELTME {r['id']:12s} {fix['from']} -> {fix['to']}")
     print(f"\nTam geçen: {summary['passed']}/{summary['cases']}")
+    print(f"  Kaynak adı düzeltilen cevap: {summary['citation_fixed_cases']}")
     for name, s in summary["checks"].items():
         print(f"  {name:13s} {s['pass_rate']:.0%}  ({s['n']} vaka)")
     for case_type, s in summary["by_type"].items():

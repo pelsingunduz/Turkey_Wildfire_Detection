@@ -15,6 +15,7 @@ import os
 
 from openai import OpenAI
 
+from src.agent.citations import fix_citations
 from src.agent.tools import TOOLS, run_tool
 from src.inference import today_in_turkey
 
@@ -75,8 +76,11 @@ def run_agent(question, history=None, client=None, model=None, max_steps=MAX_STE
 
     history: önceki sohbet, [{"role": "user"|"assistant", "content": ...}, ...]
     client:  OpenAI istemcisi; testlerde sahte bir istemci verilir.
-    Dönüş:   {"answer": str, "trace": [her araç çağrısı: tool, arguments, result]}
-             trace, agent'ın NE yaptığını görmek (ve dashboard'da göstermek) için.
+    Dönüş:   {"answer": str, "trace": [her araç çağrısı: tool, arguments, result],
+              "citation_fixes": [{"from", "to"}, ...]}
+             trace, agent'ın NE yaptığını görmek için. citation_fixes, kaynak
+             doğrulamanın cevapta düzelttiği dosya adları (modelin hatalarını
+             saklamamak için ayrıca döndürülür).
     """
     client = client or OpenAI()
     model = model or os.getenv("OPENAI_MODEL", DEFAULT_MODEL)
@@ -99,7 +103,8 @@ def run_agent(question, history=None, client=None, model=None, max_steps=MAX_STE
 
         # Araç çağrısı yoksa LLM son cevabını yazmış demektir.
         if not message.tool_calls:
-            return {"answer": message.content, "trace": trace}
+            answer, fixes = fix_citations(message.content, trace)
+            return {"answer": answer, "trace": trace, "citation_fixes": fixes}
 
         # LLM'in araç isteğini geçmişe ekliyoruz -- API, her "tool" sonucundan önce
         # onu isteyen assistant mesajını görmek ister (tool_call_id ile eşleştirir).
@@ -125,6 +130,7 @@ def run_agent(question, history=None, client=None, model=None, max_steps=MAX_STE
         "answer": "Üzgünüm, bu soruyu izin verilen adım sayısı içinde cevaplayamadım. "
                   "Soruyu daha basit sormayı dener misin?",
         "trace": trace,
+        "citation_fixes": [],
     }
 
 

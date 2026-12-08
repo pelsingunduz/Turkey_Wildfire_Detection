@@ -84,6 +84,7 @@ def test_parse_citations_ignores_markdown_bold():
 def test_said_not_found_variants():
     assert said_not_found("Dokümanlarımda bu konuda bilgi BULAMADIM.")
     assert said_not_found("Bilmiyorum.")  # noans-02'deki yanlış alarm
+    assert said_not_found("Dokümanlarda miktarı belirtilmiyor, ne kadar alacağınızı söyleyemiyorum.")  # noans-01
     assert not said_not_found("Madde 110'a göre 1-3 yıl hapis.")
 
 

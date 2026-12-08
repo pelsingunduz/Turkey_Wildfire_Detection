@@ -103,3 +103,20 @@ def test_unknown_tool_is_rejected():
 def test_top_risk_n_is_clamped():
     result = json.loads(run_tool("get_top_risk_regions", json.dumps({"n": 1000})))
     assert len(result) == MAX_TOP_N
+
+
+def test_agent_fixes_misspelled_source_in_final_answer(monkeypatch):
+    """Kaynak doğrulama run_agent'ın son cevabına uygulanır ve düzeltme raporlanır."""
+    from src.agent import tools
+
+    hits = [{"source": "csgb_rehber.pdf", "page": 6, "category": "profesyonel", "article": "", "text": "yuvarlan"}]
+    monkeypatch.setattr(tools, "search_documents", lambda query, category=None: hits)
+    client = FakeClient([
+        llm_reply(tool_calls=[tool_call("c1", "search_guidance", {"query": "üstü yanan kişi"})]),
+        llm_reply(content="Yerde yuvarlanın (csgt_rehber.pdf, s.6)."),
+    ])
+
+    result = run_agent("Birinin üstü yanarsa ne yapmalı?", client=client)
+
+    assert result["answer"] == "Yerde yuvarlanın (csgb_rehber.pdf, s.6)."
+    assert result["citation_fixes"] == [{"from": "csgt_rehber.pdf", "to": "csgb_rehber.pdf"}]
