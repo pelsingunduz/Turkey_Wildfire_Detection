@@ -1,0 +1,28 @@
+name: Streamlit uygulamasını uyanık tut
+
+on:
+  schedule:
+    # 6 saatte bir (UTC). Dakika 17: saat başında GitHub'ın kuyruğu kalabalık,
+    # zamanlanmış işler gecikebiliyor.
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    # GitHub arayüzünden "Run workflow" ile elle denemek için
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # bir şey takılırsa 10 dakikada kendini kapatsın
+    steps:
+      - name: Repoyu checkout et
+        uses: actions/checkout@v4
+      - name: Python kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      # Projenin tüm bağımlılıklarına gerek yok, sadece Playwright ve Chromium yeterli.
+      - name: Playwright ve Chromium'u yükle
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Siteyi ziyaret et (uyuyorsa uyandır)
+        run: python scripts/keep_awake.py
