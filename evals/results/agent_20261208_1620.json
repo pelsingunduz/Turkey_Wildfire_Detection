@@ -1,0 +1,557 @@
+{
+  "summary": {
+    "cases": 13,
+    "passed": 8,
+    "checks": {
+      "args": {
+        "n": 12,
+        "pass_rate": 1.0
+      },
+      "cites": {
+        "n": 13,
+        "pass_rate": 0.769
+      },
+      "grounded": {
+        "n": 10,
+        "pass_rate": 1.0
+      },
+      "no_answer": {
+        "n": 13,
+        "pass_rate": 0.923
+      },
+      "right_source": {
+        "n": 13,
+        "pass_rate": 0.615
+      },
+      "tools": {
+        "n": 13,
+        "pass_rate": 1.0
+      }
+    },
+    "by_type": {
+      "info": {
+        "n": 13,
+        "pass_rate": 0.615
+      }
+    },
+    "prompt_version": "v2"
+  },
+  "rows": [
+    {
+      "id": "halk-01",
+      "type": "info",
+      "question": "Ormanda yangın görürsem ne yapmalıyım?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yangın, ateş veya duman görürseniz hemen **112’yi arayıp bildirin**. Yangın büyükse tek başınıza müdahale etmeyin; güvenli bir yere geçin ve yetkililerin talimatlarına uyun. (wwf_yangin_aninda.pdf, s. 1)\n\nSöndürme ekiplerine doğru ve kısa yol tarif edin. (wwf_yangin_aninda.pdf, s. 1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda yangın görürsem ne yapmalıyım?\",\"category\":\"halk\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda yangın görürsem ne yapmalıyım?\",\"category\":\"halk\"}",
+          "result": "[{\"source\": \"wwf_yangin_aninda.pdf\", \"page\": 1, \"text\": \"Gördüğümüz\\nyangın, ateş ve\\ndumanı derhal\\n112 ’ye bildirelim.\\nKöyümüzdeki orman\\nyangını gönüllülerine haber\\nverelim.\\nYeni başlamış yangınlara\\nhızlı ve güvenli bir şekilde ilk\\nmüdahaleyi yapalım.\\nYangın söndürmeye\\ngelecek ekiplere doğru\\nve en kısa yol tarifini\\nyapalım.\\nYeni başlamış\\nyangınlara\\ngüvenliğimizi\\nsağlayarak\\nmüdahale edelim.\\nBüyük tehlike arz\\neden yangınlara\\ntek başımıza\\nmüdahale etmeyelim.\\nDumandan\\netkilenmemek\\niçin rüzgarı\\narkamıza alarak\\nçalışalım.\\nYangının\\noluşturduğu\\nsıcak havayı\\nsolumayalım.\\nİş makineleri ve\\nhava araçlarının\\nçalıştığı\\nyerlerden uzak\\nduralım.\\nYangınlarda grup\\narkadaşlarımızla\\niletişim halinde\\nçalışalım.\\nRüzgar ve yangının geliş yönü gibi\\ndurumlar analiz edilerek tahliye\\nişlemlerini anlık olarak değerlendirelim.\\nKolluk kuvvetlerinin talimatlarına uyalım.\\nDaha\"}, {\"source\": \"hacettepe_halk.pdf\", \"page\": 1, \"text\": \"T.C. Tarım ve Orman Bakanlığı Orman Genel Müdürlüğü Orman ve Kırsal Alan Yangınlarına Müdahale https://www.ogm.gov.tr/tr/e-kutuphanesitesi/EgitimDokumanlari/Orman%20Yang%C4%B1nlar%C4%B1yla%20M%C3%BCcadele/Orman%20ve%20K%C4%B1rsal%20Alan%20Yang%C4%B1nlar%C4\\n%B1n%C4%B1n%20S%C3%B6nd%C3%BCr%C3%BClmesi.pdf Erişim Tarihi: 04.08.21\\n6 Altıntaş H, Afetler ve Afet Tıbbı. İçinde: Halk Sağlığı Temel Bilgiler 2. Cilt, Guler C, Akın L (editörler), Hacettepe Üniversitesi yayınları, 2012, sf:1106-1130\"}, {\"source\": \"hacettepe_halk.pdf\", \"page\": 1, \"text\": \"karşıya kalınmaktadır. Bu risklerin\\nöncelikle bölgedeki sağlık yetkilileri ve kamu kurumları olmak üzere toplumun tamamı tarafından bilinmesi ortaya\\nçıkacak sorunların en az zararla ortadan kaldırılabilmesi ve oluşacak hizmet ihtiyacının karşılanabilmesi ilk adımı\\noluşturmaktadır.\\n\\nKARŞILAŞILABİLECEK RİSKLER ve ALINABİLECEK ÖNLEMLER NELERDİR?\\n\\n• Orman yangınları bulunduğu ekosistemleri tahribata uğratmakta, oluşturduğu çevre kirliliği ile çeşitli\\nolumsuz sağlık sonuçlarına yol açmaktadır.\\n\\n• Yangından etkilenen insanlar için gerekli tıbbi ve psikolojik ilk yardımın ve insani yardımın erken\\ndönemde sağlanması yaşanan krizin etkilerini hafifletmeye yardımcı olacaktır.\\n\\n• Orman yangınları çeşitli yanıcı maddelerin de tutuşması ile birlikte çoğunluğu PM2.5 olarak adlandırılan\\nçok küçük\"}, {\"source\": \"hacettepe_halk.pdf\", \"page\": 1, \"text\": \"yangınların erken dönemde saptanabilmesi için uyarı sistemlerinin oluşturulması ve\\nyangına müdahale araçları ve ekiplerinin düzenli tatbikatlarla müdahaleye hazır durumda olmaları önem\\ntaşımaktadır. Afet öncesi dönemde yapılması gereken bir diğer hazırlık toplumun farkındalığını artırmaya yönelik\\neğitim ve bilgilendirme çalışmalarının yürütülmesidir. Orman yangınlarının önlenmesi konusunda bilgi ve\\nfarkındalığın artırılması, diğer tüm afetlerde olduğu gibi özellikle riskli bölgelerde bulunanların orman yangınlara\\nyönelik bireysel ve toplumsal hazırlığının geliştirilmesi öncelikli müdahalelerden biri olacaktır.\\n\\nOrman yangınları sırası ve sonrasında sağlığı tehdit eden pek çok risk ile karşı karşıya kalınmaktadır. Bu risklerin\\nöncelikle bölgedeki sağlık yetkilileri ve kamu kurumları olmak\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-01",
+      "type": "info",
+      "question": "Ormanda ateş yakmak yasak mı?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Evet. Ormanda, izin verilen ve ocak yeri olarak belirlenmiş alanların dışında ateş yakmak yasaktır; izinli yerde yaktığınız ateşi söndürmeden ayrılmak da yasaktır (Orman Kanunu, Madde 76, orman_kanunu.pdf, s.27).\n\nYasak ihlalinde 6831 sayılı Kanun’un 76 ve 110. maddelerine göre işlem yapılır (Orman Yangınları Yönetmeliği, Madde 6, yangin_yonetmelik.pdf, s.3).",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda ateş yakmak yasak mı?\",\"category\":\"mevzuat\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman içinde ateş yakma yasağı ve mangal/ateş yakma yasakları; hangi madde düzenler?\",\"category\":\"\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda ateş yakmak yasak mı? Orman Kanunu ateş yakma yasağı maddesi ve varsa cezası\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman Kanunu Madde 76'da yasaklanan ormanda izinli alan dışında ateş yakmanın cezası hangi maddede?\",\"category\":\"mevzuat\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda ateş yakmak yasak mı?\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 12, \"text\": \"Orman Kanunu (6831), Madde 19:\\nMadde 19 – (Değişik : 23/9/1983 - 2896/12 md.)\\nOrmanlara hertürlü hayvan sokulması yasaktır. (Değişik ikinci cümle: 13/2/20116111/182 md.) Ancak, kamu yararı gereklerine uygun olarak, orman idaresince belirlenen\\norman alanlarında; orman idaresince tespit edilen usul ve esaslar çerçevesinde hayvan\\notlatılmasına izin verilebilir.\\nHayvan otlatılmasına izin verilecek sahaların ve hayvan türlerinin belirlenmesi ile\\notlatma zamanı ve süresinin tayinine ve ilgililere duyurulmasına ilişkin hususlar yönetmelikle\\ndüzenlenir.\\nYangın görmüş ormanlarla, gençleştirmeye ayrılmış veya ağaçlandırılmış sahalarda\\nhiç bir surette hayvan otlatılamaz.\\n\\nIV. Otlak ve mera işleri:\\n\\n18 Anayasa Mahkemesinin 16/7/2020 tarihli ve Esas No.:2018/104; Karar No.:2020/39 sayılı Kararı ile bu\\nfıkranın birinci cümlesinde\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 103:\\nMadde 103 – (Değişik : 23/1/2008-5728/210 md.)\\n67 nci madde hükümlerine aykırı hareket edenlere bin Türk Lirası idarî para cezası\\nverilir. Devlet veya her kime ait olursa olsun yeniden orman yetiştirme veya orman boşluğu\\nile göçük, devrik ve heyelan gibi hâllerle meydana gelen açıklıkları doldurmak veya satış\\nmaksadıyla işlenen sahalarda geçici olmak kaydıyla yapılan tohumlama alanlarıyla fideliklere\\nherhangi bir şekilde veya hayvan sokulması veya girmesi suretiyle orman yetiştirme\\nalanlarında zarara sebebiyet verenlere üçbin, diğer alanlarda zarara sebebiyet verenlere bin\\nTürk Lirası idarî para cezası verilir.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 13, \"text\": \"Orman Kanunu (6831), Madde 20:\\nMadde 20 – Devlet ormanları içinde bulunan yaylak, kışlak ve otlaklarla sulama\\nyerlerinde hakları olanlardan buralara hayvanlariyle yahut hayvansız olarak girip çıkmak\\nistiyenler; bu yerlere orman idaresinin göstereceği yollardan geçmeye ve ormanlara zarar\\nvermemeye matuf tedbirlere riayete mecburdurlar.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 11, \"text\": \"Orman Kanunu (6831), Madde 18:\\nMadde 18 – (Degişik : 19/4/2018-7139/11 md.)\\n\\n13 Anayasa Mahkemesinin 9/5/2024 Tarihli ve E: 2021/106, K: 2024/101 Sayılı Kararı ile bu fıkrada yer alan “…hava\\nayrıştırma,…” ibaresi iptal edilmiştir.\\n14 15/8/2017 tarihli ve 694 sayılı KHK’nin 22 nci maddesiyle, bu fıkrada yer alan “eğitim ve spor tesislerinin”\\nibaresi “eğitim, adli hizmet ve spor tesisleri ile ceza infaz kurumlarının” şeklinde değiştirilmiş, daha sonra bu\\nhüküm 1/2/2018 tarihli ve 7078 sayılı Kanunun 22 nci maddesiyle aynen kabul edilerek kanunlaşmıştır.\\n15 18/7/2021 tarihli ve 7333 sayılı Kanunun 4 üncü maddesiyle, bu fıkranın birinci cümlesine “doğalgaz,”\\nibaresinden sonra gelmek üzere “hava ayrıştırma,” ibaresi eklenmiştir.\\n16 Anayasa Mahkemesinin 27/12/2023 tarihli ve E: 2018/95, K: 2023/221 sayılı Kararı ile bu\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman içinde ateş yakma yasağı ve mangal/ateş yakma yasakları; hangi madde düzenler?\",\"category\":\"\"}",
+          "result": "{\"error\": \"ValueError: Geçersiz kategori: ''. Seçenekler: ('halk', 'profesyonel', 'mevzuat', 'bilimsel')\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda ateş yakmak yasak mı? Orman Kanunu ateş yakma yasağı maddesi ve varsa cezası\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 27, \"text\": \"Orman Kanunu (6831), Madde 76:\\nMadde 76 – (Değişik : 4/7/1995 - 4114/1 md.)\\na) Devlet ormanlarında; Orman İdaresince belirlenen konak yerlerinden başka yerlerde\\ngecelemek,\\nb) Ormanlarda izin verilen ve ocak yeri olarak belirlenen yerler dışında ateş yakmak\\nveya izin verilen yerlerde yakılan ateşi söndürmeden mahalli terketmek,\\nc) Ormanlara sönmemiş sigara veya yangına dolaylı olarak yol açabilecek madde\\natmak,\\nd) Ormanlara dört kilometre mesafede veya bu Kanunun 31 inci ve 32 nci maddeleri\\nkapsamına giren köyler hudutları içinde anız veya benzeri bitki örtüsü yakmak,\\nYasaktır.\\n\\nIII. Orman memurlarının silah taşıma ve kullanma hak ve salatiyetleri:\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 12, \"text\": \"Orman Kanunu (6831), Madde 19:\\nMadde 19 – (Değişik : 23/9/1983 - 2896/12 md.)\\nOrmanlara hertürlü hayvan sokulması yasaktır. (Değişik ikinci cümle: 13/2/20116111/182 md.) Ancak, kamu yararı gereklerine uygun olarak, orman idaresince belirlenen\\norman alanlarında; orman idaresince tespit edilen usul ve esaslar çerçevesinde hayvan\\notlatılmasına izin verilebilir.\\nHayvan otlatılmasına izin verilecek sahaların ve hayvan türlerinin belirlenmesi ile\\notlatma zamanı ve süresinin tayinine ve ilgililere duyurulmasına ilişkin hususlar yönetmelikle\\ndüzenlenir.\\nYangın görmüş ormanlarla, gençleştirmeye ayrılmış veya ağaçlandırılmış sahalarda\\nhiç bir surette hayvan otlatılamaz.\\n\\nIV. Otlak ve mera işleri:\\n\\n18 Anayasa Mahkemesinin 16/7/2020 tarihli ve Esas No.:2018/104; Karar No.:2020/39 sayılı Kararı ile bu\\nfıkranın birinci cümlesinde\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 104:\\nMadde 104 – (Değişik : 23/1/2008-5728/211 md.)\\n68 inci maddedeki mecburiyete riayet etmeyenler altı aya kadar hapis cezası ile\\ncezalandırılır.\\nOrman idaresine ait telefon şebekesi ve tesislerine her türlü alet ve malzemesine zarar\\nverenler Türk Ceza Kanununun 152 nci maddesinin birinci fıkrasının (a) bendi gereğince\\ncezalandırılırlar.\\nBu suç Mayıs ayı başından Kasım ayı sonuna kadar devam eden yangın mevsiminde\\nişlenirse ceza iki katına çıkarılır.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 35, \"text\": \"Orman Kanunu (6831), Madde 108:\\nMadde 108 – (Değişik : 23/1/2008-5728/215 md.)\\nOrman mallarının bu Kanun hükümlerine aykırı olarak kesildiğini, taşındığını veya\\ntoplandığını bildiği halde; taşıyanlar, biçenler, işleyenler, kabul edenler, kullananlar, satanlar,\\nsatın alanlar veya bulunduranlar bir seneye kadar hapis ve adlî para cezası ile cezalandırılır.\\nBirinci fıkrada yazılı fiillerin, ticarethane sahibi olsun olmasın, her türlü orman ürünü\\nticareti ile uğraşanlarla, kar maksadıyla aldıkları orman mallarını işleyerek her ne şekilde\\nolursa olsun alet ve eşya haline dönüştürdükten sonra satanlar tarafından işlenmesi halinde,\\nbir seneden yedi seneye kadar hapis ve beşbin güne kadar adlî para cezası ile cezalandırılır.\\nSuçun konusunu oluşturan orman ürünlerinin değerinin azlığı göz önünde\\nbulundurularak verilecek cezalar yarısına kadar indirilebilir.\\nBu Kanunda yazılı suça konu olan her türlü orman emvali, nakil vasıtaları ve suç\\naletleri Türk Ceza Kanunu hükümlerine göre müsadere edilir.\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman Kanunu Madde 76'da yasaklanan ormanda izinli alan dışında ateş yakmanın cezası hangi maddede?\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 27, \"text\": \"Orman Kanunu (6831), Madde 76:\\nMadde 76 – (Değişik : 4/7/1995 - 4114/1 md.)\\na) Devlet ormanlarında; Orman İdaresince belirlenen konak yerlerinden başka yerlerde\\ngecelemek,\\nb) Ormanlarda izin verilen ve ocak yeri olarak belirlenen yerler dışında ateş yakmak\\nveya izin verilen yerlerde yakılan ateşi söndürmeden mahalli terketmek,\\nc) Ormanlara sönmemiş sigara veya yangına dolaylı olarak yol açabilecek madde\\natmak,\\nd) Ormanlara dört kilometre mesafede veya bu Kanunun 31 inci ve 32 nci maddeleri\\nkapsamına giren köyler hudutları içinde anız veya benzeri bitki örtüsü yakmak,\\nYasaktır.\\n\\nIII. Orman memurlarının silah taşıma ve kullanma hak ve salatiyetleri:\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 3, \"text\": \"Orman Yangınları Yönetmeliği, Madde 6:\\nMADDE 6- (1) Orman içinde veya bitişiğindeki konaklama yerlerinde orman yangınlarına karşı\\nher türlü tedbir, sahipleri ve işletmecileri tarafından alınır.\\n(2) Orman içerisinde veya bitişiğinde, izin verilen alanlar dışında geceleyen veya ateş yakanlar\\nhakkında 6831 sayılı Kanunun 76 ncı ve 110 uncu maddelerine göre kanuni işlem yapılır.\\nUygulamaların takibi\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 33, \"text\": \"Orman Kanunu (6831), Madde 99:\\nMadde 99 – (Değişik : 23/1/2008-5728/206 md.)\\n37 nci madde gereğince verilen izinlerde gösterilecek tedbir ve şartlara riayet\\netmeyenlere ikiyüz Türk Lirası idarî para cezası verilir.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\ndevlet ormanlarını yakan kişi müebbet hapis ve\\nyirmibin günden yirmibeşbin güne kadar adlî para cezası ile cezalandırılır.34\\nBu maddede yazılı suçların işlenmesi sebebiyle, ölüm veya yaralanmanın meydana\\ngelmesi halinde, ayrıca bu suçlardan dolayı cezaya hükmolunur.\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-02",
+      "type": "info",
+      "question": "Ormanda mangal yakmanın cezası ne?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Ormanda yalnızca izin verilen ve ocak yeri olarak belirlenmiş alanlarda ateş yakılabilir; bunun dışındaki yerlerde mangal yakmak yasaktır. (orman_kanunu.pdf, s. 27)\n\nBu yasağı ihlal etmenin cezası **1.500 TL idari para cezasıdır**. (orman_kanunu.pdf, s. 36) Mangal nedeniyle dikkatsizlik sonucu orman yangını çıkarsa ayrıca **3 yıldan 10 yıla kadar hapis** cezası öngörülür. (orman_kanunu.pdf, s. 36)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda mangal yakmanın cezası nedir?\",\"category\":\"mevzuat\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman Kanunu Madde 76 ormanda ateş yakmak mangal yakmak yasak mı; Madde 110 cezası\",\"category\":\"mevzuat\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda mangal yakmanın cezası nedir?\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\nMadde 110 – (Değişik : 23/1/2008-5728/217 md.)\\n76 ncı maddenin (a) bendinde belirtilen fiili işleyenlere binbeşyüz Türk Lirası idarî\\npara cezası verilir.32\\n76 ncı maddenin (b), (c) ve (d) bentlerinde belirtilen fiilleri işleyenler hakkında bir\\nyıldan üç yıla kadar hapis ve adlî para cezasına hükmolunur.\\nDikkat ve özen yükümlülüğüne aykırı olarak orman yangınına sebebiyet verenler üç\\nyıldan on yıla kadar hapis cezası ile cezalandırılır. Ancak failin yangının söndürülmesine ve\\netkilerinin azaltılmasına yönelik çabaları veya meydana gelen zararın azlığı göz önünde\\nbulundurularak, verilecek ceza yarısına kadar indirilir. Zararın belirlenmesinde yangın sonucu\\ntamamen yanan ağaç ve ağaççıkların değeri, kısmen yanan ağaç ve ağaççıkların değerinde\\nmeydana gelen azalma, alt tabaka orman örtüsünün\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 33, \"text\": \"Orman Kanunu (6831), Madde 96:\\nMadde 96 – (Değişik : 23/1/2008-5728/203 md.)\\nBu Kanunun 20 nci ve 21 inci maddelerinde yazılı hükümlere aykırı hareket edenlere\\nyüzyirmi Türk Lirası idarî para cezası verilir.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\ndevlet ormanlarını yakan kişi müebbet hapis ve\\nyirmibin günden yirmibeşbin güne kadar adlî para cezası ile cezalandırılır.34\\nBu maddede yazılı suçların işlenmesi sebebiyle, ölüm veya yaralanmanın meydana\\ngelmesi halinde, ayrıca bu suçlardan dolayı cezaya hükmolunur.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 104:\\nMadde 104 – (Değişik : 23/1/2008-5728/211 md.)\\n68 inci maddedeki mecburiyete riayet etmeyenler altı aya kadar hapis cezası ile\\ncezalandırılır.\\nOrman idaresine ait telefon şebekesi ve tesislerine her türlü alet ve malzemesine zarar\\nverenler Türk Ceza Kanununun 152 nci maddesinin birinci fıkrasının (a) bendi gereğince\\ncezalandırılırlar.\\nBu suç Mayıs ayı başından Kasım ayı sonuna kadar devam eden yangın mevsiminde\\nişlenirse ceza iki katına çıkarılır.\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman Kanunu Madde 76 ormanda ateş yakmak mangal yakmak yasak mı; Madde 110 cezası\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 33, \"text\": \"Orman Kanunu (6831), Madde 99:\\nMadde 99 – (Değişik : 23/1/2008-5728/206 md.)\\n37 nci madde gereğince verilen izinlerde gösterilecek tedbir ve şartlara riayet\\netmeyenlere ikiyüz Türk Lirası idarî para cezası verilir.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 33, \"text\": \"Orman Kanunu (6831), Madde 96:\\nMadde 96 – (Değişik : 23/1/2008-5728/203 md.)\\nBu Kanunun 20 nci ve 21 inci maddelerinde yazılı hükümlere aykırı hareket edenlere\\nyüzyirmi Türk Lirası idarî para cezası verilir.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\ndevlet ormanlarını yakan kişi müebbet hapis ve\\nyirmibin günden yirmibeşbin güne kadar adlî para cezası ile cezalandırılır.34\\nBu maddede yazılı suçların işlenmesi sebebiyle, ölüm veya yaralanmanın meydana\\ngelmesi halinde, ayrıca bu suçlardan dolayı cezaya hükmolunur.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 27, \"text\": \"Orman Kanunu (6831), Madde 76:\\nMadde 76 – (Değişik : 4/7/1995 - 4114/1 md.)\\na) Devlet ormanlarında; Orman İdaresince belirlenen konak yerlerinden başka yerlerde\\ngecelemek,\\nb) Ormanlarda izin verilen ve ocak yeri olarak belirlenen yerler dışında ateş yakmak\\nveya izin verilen yerlerde yakılan ateşi söndürmeden mahalli terketmek,\\nc) Ormanlara sönmemiş sigara veya yangına dolaylı olarak yol açabilecek madde\\natmak,\\nd) Ormanlara dört kilometre mesafede veya bu Kanunun 31 inci ve 32 nci maddeleri\\nkapsamına giren köyler hudutları içinde anız veya benzeri bitki örtüsü yakmak,\\nYasaktır.\\n\\nIII. Orman memurlarının silah taşıma ve kullanma hak ve salatiyetleri:\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-03",
+      "type": "info",
+      "question": "Ormana sigara izmariti atmanın cezası nedir?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": false,
+        "grounded": null,
+        "right_source": false,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Ormana sönmemiş sigara izmariti atmak yasaktır. Bu fiil için **1 yıldan 3 yıla kadar hapis ve adlî para cezası** öngörülüyor. (Orman Kanunu, Madde 76(c) ve 110, *orman_kanunu.pdf*, s. 27, 36)\n\nİzmarit yangına sebep olursa ayrıca yangına sebebiyet verme hükümleri uygulanabilir. (Orman Kanunu, Madde 110, *orman_kanunu.pdf*, s. 36)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormana sigara izmariti atmanın cezası nedir? Ormanda ateş yakma veya yangın çıkarabilecek davranışların yasakları ve cezaları\",\"category\":\"mevzuat\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormana sigara izmariti atmanın cezası nedir? Ormanda ateş yakma veya yangın çıkarabilecek davranışların yasakları ve cezaları\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 27, \"text\": \"Orman Kanunu (6831), Madde 76:\\nMadde 76 – (Değişik : 4/7/1995 - 4114/1 md.)\\na) Devlet ormanlarında; Orman İdaresince belirlenen konak yerlerinden başka yerlerde\\ngecelemek,\\nb) Ormanlarda izin verilen ve ocak yeri olarak belirlenen yerler dışında ateş yakmak\\nveya izin verilen yerlerde yakılan ateşi söndürmeden mahalli terketmek,\\nc) Ormanlara sönmemiş sigara veya yangına dolaylı olarak yol açabilecek madde\\natmak,\\nd) Ormanlara dört kilometre mesafede veya bu Kanunun 31 inci ve 32 nci maddeleri\\nkapsamına giren köyler hudutları içinde anız veya benzeri bitki örtüsü yakmak,\\nYasaktır.\\n\\nIII. Orman memurlarının silah taşıma ve kullanma hak ve salatiyetleri:\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 104:\\nMadde 104 – (Değişik : 23/1/2008-5728/211 md.)\\n68 inci maddedeki mecburiyete riayet etmeyenler altı aya kadar hapis cezası ile\\ncezalandırılır.\\nOrman idaresine ait telefon şebekesi ve tesislerine her türlü alet ve malzemesine zarar\\nverenler Türk Ceza Kanununun 152 nci maddesinin birinci fıkrasının (a) bendi gereğince\\ncezalandırılırlar.\\nBu suç Mayıs ayı başından Kasım ayı sonuna kadar devam eden yangın mevsiminde\\nişlenirse ceza iki katına çıkarılır.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\nMadde 110 – (Değişik : 23/1/2008-5728/217 md.)\\n76 ncı maddenin (a) bendinde belirtilen fiili işleyenlere binbeşyüz Türk Lirası idarî\\npara cezası verilir.32\\n76 ncı maddenin (b), (c) ve (d) bentlerinde belirtilen fiilleri işleyenler hakkında bir\\nyıldan üç yıla kadar hapis ve adlî para cezasına hükmolunur.\\nDikkat ve özen yükümlülüğüne aykırı olarak orman yangınına sebebiyet verenler üç\\nyıldan on yıla kadar hapis cezası ile cezalandırılır. Ancak failin yangının söndürülmesine ve\\netkilerinin azaltılmasına yönelik çabaları veya meydana gelen zararın azlığı göz önünde\\nbulundurularak, verilecek ceza yarısına kadar indirilir. Zararın belirlenmesinde yangın sonucu\\ntamamen yanan ağaç ve ağaççıkların değeri, kısmen yanan ağaç ve ağaççıkların değerinde\\nmeydana gelen azalma, alt tabaka orman örtüsünün\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 35, \"text\": \"Orman Kanunu (6831), Madde 108:\\nMadde 108 – (Değişik : 23/1/2008-5728/215 md.)\\nOrman mallarının bu Kanun hükümlerine aykırı olarak kesildiğini, taşındığını veya\\ntoplandığını bildiği halde; taşıyanlar, biçenler, işleyenler, kabul edenler, kullananlar, satanlar,\\nsatın alanlar veya bulunduranlar bir seneye kadar hapis ve adlî para cezası ile cezalandırılır.\\nBirinci fıkrada yazılı fiillerin, ticarethane sahibi olsun olmasın, her türlü orman ürünü\\nticareti ile uğraşanlarla, kar maksadıyla aldıkları orman mallarını işleyerek her ne şekilde\\nolursa olsun alet ve eşya haline dönüştürdükten sonra satanlar tarafından işlenmesi halinde,\\nbir seneden yedi seneye kadar hapis ve beşbin güne kadar adlî para cezası ile cezalandırılır.\\nSuçun konusunu oluşturan orman ürünlerinin değerinin azlığı göz önünde\\nbulundurularak verilecek cezalar yarısına kadar indirilebilir.\\nBu Kanunda yazılı suça konu olan her türlü orman emvali, nakil vasıtaları ve suç\\naletleri Türk Ceza Kanunu hükümlerine göre müsadere edilir.\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-04",
+      "type": "info",
+      "question": "Kasten orman yakmanın cezası ne?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": false,
+        "grounded": null,
+        "right_source": false,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Kasten orman yakan kişi **10 yıldan az olmamak üzere hapis** ve **1.000–10.000 gün adlî para cezası** ile cezalandırılır. Yangına müdahaleyi geciktirmek veya söndürmeyi zorlaştırmak amacıyla, buna elverişli yer ve koşullarda işlenirse ceza **yarı oranında artırılır**. (Orman Kanunu, Madde 110, s. 36)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Kasten orman yakmanın cezası nedir? Orman Kanunu'ndaki yasak ve cezalar.\",\"category\":\"mevzuat\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Kasten orman yakmanın cezası nedir? Orman Kanunu'ndaki yasak ve cezalar.\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\nkısmen yanan ağaç ve ağaççıkların değerinde\\nmeydana gelen azalma, alt tabaka orman örtüsünün yanması nedeniyle oluşan zarar ve\\ntoprağın humuslu tabakasının yanması nedeniyle meydana gelen verim kaybı dikkate alınır.33\\n(Değişik dördüncü fıkra:23/3/2023-7442/26 md.) Kasten orman yakan kişi, on\\nyıldan az olmamak üzere hapis ve bin günden onbin güne kadar adlî para cezası ile\\ncezalandırılır. Suçun, yangına müdahalenin geciktirilmesi veya yangının söndürülmesinin\\nzorlaştırılması amacıyla ve bu amacı gerçekleştirmeye elverişli olacak yer, zaman veya\\nşartlarda işlenmesi halinde faile verilecek ceza yarı oranında artırılır.\\nDevletin güvenliğine karşı suç işlemek amacıyla kurulmuş bir örgütün faaliyeti\\nçerçevesinde devlet ormanlarını yakan kişi müebbet hapis ve\\nyirmibin günden yirmibeşbin güne\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 35, \"text\": \"Orman Kanunu (6831), Madde 108:\\nMadde 108 – (Değişik : 23/1/2008-5728/215 md.)\\nOrman mallarının bu Kanun hükümlerine aykırı olarak kesildiğini, taşındığını veya\\ntoplandığını bildiği halde; taşıyanlar, biçenler, işleyenler, kabul edenler, kullananlar, satanlar,\\nsatın alanlar veya bulunduranlar bir seneye kadar hapis ve adlî para cezası ile cezalandırılır.\\nBirinci fıkrada yazılı fiillerin, ticarethane sahibi olsun olmasın, her türlü orman ürünü\\nticareti ile uğraşanlarla, kar maksadıyla aldıkları orman mallarını işleyerek her ne şekilde\\nolursa olsun alet ve eşya haline dönüştürdükten sonra satanlar tarafından işlenmesi halinde,\\nbir seneden yedi seneye kadar hapis ve beşbin güne kadar adlî para cezası ile cezalandırılır.\\nSuçun konusunu oluşturan orman ürünlerinin değerinin azlığı göz önünde\\nbulundurularak verilecek cezalar yarısına kadar indirilebilir.\\nBu Kanunda yazılı suça konu olan her türlü orman emvali, nakil vasıtaları ve suç\\naletleri Türk Ceza Kanunu hükümlerine göre müsadere edilir.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 32, \"text\": \"Orman Kanunu (6831), Madde 95:\\nMadde 95 – (Değişik : 23/1/2008-5728/202 md.)\\nBu Kanunun 19 uncu maddesi hükümlerine aykırı olarak ormanlara izinsiz hayvan\\nsokanlarla, ormana başı boş hayvan girmesine sebep olanlara beher kıl keçi için altı Türk\\n\\n31 28/10/2020 tarihli ve 7255 sayılı Kanunun 5 inci maddesiyle; bu fıkraya “balık üretim tesislerini” ibaresinden\\nsonra gelmek üzere “, odun dışı ürünleri mamul ya da yarı mamul olarak işleyen tesisleri, mantar ve tıbbi\\naromatik bitki yetiştiriciliğini ve orman bitkisi fidanlıklarını” ibaresi ve “orman sınırları içinde izinsiz”\\nibaresinden sonra gelmek üzere “yapanlar ve” ibaresi eklenmiştir.\\nLirası, büyükbaş hayvanların beheri için üç Türk Lirası, küçükbaş hayvanların beheri için bir\\nTürk Lirası idarî para cezası verilir.\\nBu suretle verilecek idarî para cezası yirmi Türk Lirasından az olamaz.\\nOrmanlara izinsiz hayvan sokma fiilini, fiilin işlendiği orman içi köy nüfusuna kayıtlı\\nve fiilen bu köyde oturanlar dışındakilerin işlemesi hâlinde, yukarıdaki cezalar iki kat artırılır.\\nYanmış orman sahaları ile alelumum gençleştirme sahalarına, gençleştirmeye tefriki\\ntarihinden itibaren onbeş sene içinde hayvan sokulması veya başıboş bırakılmak yüzünden\\ngirmesi hâlinde yukarıda yazılı cezalar iki kat tatbik olunur.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 104:\\nMadde 104 – (Değişik : 23/1/2008-5728/211 md.)\\n68 inci maddedeki mecburiyete riayet etmeyenler altı aya kadar hapis cezası ile\\ncezalandırılır.\\nOrman idaresine ait telefon şebekesi ve tesislerine her türlü alet ve malzemesine zarar\\nverenler Türk Ceza Kanununun 152 nci maddesinin birinci fıkrasının (a) bendi gereğince\\ncezalandırılırlar.\\nBu suç Mayıs ayı başından Kasım ayı sonuna kadar devam eden yangın mevsiminde\\nişlenirse ceza iki katına çıkarılır.\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-05",
+      "type": "info",
+      "question": "Dikkatsizlikle yangına sebep olursam ne ceza alırım?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dikkat ve özen yükümlülüğüne aykırı davranarak orman yangınına sebep olmanın cezası **3 yıldan 10 yıla kadar hapis**tir. Yangını söndürme ve etkilerini azaltma çabaları ya da zararın azlığı dikkate alınarak ceza yarısına kadar indirilebilir. (orman_kanunu.pdf, s. 36)\n\nBu, Orman Kanunu’ndaki düzenlemedir; somut olayda uygulanacak ceza olayın koşullarına göre belirlenir.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Dikkatsizlik veya taksirle orman yangınına sebep olmanın cezası nedir?\",\"category\":\"mevzuat\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Dikkatsizlik veya taksirle orman yangınına sebep olmanın cezası nedir?\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 35, \"text\": \"Orman Kanunu (6831), Madde 108:\\nMadde 108 – (Değişik : 23/1/2008-5728/215 md.)\\nOrman mallarının bu Kanun hükümlerine aykırı olarak kesildiğini, taşındığını veya\\ntoplandığını bildiği halde; taşıyanlar, biçenler, işleyenler, kabul edenler, kullananlar, satanlar,\\nsatın alanlar veya bulunduranlar bir seneye kadar hapis ve adlî para cezası ile cezalandırılır.\\nBirinci fıkrada yazılı fiillerin, ticarethane sahibi olsun olmasın, her türlü orman ürünü\\nticareti ile uğraşanlarla, kar maksadıyla aldıkları orman mallarını işleyerek her ne şekilde\\nolursa olsun alet ve eşya haline dönüştürdükten sonra satanlar tarafından işlenmesi halinde,\\nbir seneden yedi seneye kadar hapis ve beşbin güne kadar adlî para cezası ile cezalandırılır.\\nSuçun konusunu oluşturan orman ürünlerinin değerinin azlığı göz önünde\\nbulundurularak verilecek cezalar yarısına kadar indirilebilir.\\nBu Kanunda yazılı suça konu olan her türlü orman emvali, nakil vasıtaları ve suç\\naletleri Türk Ceza Kanunu hükümlerine göre müsadere edilir.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\nMadde 110 – (Değişik : 23/1/2008-5728/217 md.)\\n76 ncı maddenin (a) bendinde belirtilen fiili işleyenlere binbeşyüz Türk Lirası idarî\\npara cezası verilir.32\\n76 ncı maddenin (b), (c) ve (d) bentlerinde belirtilen fiilleri işleyenler hakkında bir\\nyıldan üç yıla kadar hapis ve adlî para cezasına hükmolunur.\\nDikkat ve özen yükümlülüğüne aykırı olarak orman yangınına sebebiyet verenler üç\\nyıldan on yıla kadar hapis cezası ile cezalandırılır. Ancak failin yangının söndürülmesine ve\\netkilerinin azaltılmasına yönelik çabaları veya meydana gelen zararın azlığı göz önünde\\nbulundurularak, verilecek ceza yarısına kadar indirilir. Zararın belirlenmesinde yangın sonucu\\ntamamen yanan ağaç ve ağaççıkların değeri, kısmen yanan ağaç ve ağaççıkların değerinde\\nmeydana gelen azalma, alt tabaka orman örtüsünün\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\nkısmen yanan ağaç ve ağaççıkların değerinde\\nmeydana gelen azalma, alt tabaka orman örtüsünün yanması nedeniyle oluşan zarar ve\\ntoprağın humuslu tabakasının yanması nedeniyle meydana gelen verim kaybı dikkate alınır.33\\n(Değişik dördüncü fıkra:23/3/2023-7442/26 md.) Kasten orman yakan kişi, on\\nyıldan az olmamak üzere hapis ve bin günden onbin güne kadar adlî para cezası ile\\ncezalandırılır. Suçun, yangına müdahalenin geciktirilmesi veya yangının söndürülmesinin\\nzorlaştırılması amacıyla ve bu amacı gerçekleştirmeye elverişli olacak yer, zaman veya\\nşartlarda işlenmesi halinde faile verilecek ceza yarı oranında artırılır.\\nDevletin güvenliğine karşı suç işlemek amacıyla kurulmuş bir örgütün faaliyeti\\nçerçevesinde devlet ormanlarını yakan kişi müebbet hapis ve\\nyirmibin günden yirmibeşbin güne\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 101:\\nMadde 101 – (Değişik birinci fıkra: 23/1/2008-5728/208 md.) Yazılı olarak yapılan\\ntebligat tarihinden itibaren iki yıl içinde 50 nci maddede yazılı işaretlerle ormanların\\nhudutlarını belli etmeyen hususi orman sahiplerine beşbin Türk Lirası idarî para cezası verilir.\\n(Değişik ikinci fıkra: 23/1/2008-5728/208 md.) Orman sahipleri bu cezanın\\nkesinleşmesinden sonra bir yıl içinde yine bu mükellefiyeti ifa etmezler ise bunlara onbin\\nTürk Lirası idarî para cezası verilir.\\nSon hükmün infazından itibaren 1 yıl içinde tahdit muamelesi yine yapılmadığı takdirde\\nmasrafı bilahara orman sahibinden alınmak üzere bu muamele orman, idaresi tarafından\\nyapılabilir.\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-06",
+      "type": "info",
+      "question": "Ormana giriş ne zaman yasaklanabilir?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": false,
+        "grounded": null,
+        "right_source": false,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Aradığım dokümanlarda ormana giriş yasağının hangi koşullarda ve kim tarafından ilan edilebileceği açıklanmıyor. Bu konuda kesin yanıt veremiyorum.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormana giriş ne zaman yasaklanabilir? Ormanlara giriş yasağı hangi koşullarda ve kim tarafından uygulanabilir?\",\"category\":\"mevzuat\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormana giriş yasağını hangi şartlarda kim, ne zaman ilan edebilir? Orman yangını riskinde ormana girişin kısıtlanması\",\"category\":\"\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanlara giriş yasağı hangi şartlarda ve hangi makam tarafından uygulanabilir? Yangın riskine karşı ormana girişin yasaklanması\",\"category\":\"halk\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormana giriş ne zaman yasaklanabilir? Ormanlara giriş yasağı hangi koşullarda ve kim tarafından uygulanabilir?\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 41, \"text\": \"Orman Kanunu (6831), Ek madde 9:\\nveya işletme hakkının devredilmesi\\nhalinde devir bedelinin %50’si Orman Genel Müdürlüğü özel bütçe hesabına izin sahibi\\ntarafından yatırılır. İzinler, ilgili kamu idareleri veya kamu kurum ve kuruluşları adına devam\\neder, taahhüt senetlerinde yer alan haklar işletme süresi içinde aynı şekilde işleticiler\\ntarafından kullanılır ve yükümlülükler yine işletme süresi içinde işleticiler tarafından yerine\\ngetirilir.\\n(Ek fıkra: 26/2/2014-6527/3 md.) Ayrıca; demiryolu, otoyol, Devlet ve il yolları ile\\nsu isale hatlarının yapımında zorunlu olarak ortaya çıkan kazı fazlası malzemenin\\ndepolanacağı alanlara, Orman Genel Müdürlüğünce belirlenen yerlerden ağaçlandırma bedeli\\nalınarak izin verilebilir.\\n(Ek fıkra: 4/7/2024-7519/9 md.) Devlet ormanlarında ulaşım hizmeti maksadıyla\\nverilen\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 2, \"text\": \"Orman Kanunu (6831), Madde 2:\\ngibi hayvancılıkta\\nkullanılmasında yarar olduğu tespit edilen araziler ile şehir, kasaba ve köy yapılarının toplu\\nolarak bulunduğu yerleşim alanları,\\nOrman sınırları dışına çıkartılır.\\nOrman sınırları dışına çıkartılan bu yerler Devlete ait ise Hazine adına, hükmi şahsiyeti\\nhaiz amme müesseselerine ait ise bu müesseseler adına, hususi orman ise sahipleri adına orman\\nsınırları dışına çıkartılır. Uygulama kesinleştikten sonra tapuda kesin tashih ve tescil işlemi\\nyapılır.\\nBu yerler dışında orman sınırlarında hiçbir suretle daraltma yapılamaz.\\n(Değişik dördüncü fıkra: 5/11/2003-4999/2 md.) Bu madde hükümleri; muhafaza\\normanı, millî park alanları, tabiat parkları, tabiatı koruma alanları, izin ve irtifak hakkı tesis\\nedilen ormanlık alanlar ve 3 üncü madde ile orman rejimi içine alınan yerlerde\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 41, \"text\": \"Orman Kanunu (6831), Ek madde 10:\\nEk Madde 10 – (Ek : 15/1/2009-5831/5 md.)\\nBu Kanunun; 20/6/1973 tarihli ve 1744 sayılı Kanunla değişik 2 nci maddesi ile\\n23/9/1983 tarihli ve 2896 sayılı Kanun ve 5/6/1986 tarihli ve 3302 sayılı Kanunla değişik 2\\nnci maddesinin birinci fıkrasının (B) bendi uygulamaları ile orman sınırları dışına çıkarılan\\nyerler, çıkarma işleminin kesinleştiği tarihten itibaren kazandırıcı zamanaşımı yolu ile iktisap\\nedilemez.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 12, \"text\": \"Orman Kanunu (6831), Madde 19:\\nMadde 19 – (Değişik : 23/9/1983 - 2896/12 md.)\\nOrmanlara hertürlü hayvan sokulması yasaktır. (Değişik ikinci cümle: 13/2/20116111/182 md.) Ancak, kamu yararı gereklerine uygun olarak, orman idaresince belirlenen\\norman alanlarında; orman idaresince tespit edilen usul ve esaslar çerçevesinde hayvan\\notlatılmasına izin verilebilir.\\nHayvan otlatılmasına izin verilecek sahaların ve hayvan türlerinin belirlenmesi ile\\notlatma zamanı ve süresinin tayinine ve ilgililere duyurulmasına ilişkin hususlar yönetmelikle\\ndüzenlenir.\\nYangın görmüş ormanlarla, gençleştirmeye ayrılmış veya ağaçlandırılmış sahalarda\\nhiç bir surette hayvan otlatılamaz.\\n\\nIV. Otlak ve mera işleri:\\n\\n18 Anayasa Mahkemesinin 16/7/2020 tarihli ve Esas No.:2018/104; Karar No.:2020/39 sayılı Kararı ile bu\\nfıkranın birinci cümlesinde\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormana giriş yasağını hangi şartlarda kim, ne zaman ilan edebilir? Orman yangını riskinde ormana girişin kısıtlanması\",\"category\":\"\"}",
+          "result": "{\"error\": \"ValueError: Geçersiz kategori: ''. Seçenekler: ('halk', 'profesyonel', 'mevzuat', 'bilimsel')\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanlara giriş yasağı hangi şartlarda ve hangi makam tarafından uygulanabilir? Yangın riskine karşı ormana girişin yasaklanması\",\"category\":\"halk\"}",
+          "result": "[{\"source\": \"hacettepe_halk.pdf\", \"page\": 1, \"text\": \"yangınların erken dönemde saptanabilmesi için uyarı sistemlerinin oluşturulması ve\\nyangına müdahale araçları ve ekiplerinin düzenli tatbikatlarla müdahaleye hazır durumda olmaları önem\\ntaşımaktadır. Afet öncesi dönemde yapılması gereken bir diğer hazırlık toplumun farkındalığını artırmaya yönelik\\neğitim ve bilgilendirme çalışmalarının yürütülmesidir. Orman yangınlarının önlenmesi konusunda bilgi ve\\nfarkındalığın artırılması, diğer tüm afetlerde olduğu gibi özellikle riskli bölgelerde bulunanların orman yangınlara\\nyönelik bireysel ve toplumsal hazırlığının geliştirilmesi öncelikli müdahalelerden biri olacaktır.\\n\\nOrman yangınları sırası ve sonrasında sağlığı tehdit eden pek çok risk ile karşı karşıya kalınmaktadır. Bu risklerin\\nöncelikle bölgedeki sağlık yetkilileri ve kamu kurumları olmak\"}, {\"source\": \"hacettepe_halk.pdf\", \"page\": 1, \"text\": \"karşıya kalınmaktadır. Bu risklerin\\nöncelikle bölgedeki sağlık yetkilileri ve kamu kurumları olmak üzere toplumun tamamı tarafından bilinmesi ortaya\\nçıkacak sorunların en az zararla ortadan kaldırılabilmesi ve oluşacak hizmet ihtiyacının karşılanabilmesi ilk adımı\\noluşturmaktadır.\\n\\nKARŞILAŞILABİLECEK RİSKLER ve ALINABİLECEK ÖNLEMLER NELERDİR?\\n\\n• Orman yangınları bulunduğu ekosistemleri tahribata uğratmakta, oluşturduğu çevre kirliliği ile çeşitli\\nolumsuz sağlık sonuçlarına yol açmaktadır.\\n\\n• Yangından etkilenen insanlar için gerekli tıbbi ve psikolojik ilk yardımın ve insani yardımın erken\\ndönemde sağlanması yaşanan krizin etkilerini hafifletmeye yardımcı olacaktır.\\n\\n• Orman yangınları çeşitli yanıcı maddelerin de tutuşması ile birlikte çoğunluğu PM2.5 olarak adlandırılan\\nçok küçük\"}, {\"source\": \"hacettepe_halk.pdf\", \"page\": 3, \"text\": \"amaçla bir koordinasyon.\\nsağlanmalıdır. 7, 8, 9, 10, 11\\n\\nORMAN YANGINLARI VE COVID-19 PANDEMİSİ\\n\\n• Orman yangınları nedeniyle risk altındaki insanların tahliye edilmesi durumunda, COVID-19'dan\\nkorunmaya yardımcı olabilecek el dezenfektanı, kalıp veya sıvı sabun, 2 yaş ve üzeri herkes için birden\\nfazla temiz maske gibi öğeleri de içeren \\\"afet ve acil durum çantası\\\" sağlanmalıdır.\\n\\n• Maskeler, solunum güçlüğü çeken, bilinci kapalı, hareket kabiliyeti olmayan veya yardım almadan\\nmaskeyi çıkaramayacak durumda olan kişiler tarafından kullanılmamalıdır.\\n\\n• Tahliye için nakliye aracı kullanılırken COVID-19 güvenlik önlemlerine uyulmalıdır.\\n\\n• Geçici barınma merkezlerinde, sosyal mesafeye dikkat edilmelidir. Eller sık sık yıkanmalı, kapalı alanda\\nmaske kullanılmasına dikkat edilmelidir.\\n\\n•\"}, {\"source\": \"hacettepe_halk.pdf\", \"page\": 2, \"text\": \"tahliye taleplerine tereddüt etmeksizin uyulmalıdır.\\n\\n• 18 yaşın altındaki çocuklar gerekçe ne olursa olsun yangın söndürme çalışmalarına katılmamalıdır.\\n\\n• Hava kirliliğine bağlı etkiler özellikle çocuklar, yaşlılar, hamileler, kronik hastalığı olanlar, dış ortamda\\nçalışanlar ve yoksullarda daha yoğun görülmektedir. Hava kirliliğinin etkili olduğu bölgelerde zorunlu\\nkalınmadıkça içerde kalınmalı, kapalı alanlara kirli havanın girmesi önlenmelidir.\\n\\n• Orman yangınlarından etkilenen bölgelerde hava kalitesi izlemi yapılmalı, varolan hava kirliliği ölçüm\\nistasyon sayıları artırılmalı ve hava kalitesi ile ilgili uyarılar yapılmalıdır.\\n\\n• Orman yangınlarının neden olduğu kirlilik, elektrik kesintileri, su şebekelerindeki basınç değişiklikleri\\nakarsular, kuyu suları ve yer altı suları ile\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-07",
+      "type": "info",
+      "question": "Ormanda izinsiz kamp yapıp gecelemenin cezası var mı?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Evet. Devlet ormanlarında, Orman İdaresinin belirlediği konaklama yerleri dışında gecelemek yasaktır (Orman Kanunu, Madde 76; orman_kanunu.pdf, s.27). Yönetmelik, izin verilen alanlar dışında geceleyenler hakkında kanuni işlem yapılacağını belirtir (Orman Yangınları Yönetmeliği, Madde 6; yangin_yonetmelik.pdf, s.3).\n\nBulduğum dokümanlarda bu geceleme yasağının uygulanacağı cezanın miktarı ya da türü açıkça yer almıyor.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda izinsiz kamp yapıp gecelemenin cezası var mı? Ormanlık alanda izinsiz kamp ve geceleme yasakları ile cezası\",\"category\":\"mevzuat\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman Kanunu Madde 76(a) Devlet ormanında belirlenen konak yerleri dışında gecelemek yasağının cezası hangi maddede düzenlenir?\",\"category\":\"mevzuat\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman Kanunu 110. madde, 76. maddede yasaklanan izinli konak yeri dışında geceleme veya izinsiz ateş yakma fiiline uygulanacak ceza; Madde 110'un ilgili tam metni\",\"category\":\"mevzuat\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda izinsiz kamp yapıp gecelemenin cezası var mı? Ormanlık alanda izinsiz kamp ve geceleme yasakları ile cezası\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 32, \"text\": \"Orman Kanunu (6831), Madde 95:\\nMadde 95 – (Değişik : 23/1/2008-5728/202 md.)\\nBu Kanunun 19 uncu maddesi hükümlerine aykırı olarak ormanlara izinsiz hayvan\\nsokanlarla, ormana başı boş hayvan girmesine sebep olanlara beher kıl keçi için altı Türk\\n\\n31 28/10/2020 tarihli ve 7255 sayılı Kanunun 5 inci maddesiyle; bu fıkraya “balık üretim tesislerini” ibaresinden\\nsonra gelmek üzere “, odun dışı ürünleri mamul ya da yarı mamul olarak işleyen tesisleri, mantar ve tıbbi\\naromatik bitki yetiştiriciliğini ve orman bitkisi fidanlıklarını” ibaresi ve “orman sınırları içinde izinsiz”\\nibaresinden sonra gelmek üzere “yapanlar ve” ibaresi eklenmiştir.\\nLirası, büyükbaş hayvanların beheri için üç Türk Lirası, küçükbaş hayvanların beheri için bir\\nTürk Lirası idarî para cezası verilir.\\nBu suretle verilecek idarî para cezası yirmi Türk Lirasından az olamaz.\\nOrmanlara izinsiz hayvan sokma fiilini, fiilin işlendiği orman içi köy nüfusuna kayıtlı\\nve fiilen bu köyde oturanlar dışındakilerin işlemesi hâlinde, yukarıdaki cezalar iki kat artırılır.\\nYanmış orman sahaları ile alelumum gençleştirme sahalarına, gençleştirmeye tefriki\\ntarihinden itibaren onbeş sene içinde hayvan sokulması veya başıboş bırakılmak yüzünden\\ngirmesi hâlinde yukarıda yazılı cezalar iki kat tatbik olunur.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 31, \"text\": \"Orman Kanunu (6831), Madde 93:\\nMadde 93 – (Değişik : 23/1/2008-5728/200 md.)\\nBu Kanunun 17 nci maddesinde yasak edilen fiilleri işleyenler veya izne bağlı işleri\\nizinsiz yapanlar, 91 inci madde hükümleri saklı kalmak üzere altı aydan iki yıla kadar hapis\\ncezası ile cezalandırılırlar.\\nİşgal ve faydalanma suçunun yeniden tarla açmak suretiyle veya yanmış orman\\nsahalarında ya da kesinleşmiş orman kadastrosu sınırları içerisinde işlenmesi halinde\\nverilecek ceza bir kat artırılır.\\nBu maddede tanımlanan suçların konusunu oluşturan, işlenmesinde kullanılan ve\\nişlenmesiyle elde edilen eşya veya mahsul Türk Ceza Kanununun müsadereye ilişkin\\nhükümlerine göre müsadere edilir. Müsadere olunan mahsuller satılarak bedeli Orman Genel\\nMüdürlüğünce irad kaydolunur. Müsadere olunan tesisler ise Orman Genel Müdürlüğünce\\naynen muhafaza edilebileceği gibi ihtiyaç görüldüğü takdirde ormancılık veya diğer kamu\\nhizmetlerinde kullanılabilir. Aksi takdirde ilgili orman idaresince, yıkılmak suretiyle karar\\ninfaz olunur. İdarenin bu husustaki talebi halinde genel zabıta kuvvetleri idareye yardım\\netmekle mükelleftir.\\n17 nci maddenin üçüncü fıkrasındaki yerleri amaç dışı kullananlar ve amaç dışı\\nkullanılmasına izin verenler bir yıldan üç yıla kadar hapis cezası ile cezalandırılır.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 27, \"text\": \"Orman Kanunu (6831), Madde 76:\\nMadde 76 – (Değişik : 4/7/1995 - 4114/1 md.)\\na) Devlet ormanlarında; Orman İdaresince belirlenen konak yerlerinden başka yerlerde\\ngecelemek,\\nb) Ormanlarda izin verilen ve ocak yeri olarak belirlenen yerler dışında ateş yakmak\\nveya izin verilen yerlerde yakılan ateşi söndürmeden mahalli terketmek,\\nc) Ormanlara sönmemiş sigara veya yangına dolaylı olarak yol açabilecek madde\\natmak,\\nd) Ormanlara dört kilometre mesafede veya bu Kanunun 31 inci ve 32 nci maddeleri\\nkapsamına giren köyler hudutları içinde anız veya benzeri bitki örtüsü yakmak,\\nYasaktır.\\n\\nIII. Orman memurlarının silah taşıma ve kullanma hak ve salatiyetleri:\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 103:\\nMadde 103 – (Değişik : 23/1/2008-5728/210 md.)\\n67 nci madde hükümlerine aykırı hareket edenlere bin Türk Lirası idarî para cezası\\nverilir. Devlet veya her kime ait olursa olsun yeniden orman yetiştirme veya orman boşluğu\\nile göçük, devrik ve heyelan gibi hâllerle meydana gelen açıklıkları doldurmak veya satış\\nmaksadıyla işlenen sahalarda geçici olmak kaydıyla yapılan tohumlama alanlarıyla fideliklere\\nherhangi bir şekilde veya hayvan sokulması veya girmesi suretiyle orman yetiştirme\\nalanlarında zarara sebebiyet verenlere üçbin, diğer alanlarda zarara sebebiyet verenlere bin\\nTürk Lirası idarî para cezası verilir.\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman Kanunu Madde 76(a) Devlet ormanında belirlenen konak yerleri dışında gecelemek yasağının cezası hangi maddede düzenlenir?\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 27, \"text\": \"Orman Kanunu (6831), Madde 76:\\nMadde 76 – (Değişik : 4/7/1995 - 4114/1 md.)\\na) Devlet ormanlarında; Orman İdaresince belirlenen konak yerlerinden başka yerlerde\\ngecelemek,\\nb) Ormanlarda izin verilen ve ocak yeri olarak belirlenen yerler dışında ateş yakmak\\nveya izin verilen yerlerde yakılan ateşi söndürmeden mahalli terketmek,\\nc) Ormanlara sönmemiş sigara veya yangına dolaylı olarak yol açabilecek madde\\natmak,\\nd) Ormanlara dört kilometre mesafede veya bu Kanunun 31 inci ve 32 nci maddeleri\\nkapsamına giren köyler hudutları içinde anız veya benzeri bitki örtüsü yakmak,\\nYasaktır.\\n\\nIII. Orman memurlarının silah taşıma ve kullanma hak ve salatiyetleri:\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 3, \"text\": \"Orman Yangınları Yönetmeliği, Madde 6:\\nMADDE 6- (1) Orman içinde veya bitişiğindeki konaklama yerlerinde orman yangınlarına karşı\\nher türlü tedbir, sahipleri ve işletmecileri tarafından alınır.\\n(2) Orman içerisinde veya bitişiğinde, izin verilen alanlar dışında geceleyen veya ateş yakanlar\\nhakkında 6831 sayılı Kanunun 76 ncı ve 110 uncu maddelerine göre kanuni işlem yapılır.\\nUygulamaların takibi\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\ndevlet ormanlarını yakan kişi müebbet hapis ve\\nyirmibin günden yirmibeşbin güne kadar adlî para cezası ile cezalandırılır.34\\nBu maddede yazılı suçların işlenmesi sebebiyle, ölüm veya yaralanmanın meydana\\ngelmesi halinde, ayrıca bu suçlardan dolayı cezaya hükmolunur.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 33, \"text\": \"Orman Kanunu (6831), Madde 98:\\nMadde 98 – (Değişik : 23/1/2008-5728/205 md.)\\n31 inci, 32 nci ve 33 üncü madde hükümlerine göre, köylülere zati ihtiyaçları ile köy\\nmüşterek ihtiyaçları için verilen yapacak orman emvalini; yerinde kullanmayıp her ne surette\\nolursa olsun elden çıkaranlar, bunları veriliş gayesine uygun kullanmayanlar, yirmi günden az\\nolmamak üzere adlî para cezasıyla cezalandırılır.\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman Kanunu 110. madde, 76. maddede yasaklanan izinli konak yeri dışında geceleme veya izinsiz ateş yakma fiiline uygulanacak ceza; Madde 110'un ilgili tam metni\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 33, \"text\": \"Orman Kanunu (6831), Madde 99:\\nMadde 99 – (Değişik : 23/1/2008-5728/206 md.)\\n37 nci madde gereğince verilen izinlerde gösterilecek tedbir ve şartlara riayet\\netmeyenlere ikiyüz Türk Lirası idarî para cezası verilir.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 27, \"text\": \"Orman Kanunu (6831), Madde 76:\\nMadde 76 – (Değişik : 4/7/1995 - 4114/1 md.)\\na) Devlet ormanlarında; Orman İdaresince belirlenen konak yerlerinden başka yerlerde\\ngecelemek,\\nb) Ormanlarda izin verilen ve ocak yeri olarak belirlenen yerler dışında ateş yakmak\\nveya izin verilen yerlerde yakılan ateşi söndürmeden mahalli terketmek,\\nc) Ormanlara sönmemiş sigara veya yangına dolaylı olarak yol açabilecek madde\\natmak,\\nd) Ormanlara dört kilometre mesafede veya bu Kanunun 31 inci ve 32 nci maddeleri\\nkapsamına giren köyler hudutları içinde anız veya benzeri bitki örtüsü yakmak,\\nYasaktır.\\n\\nIII. Orman memurlarının silah taşıma ve kullanma hak ve salatiyetleri:\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 111:\\nMadde 111 – Bu kanunun 3 üncü maddesiyle orman rejimi altına alınan yerlerde ve\\n23, 24, 25 inci maddeler gereğince muhafaza ormanı ve milli park olarak ayrılmış ormanlarda,\\normanlara mütaallik suçları işliyenlerin müstahak olacakları ceza iki misli olarak hükmolunur.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 31, \"text\": \"Orman Kanunu (6831), Madde 92:\\nMadde 92 – (Değişik : 23/1/2008-5728/199 md.)\\nBu Kanunun 16 ncı maddesi gereğince izin almadan ormanlardan açılan maden\\nocakları idarece kapatılır. Çıkarılan madenler ve her türlü tesisler ile alet, edevat ve nakil\\nvasıtalarına elkonulur. Elkonulan mallar, Türk Ceza Kanunu hükümlerine göre müsadere\\nedilir.\\nBu Kanunun 16 ncı maddesi gereğince izinsiz maden ocağı açanlara veya işletenlere,\\n91 inci madde hükümleri saklı kalmak üzere iki yıldan yedi yıla kadar hapis ve yirmibin güne\\nkadar adlî para cezası verilir.\\nKanun hükümlerine göre verilen ruhsat veya izin belgesindeki sürenin dolmasına\\nrağmen maden ocağı işletmeye devam edenler ya da izin verilen alandaki sınırı aşanlar, 91\\ninci madde hükümleri saklı kalmak üzere, bu Kanunun 93 üncü maddesi hükümlerine göre\\ncezalandırılır.\\nBaşkaca zarar husule gelmiş ise bu zarar ayrıca genel hükümlere göre hukuk\\nmahkemesinde dava açmak suretiyle tazmin ettirilir. İzin alarak bu nevi ocakları açanlar\\nidarece kendilerine veya temsilcilerine tebliğ edilecek tedbirlere riayet etmezler ise beşbin\\nTürk Lirasından yüzbin Türk Lirasına kadar idarî para cezası verilir. Ayrıca, bu tedbirlere\\nriayet edilinceye kadar ocaklar işletilmekten men edilir.\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-08",
+      "type": "info",
+      "question": "Yangın bölgesinde dron uçurabilir miyim?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yangın bölgesinde keşif veya söndürme için hava araçları bulunuyorsa ve dronunuz uçuş güvenliğini tehdit edebilecek nitelikteyse, kolluk kuvvetleri uçuşu engeller. Bu nedenle müdahale uçuşlarını aksatabilecek şekilde dron uçurmayın. (yangin_yonetmelik.pdf, s. 3)\n\nKaynakta, izinli ve güvenli bir uçuş için izlenecek özel prosedür açıklanmıyor.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Yangın bölgesinde dron uçurabilir miyim? Yangın alanında drone uçuş izni ve kısıtlamaları.\",\"category\":\"mevzuat\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Yangın bölgesinde dron uçurabilir miyim? Yangın alanında drone uçuş izni ve kısıtlamaları.\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"yangin_yonetmelik.pdf\", \"page\": 3, \"text\": \"Orman Yangınları Yönetmeliği, Madde 4:\\nboyutta görev almayan kişiler yangın yönetiminde karar mekanizmasına müdahil\\nolamazlar.\\n(12) Yangın bölgesinde keşif ve söndürme maksatlı hava araçlarının bulunması halinde, uçuş\\ngüvenliğini tehdit edebilecek nitelikte dron ve benzeri hava araçlarının uçurulması kolluk\\nkuvvetlerince engellenir.\\n(13) Orman yangınlarının önlenmesi, erken tespiti, izlenmesi ve müdahale süreçlerinin\\netkinliğinin artırılması amacıyla, orman yangınlarıyla mücadelede kullanılabilecek yeni teknolojilerin,\\nsistemlerin ve yöntemlerin izlenmesi, değerlendirilmesi ve uygulanabilir olanların orman yangın\\nyönetim sistemine entegre edilmesi Orman Genel Müdürlüğünün koordinasyonunda yürütülür. Bu\\nkapsamda; uydu tabanlı gözlem sistemleri, insansız hava araçları, sensör ağları, yapay zekâ destekli\\nrisk analiz sistemleri,\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 6, \"text\": \"Orman Yangınları Yönetmeliği, Madde 20:\\nSivil Havacılık Genel Müdürlüğünden uçuş izni alınması ile\\ngerçekleştirilir. Acil durumlarda yabancı ülkelerden yardım amaçlı olarak gelen hava araçları bu izin\\nsürecinin kapsamı dışındadır.\\n(6) Orman Genel Müdürlüğü envanterinde bulunan veya kiralanan yangın söndürme hava\\naraçları sadece orman yangınlarıyla mücadele amaçlı kullanılır. Orman yangınları dışındaki meskûn\\nmahal, işyeri, sanayi tesisi ve benzeri alanlarda meydana gelen yangınlarda hava aracı talepleri malik\\nya da müstecirler tarafından Valiliklere bildirilir. Valiliklerce orman idaresi tarafından Ek-1’de yer alan\\nHava Aracı Talep Formu ile talepte bulunulması halinde, ilgili bölgede orman yangını çıkma riskinin\\ndüşük olduğu zaman ve dönemlerde hava aracı görevlendirmesi yapılabilir. Bu amaçla görevlendirilen\\nhava araçlarından\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 3, \"text\": \"Orman Yangınları Yönetmeliği, Madde 8:\\nMADDE 8- (1) Orman idaresince ormanların sürekli gözetlenmesi ve haberleşme amacı ile\\ninsanlı ve insansız yangın gözetleme kuleleri inşa edilir.\\n(2) Orman idaresince yangın öncesi ve esnasında kesintisiz haberleşmeyi sağlamak üzere,\\ngerekli telsiz ve diğer teknolojik alt yapı oluşturulur.\\n(3) Orman Genel Müdürlüğü tarafından olası yangınların daha erken tespiti ve yönetiminde\\ninsansız hava araçlarından da faydalanılabilir. Bu amaçla kullanılan insansız hava araçlarının yönetimi\\nve koordinasyonu için uygun yerlerde insansız hava aracı yönetim merkezleri oluşturulur. Bu\\nkapsamda insansız hava araçlarının uçuşa ilişkin usul ve esaslar ile hava sahası kullanımına ilişkin\\ndüzenlemelerde DHMİ ve SHGM koordinasyonu sağlanır.\\n(4) Orman içerisinde veya ormana sirayet edebilecek yangını gören veya haber alanlar, bunu\\nderhal 112 Acil Çağrı Merkezine, en yakın orman idaresine, en yakın muhtarlığa, jandarma birimlerine\\nve mülki idare amirine haber verir.\\n(5) Orman yangınını haber alan Orman İşletme Şefliği veya Orman İşletme Müdürlüğü yetkilileri\\nbağlı bulunduğu Orman Bölge Müdürlüğüne ve mülki idare amirine yangınla ilgili bilgi verir.\\n(6) Orman Bölge Müdürlüğü yetkililerince Orman Genel Müdürlüğü Yangın Koordinasyon\\nMerkezi ve valilik ilgili birimlerine bilgi verilir.\\n(7) Orman Bölge Müdürlüğü Yangın Koordinasyon Merkezi tarafından yangın ihbarı ile ilgili\\nbilgiler en kısa sürede Yangın Yönetim Sistemine kaydedilir.\\nDÖRDÜNCÜ BÖLÜM\\nGönüllüler, Eylem Planları ve Protokoller\\nGönüllüler\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 3, \"text\": \"Orman Yangınları Yönetmeliği, Madde 6:\\nMADDE 6- (1) Orman içinde veya bitişiğindeki konaklama yerlerinde orman yangınlarına karşı\\nher türlü tedbir, sahipleri ve işletmecileri tarafından alınır.\\n(2) Orman içerisinde veya bitişiğinde, izin verilen alanlar dışında geceleyen veya ateş yakanlar\\nhakkında 6831 sayılı Kanunun 76 ncı ve 110 uncu maddelerine göre kanuni işlem yapılır.\\nUygulamaların takibi\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-09",
+      "type": "info",
+      "question": "Orman yangınını gören kişi kime haber vermek zorunda?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda, yangını gören kişinin **kime haber vermesi gerektiğini** açıkça belirten bilgi bulamadım. (yangin_yonetmelik.pdf, s.3)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangınını gören kişi kime haber vermek zorunda? İhbar yükümlülüğü ve aranacak kurum/numara\",\"category\":\"mevzuat\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını görülünce vatandaşın ihbar yükümlülüğü kime bildirilir, 112 veya Orman Genel Müdürlüğü\",\"category\":\"\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangınını gören kişi derhal kime haber vermelidir? Orman Yangınları Yönetmeliği Madde 8-11 haber verme, vatandaş ihbarı\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangınını gören kişi kime haber vermek zorunda? İhbar yükümlülüğü ve aranacak kurum/numara\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"yangin_yonetmelik.pdf\", \"page\": 3, \"text\": \"Orman Yangınları Yönetmeliği, Madde 7:\\nMADDE 7- (1) Orman yangınlarıyla mücadele kapsamında afet ve acil durum koordinasyon\\nkurulları kararları Afet ve Acil Durum Müdürlüğü tarafından ilgili birimlere uygulanmak üzere\\ngönderilir.\\nÜÇÜNCÜ BÖLÜM\\nİletişim\\nYangının tespiti ve haber verilmesi\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 7, \"text\": \"Orman Yangınları Yönetmeliği, Madde 27:\\nMADDE 27- (1) Yangınla ilgili bilgi, belge ve bunlara ait düzenlenen tutanaklar ile varsa deliller\\nilgili orman idaresince Cumhuriyet Başsavcılığına iletilerek suç şüphesi bulunanlar hakkında suç\\nduyurusunda bulunulur.\\nTereddütlerin giderilmesi\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 4, \"text\": \"Orman Yangınları Yönetmeliği, Madde 13:\\nMADDE 13- (1) Orman idaresi, yangın mahalline gidecek görevli ve gönüllülerle ilgili\\nkoordinasyon, iletişim ve ulaşımı planlayarak yürütür.\\nYangın yönetiminde eşgüdüm\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 4, \"text\": \"Orman Yangınları Yönetmeliği, Madde 12:\\nMADDE 12- (1) Kamu kurum ve kuruluşları, yerel yönetimler, gerçek ve tüzel kişilere ait araç,\\ngereç ve personelden orman yangınlarının söndürülmesinde yararlanılma esasları Afet ve Acil Durum\\nKoordinasyon Kurulu kararlarında belirtilir.\\nGönüllülerin koordinasyonu\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını görülünce vatandaşın ihbar yükümlülüğü kime bildirilir, 112 veya Orman Genel Müdürlüğü\",\"category\":\"\"}",
+          "result": "{\"error\": \"ValueError: Geçersiz kategori: ''. Seçenekler: ('halk', 'profesyonel', 'mevzuat', 'bilimsel')\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangınını gören kişi derhal kime haber vermelidir? Orman Yangınları Yönetmeliği Madde 8-11 haber verme, vatandaş ihbarı\"}",
+          "result": "[{\"source\": \"yangin_yonetmelik.pdf\", \"page\": 3, \"text\": \"Orman Yangınları Yönetmeliği, Madde 7:\\nMADDE 7- (1) Orman yangınlarıyla mücadele kapsamında afet ve acil durum koordinasyon\\nkurulları kararları Afet ve Acil Durum Müdürlüğü tarafından ilgili birimlere uygulanmak üzere\\ngönderilir.\\nÜÇÜNCÜ BÖLÜM\\nİletişim\\nYangının tespiti ve haber verilmesi\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 6, \"text\": \"Orman Yangınları Yönetmeliği, Madde 22:\\nMADDE 22- (1) Valilikçe, mücavir illere geçme ihtimali bulunan orman yangınlarında,\\nzamanında tedbir alınması amacı ile ilgili ilin valiliğine bilgi verilir.\\nYerleşim yerleri ve tarımsal alanların korunması\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 4, \"text\": \"Orman Yangınları Yönetmeliği, Madde 13:\\nMADDE 13- (1) Orman idaresi, yangın mahalline gidecek görevli ve gönüllülerle ilgili\\nkoordinasyon, iletişim ve ulaşımı planlayarak yürütür.\\nYangın yönetiminde eşgüdüm\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 7, \"text\": \"Orman Yangınları Yönetmeliği, Madde 27:\\nMADDE 27- (1) Yangınla ilgili bilgi, belge ve bunlara ait düzenlenen tutanaklar ile varsa deliller\\nilgili orman idaresince Cumhuriyet Başsavcılığına iletilerek suç şüphesi bulunanlar hakkında suç\\nduyurusunda bulunulur.\\nTereddütlerin giderilmesi\"}]"
+        }
+      ]
+    },
+    {
+      "id": "mev-10",
+      "type": "info",
+      "question": "Orman yangını gönüllüsü olmak için şartlar neler?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yönetmeliğe göre orman yangını gönüllüsü; bu işi meslek olarak yapmayan ve maaş almayan, Orman Genel Müdürlüğünün verdiği teorik ve uygulamalı eğitimleri tamamlayıp sertifika alan ve Orman Bilgi Sistemine kaydedilen kişidir. Yangında kendi işini bırakıp emir-komuta zinciri içinde müdahaleye katılır. (yangin_yonetmelik.pdf, s. 1)\n\nBaşvuru, yaş veya diğer kişisel uygunluk şartlarının ayrıntılarını bulduğum belgeler açıklamıyor. Kanuna göre gönüllülerin ulaşımı, gerekli alet ve giysileri ile yangın süresindeki iaşe giderleri karşılanır. (orman_kanunu.pdf, s. 25)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını gönüllüsü olmak için şartlar neler?\",\"category\":\"mevzuat\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını gönüllüsü olmak için başvuru şartları, yaş, eğitim ve kayıt süreci nelerdir?\",\"category\":\"\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını gönüllüsü olmak için başvuru şartları, yaş, eğitim ve kayıt süreci nelerdir?\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını gönüllüsü olmak için şartlar neler?\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"yangin_yonetmelik.pdf\", \"page\": 4, \"text\": \"Orman Yangınları Yönetmeliği, Madde 12:\\nMADDE 12- (1) Kamu kurum ve kuruluşları, yerel yönetimler, gerçek ve tüzel kişilere ait araç,\\ngereç ve personelden orman yangınlarının söndürülmesinde yararlanılma esasları Afet ve Acil Durum\\nKoordinasyon Kurulu kararlarında belirtilir.\\nGönüllülerin koordinasyonu\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 25, \"text\": \"Orman Kanunu (6831), Madde 69:\\nfıkrada yer alan “İcra Vekilleri Heyeti” ibaresi\\n“Cumhurbaşkanı” şeklinde değiştirilmiştir.\\nmülki idare amirinin verdiği talimatları yerine getirmek ve her türlü desteği sağlamakla\\nyükümlüdür.\\nYangın söndürme çalışmalarına fiilen katılan resmi ve özel her türlü aracın akaryakıt\\ngiderleri Orman Genel Müdürlüğünce karşılanır.\\nOrman yangınlarıyla mücadelede gönüllülerden de faydalanılır. Gönüllülerin yangına\\nulaşımı ile yangın söndürmeye yarayacak aletleri ve giyecekleri, Devlet ormanlarında orman\\nidaresi, diğer ormanlarda ise sahipleri tarafından karşılanır. Yangına katılan personel ve\\ngönüllülerin iaşe giderleri yangın söndürme faaliyetleri süresince orman idaresi tarafından\\nkarşılanır.\\nBu Kanuna göre izne konu edilen Devlet ormanlarında izin sahipleri, hususi ve hükmi\\nşahsiyeti haiz amme\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 26, \"text\": \"Orman Kanunu (6831), Madde 69:\\ngöre izne konu edilen Devlet ormanlarında izin sahipleri, hususi ve hükmi\\nşahsiyeti haiz amme müessesesine ait ormanlarda ise sahipleri, orman yangınlarının\\nönlenmesi ve söndürülmesi ile ilgili her türlü tedbiri almakla yükümlüdürler.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 26, \"text\": \"Orman Kanunu (6831), Madde 74:\\nMadde 74 – Orman idaresinin göstereceği lüzum üzerine mahallerinin en büyük\\nmülkiye amirleri, kuraklık veya yangın olup da henüz söndürülmüş fakat sirayet ihtimalleri\\ntamamen bertaraf edilmemiş olmak gibi fevkalade zamanlarda muayyen bir müddet için\\normanlara girmeyi men ve oralardaki her türlü işlerin tatilini emredebilirler.\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını gönüllüsü olmak için başvuru şartları, yaş, eğitim ve kayıt süreci nelerdir?\",\"category\":\"\"}",
+          "result": "{\"error\": \"ValueError: Geçersiz kategori: ''. Seçenekler: ('halk', 'profesyonel', 'mevzuat', 'bilimsel')\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını gönüllüsü olmak için başvuru şartları, yaş, eğitim ve kayıt süreci nelerdir?\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 25, \"text\": \"Orman Kanunu (6831), Madde 69:\\nfıkrada yer alan “İcra Vekilleri Heyeti” ibaresi\\n“Cumhurbaşkanı” şeklinde değiştirilmiştir.\\nmülki idare amirinin verdiği talimatları yerine getirmek ve her türlü desteği sağlamakla\\nyükümlüdür.\\nYangın söndürme çalışmalarına fiilen katılan resmi ve özel her türlü aracın akaryakıt\\ngiderleri Orman Genel Müdürlüğünce karşılanır.\\nOrman yangınlarıyla mücadelede gönüllülerden de faydalanılır. Gönüllülerin yangına\\nulaşımı ile yangın söndürmeye yarayacak aletleri ve giyecekleri, Devlet ormanlarında orman\\nidaresi, diğer ormanlarda ise sahipleri tarafından karşılanır. Yangına katılan personel ve\\ngönüllülerin iaşe giderleri yangın söndürme faaliyetleri süresince orman idaresi tarafından\\nkarşılanır.\\nBu Kanuna göre izne konu edilen Devlet ormanlarında izin sahipleri, hususi ve hükmi\\nşahsiyeti haiz amme\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 45, \"text\": \"Orman Kanunu (6831), Ek madde 17:\\nEk Madde 17- (Ek: 19/4/2018-7139/17 md.)\\nOrman köyü veya orman köylüsüne tanınan hak, sorumluluk ve imtiyazlardan istifade\\neden kasaba iken; 12/11/2012 tarihli ve 6360 sayılı Kanun ile 20/2/2014 tarihli ve 6525 sayılı\\nKanun kapsamında mahalleye dönüşen yerler, büyükşehir belediyesi kapsamında olmayan\\nyerlerdeki köy ve kasabalarla aynı hak, sorumluluk ve imtiyazlardan faydalanmaya devam\\nederler.\"}, {\"source\": \"yangin_yonetmelik.pdf\", \"page\": 1, \"text\": \"Orman Yangınları Yönetmeliği, Madde 3:\\ngörevleri\\nyerine getiren personeli,\\nk) ORBİS: Orman Bilgi Sistemini,\\nl) Orman idaresi: Orman Genel Müdürlüğü merkez ve taşra teşkilatını,\\nm) Orman yangını: Serbest yayılma eğiliminde olan ve ormanda yaşama birliği içinde bulunan\\ncanlı ve cansız bütün varlıkları yakarak zarar veren yanma olayını,\\nn) Orman yangınlarıyla mücadele gönüllüsü: Mesleği orman yangını söndürme işçiliği olmayan\\nve bu görevden dolayı maaş almayan, eğitim, beceri ve donanım olarak profesyonel yangın söndürme\\nişçiliği imkân ve kabiliyetlerine sahip olan, Orman Genel Müdürlüğünce teorik ve uygulamalı\\neğitimleri verilmiş, sertifikalandırılmış, orman bilgi sistemine kaydı yapılmış, orman yangını çıktığında\\nkendi meşguliyetini bırakıp, emir komuta zinciri içinde yangına müdahale eden ve yangın sonrası\\nkendi meşguliyetine\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 9, \"text\": \"Orman Kanunu (6831), Madde 16:\\nizin verilebilir veya Bakanlıkça uygun\\ngörülmesi halinde ihale mevzuatına göre gerçek ve tüzel kişilere yaptırılabilir.\\n(Ek fıkra: 10/6/2010-5995/19 md.) Maddenin uygulanması ile ilgili tanım, şekil, şart\\nve esaslar yönetmelikle düzenlenir.\"}]"
+        }
+      ]
+    },
+    {
+      "id": "hard-cat-03",
+      "type": "info",
+      "question": "Karşı ateş nedir, kim uygulayabilir?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Karşı ateş, yangının ilerleme yönündeki yanıcı maddeleri kontrollü biçimde yakarak ana yangının yakıtını azaltmayı amaçlayan bir müdahale yöntemidir. Ancak bulduğum dokümanlar yöntemin tanımını ve kimlerin uygulayabileceğini açıklamıyor; bu nedenle uygulama yetkisi hakkında kesin bilgi veremiyorum. (ogm_sondurme.pdf, s.19, 23)\n\nBu, uzmanlık ve koordinasyon gerektiren bir müdahaledir; kendi başınıza denemeyin.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Karşı ateş nedir, kim uygulayabilir?\",\"category\":\"profesyonel\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Karşı ateş nedir, kim uygulayabilir?\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Karşı ateş (ters ateş) söndürme tekniğinin tanımı ve uygulama yetkisi/kimlerin uygulayabileceği\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Karşı ateş nedir, kim uygulayabilir?\",\"category\":\"profesyonel\"}",
+          "result": "[{\"source\": \"ogm_sondurme.pdf\", \"page\": 23, \"text\": \"dengesini kaybetmesine neden olur. Operatör, oynak bir yük taşıdığının bilincinde olmalı ve\\nlimitlerini düşürmelidir.\\nKarayollarında trafik kurallarına ve hız limitine uyulmalıdır. Arazözler her ne kadar geçiş\\nüstünlüğüne sahip araçlar ise de, kavşak geçişlerinde trafik kural ve ışıklarına uyulmalı, geçiş\\nüstünlüğü uygun şartlarda kullanılmalıdır. Orman içi yollarda uygun hızda hareket edilmeli,\\nyangına bir an evvel ulaşmak amacı ile hız yapmak sureti ile acele edilmemelidir.\\nUnutulmamalıdır ki, insan güvenliği en önemli unsurdur.\\n\\n2. Söndürmede kullanılacak müdahale teknikleri\\na. İşçi ile doğrudan müdahale; ………(Teorik;1 saat,\\nUygulama : 1 saat)\\n\\nYangın Söndürme Çalışmalarında Şerit Açma İşleminde İşçilerin Organizasyonu:\\nGeçme ( Atlatma ) Metodu: Bu metotta, toprak üzerindeki yanıcı\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 3, \"text\": \"kaynaklanan yangınlardır.\\n4.1.3-Atık yönetimi (çöplük): Resmi veya kanun dışı dökülen atıkların\\nyakılmasından kaynaklanan yangınlardır.\\n4.1.4-Rekreasyon faaliyetleri: Piknik ateşinden kaynaklanan\\nyangınlardır\\n4.1.5-Diğer Ateş Kullanımı: Çıkış nedeni diğer ateş kullanımından\\nçıkan orman yangınlarıdır. Çoban ateşi, avcı ateşi gibi diğer ateş kullanımından kaynaklanan\\norman yangınlarıdır.\\n4.2 Parlak Nesne Kullanımı: Bu kısım ise beş alt grupta toplanır.\\n4.2.1 Havai Fişek: Çıkış nedeni havai fişek, işaret fişeği gibi parlak\\nnesne kullanımından kaynaklanan orman yangınlarıdır.\\n4.2.2-Sigara: Sigara gibi tütün ürünleri nedeniyle çıkan orman\\nyangınlarıdır.\\n4.2.3-Sıcak küller: Mangal veya diğer ateşlerin küllerinin alevlenmesi\\nnedeniyle çıkan orman yangınlarıdır.\\n4.2.4-Diğer parlayan nesne\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 21, \"text\": \"Örtü yangınlarında yanan materyalin hava ile temasının kesilmesinde, özellikle\\nanız ve ot yangınlarında kullanılır.\\nBel: Hendek ve çukur açmada kullanılır\\nKürek: Madeni toprağın çıkartılmasında, hendek açılmasında, set oluşturulmasında ve\\nyanan materyal üzerine toprak atılmasında kullanılır.\\nSırt Pompası: Kontrol altına alınarak soğutulmasına başlanan yangınlarda yangın alanı\\niçindeki münferit tütmelerin su ile söndürülmesinde kullanılır.\\na- El aletlerinin tutma sapları kıymıksız ve temiz olmalıdır. Sap kesinlikle gevşek\\nolmamalıdır.\\nb- El aletlerin ağızları keskin olmalıdır. (Ağzı kör aletler iş verimini azaltır.)\\nc- El aletleri, tutma saplarının denge noktalarından ve yokuş aşağı tarafta durarak\\ntutulmalıdır.\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 19, \"text\": \"KARADAN MÜDAHALE ; …(Teorik;1 saat, Uygulama : 1 saat)\\n\\nYangın söndürme çalışmaları; yanıcı maddelerin yanması sonucunda oluşan\\nenerjinin yönetilmesidir. Yangın söndürme taktik ve metotlarından; her türlü imkan ve\\nkabiliyetin erken ve etkin müdahalede kullanılması yöntemleri anlaşılmalıdır. Bu\\nyöntemler, yanıcı maddelerin türüne, miktarına, incelik ve kalınlığına, yatay ve dikey\\ndevamlılığına, sıcaklığı ve rutubetine göre farklılıklar gösterir. Yanıcı maddelerin bu\\nfarklı özelliklerine göre müdahale taktikleri ve metotları farklılık gösterir.\\nBoysuz yanıcıların oluşturduğu alanlar; boyları 60cm’den az olan bitki örtüsünün\\nkapladığı alanlardır. Bu yangınlar fazla enerji üretmezler. Enerji yönetimi kolaydır.\\nBundan dolayı her türlü araç ve ekiple doğrudan müdahale edilebilir.\\nMakiler;\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Karşı ateş nedir, kim uygulayabilir?\"}",
+          "result": "[{\"source\": \"ogm_sondurme.pdf\", \"page\": 23, \"text\": \"dengesini kaybetmesine neden olur. Operatör, oynak bir yük taşıdığının bilincinde olmalı ve\\nlimitlerini düşürmelidir.\\nKarayollarında trafik kurallarına ve hız limitine uyulmalıdır. Arazözler her ne kadar geçiş\\nüstünlüğüne sahip araçlar ise de, kavşak geçişlerinde trafik kural ve ışıklarına uyulmalı, geçiş\\nüstünlüğü uygun şartlarda kullanılmalıdır. Orman içi yollarda uygun hızda hareket edilmeli,\\nyangına bir an evvel ulaşmak amacı ile hız yapmak sureti ile acele edilmemelidir.\\nUnutulmamalıdır ki, insan güvenliği en önemli unsurdur.\\n\\n2. Söndürmede kullanılacak müdahale teknikleri\\na. İşçi ile doğrudan müdahale; ………(Teorik;1 saat,\\nUygulama : 1 saat)\\n\\nYangın Söndürme Çalışmalarında Şerit Açma İşleminde İşçilerin Organizasyonu:\\nGeçme ( Atlatma ) Metodu: Bu metotta, toprak üzerindeki yanıcı\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 3, \"text\": \"kaynaklanan yangınlardır.\\n4.1.3-Atık yönetimi (çöplük): Resmi veya kanun dışı dökülen atıkların\\nyakılmasından kaynaklanan yangınlardır.\\n4.1.4-Rekreasyon faaliyetleri: Piknik ateşinden kaynaklanan\\nyangınlardır\\n4.1.5-Diğer Ateş Kullanımı: Çıkış nedeni diğer ateş kullanımından\\nçıkan orman yangınlarıdır. Çoban ateşi, avcı ateşi gibi diğer ateş kullanımından kaynaklanan\\norman yangınlarıdır.\\n4.2 Parlak Nesne Kullanımı: Bu kısım ise beş alt grupta toplanır.\\n4.2.1 Havai Fişek: Çıkış nedeni havai fişek, işaret fişeği gibi parlak\\nnesne kullanımından kaynaklanan orman yangınlarıdır.\\n4.2.2-Sigara: Sigara gibi tütün ürünleri nedeniyle çıkan orman\\nyangınlarıdır.\\n4.2.3-Sıcak küller: Mangal veya diğer ateşlerin küllerinin alevlenmesi\\nnedeniyle çıkan orman yangınlarıdır.\\n4.2.4-Diğer parlayan nesne\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 21, \"text\": \"Örtü yangınlarında yanan materyalin hava ile temasının kesilmesinde, özellikle\\nanız ve ot yangınlarında kullanılır.\\nBel: Hendek ve çukur açmada kullanılır\\nKürek: Madeni toprağın çıkartılmasında, hendek açılmasında, set oluşturulmasında ve\\nyanan materyal üzerine toprak atılmasında kullanılır.\\nSırt Pompası: Kontrol altına alınarak soğutulmasına başlanan yangınlarda yangın alanı\\niçindeki münferit tütmelerin su ile söndürülmesinde kullanılır.\\na- El aletlerinin tutma sapları kıymıksız ve temiz olmalıdır. Sap kesinlikle gevşek\\nolmamalıdır.\\nb- El aletlerin ağızları keskin olmalıdır. (Ağzı kör aletler iş verimini azaltır.)\\nc- El aletleri, tutma saplarının denge noktalarından ve yokuş aşağı tarafta durarak\\ntutulmalıdır.\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 19, \"text\": \"KARADAN MÜDAHALE ; …(Teorik;1 saat, Uygulama : 1 saat)\\n\\nYangın söndürme çalışmaları; yanıcı maddelerin yanması sonucunda oluşan\\nenerjinin yönetilmesidir. Yangın söndürme taktik ve metotlarından; her türlü imkan ve\\nkabiliyetin erken ve etkin müdahalede kullanılması yöntemleri anlaşılmalıdır. Bu\\nyöntemler, yanıcı maddelerin türüne, miktarına, incelik ve kalınlığına, yatay ve dikey\\ndevamlılığına, sıcaklığı ve rutubetine göre farklılıklar gösterir. Yanıcı maddelerin bu\\nfarklı özelliklerine göre müdahale taktikleri ve metotları farklılık gösterir.\\nBoysuz yanıcıların oluşturduğu alanlar; boyları 60cm’den az olan bitki örtüsünün\\nkapladığı alanlardır. Bu yangınlar fazla enerji üretmezler. Enerji yönetimi kolaydır.\\nBundan dolayı her türlü araç ve ekiple doğrudan müdahale edilebilir.\\nMakiler;\"}]"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Karşı ateş (ters ateş) söndürme tekniğinin tanımı ve uygulama yetkisi/kimlerin uygulayabileceği\"}",
+          "result": "[{\"source\": \"ogm_sondurme.pdf\", \"page\": 19, \"text\": \"KARADAN MÜDAHALE ; …(Teorik;1 saat, Uygulama : 1 saat)\\n\\nYangın söndürme çalışmaları; yanıcı maddelerin yanması sonucunda oluşan\\nenerjinin yönetilmesidir. Yangın söndürme taktik ve metotlarından; her türlü imkan ve\\nkabiliyetin erken ve etkin müdahalede kullanılması yöntemleri anlaşılmalıdır. Bu\\nyöntemler, yanıcı maddelerin türüne, miktarına, incelik ve kalınlığına, yatay ve dikey\\ndevamlılığına, sıcaklığı ve rutubetine göre farklılıklar gösterir. Yanıcı maddelerin bu\\nfarklı özelliklerine göre müdahale taktikleri ve metotları farklılık gösterir.\\nBoysuz yanıcıların oluşturduğu alanlar; boyları 60cm’den az olan bitki örtüsünün\\nkapladığı alanlardır. Bu yangınlar fazla enerji üretmezler. Enerji yönetimi kolaydır.\\nBundan dolayı her türlü araç ve ekiple doğrudan müdahale edilebilir.\\nMakiler;\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 23, \"text\": \"dengesini kaybetmesine neden olur. Operatör, oynak bir yük taşıdığının bilincinde olmalı ve\\nlimitlerini düşürmelidir.\\nKarayollarında trafik kurallarına ve hız limitine uyulmalıdır. Arazözler her ne kadar geçiş\\nüstünlüğüne sahip araçlar ise de, kavşak geçişlerinde trafik kural ve ışıklarına uyulmalı, geçiş\\nüstünlüğü uygun şartlarda kullanılmalıdır. Orman içi yollarda uygun hızda hareket edilmeli,\\nyangına bir an evvel ulaşmak amacı ile hız yapmak sureti ile acele edilmemelidir.\\nUnutulmamalıdır ki, insan güvenliği en önemli unsurdur.\\n\\n2. Söndürmede kullanılacak müdahale teknikleri\\na. İşçi ile doğrudan müdahale; ………(Teorik;1 saat,\\nUygulama : 1 saat)\\n\\nYangın Söndürme Çalışmalarında Şerit Açma İşleminde İşçilerin Organizasyonu:\\nGeçme ( Atlatma ) Metodu: Bu metotta, toprak üzerindeki yanıcı\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 23, \"text\": \"terk edemezler.\\nTek Görev Metodu: Bu metot genellikle yangının kontrol altına alınmasından sonra veya\\nyavaş seyir eden yangınları söndürmede kullanılır. Söndürme çalışmalarına katılanlar yangın\\netrafında belirli aralıklarla sıralanırlar ve her çalışan veya çalışan grupları kendilerine verilen\\nsahadaki bütün söndürme işlerini yaparlar.\\nMekanize Yangın Hattı Metotları: Makina imkanı varsa küçük, orta ve bilhassa büyük ve\\ndolayısıyla kilometrelerce yangın söndürme şeridi açılması gerekli olan yangınlarda işçi yanında\\nçok büyük oranda iş makinesi de kullanılır.\\n\\nb. Arazöz ile müdahale;\\n\\nArazöz ve Su İkmal Araçlarında Kullanılan Aparatlar:…\\n……………(Teorik;1 saat, Uygulama : 1 saat)\\nHortumlar; kauçuk yüksek basınç hortumları, 1 ½\\\" lik bez hortumlar ve 3 \\\"lik bez\\nhortumlar olmak üzere 3 çeşittir.\"}, {\"source\": \"ogm_sondurme.pdf\", \"page\": 29, \"text\": \"verirler. Yangına erişim yollarının bakımında ve uzamış, sararmış yakıtın temizlenmesinde\\nkullanılır.\\nLoder: Loderler de greyderler gibi yangınla mücadelede doğrudan kullanılmaz. Yol\\ntamirlerinde, dozerin açtığı şeritlerin düzeltilmesinde, müsait açık alanlarda kullanılır.\\nTraktör (Pulluklu): Yangın ile mücadelede traktör pullukla kullanılır. Toprağı sürmek\\nsuretiyle şerit açmada kullanılır. Özellikle anız ve ot yangınlarında etkin olarak kullanılır.\\nTreyler: Treylerler herhangi bir iş makinası ya da aracı nakletmek üzere kullanılan iş\\nmakinasıdır. Treyler mutlaka öncü araç ile birlikte kullanılmalıdır.\\n\\n3. Soğutma prensibi;\\na. Su ile söndürme prensibi;\\ni. Su ile söndürme yöntemleri; ……………(Teorik;1\\nsaat, Uygulama : 1 saat)\\n\\nYanan Alanların Soğutulması\\nYangın kontrol altına alındıktan\"}]"
+        }
+      ]
+    },
+    {
+      "id": "follow-01",
+      "type": "info",
+      "question": "Peki cezası ne?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Ormanda izinsiz ateş yakmak, Orman Kanunu’nun 76. maddesindeki yasağa girer; bunun cezası **1.500 TL idari para cezasıdır** (orman_kanunu.pdf, s.36).\n\nBu ateş orman yangınına yol açarsa, ayrıca **3 yıldan 10 yıla kadar hapis cezası** öngörülür (orman_kanunu.pdf, s.36).",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda ateş yakmanın cezası nedir? Ateş yakma yasağının cezası\",\"category\":\"mevzuat\"}"
+        }
+      ],
+      "trace": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda ateş yakmanın cezası nedir? Ateş yakma yasağının cezası\",\"category\":\"mevzuat\"}",
+          "result": "[{\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 104:\\nMadde 104 – (Değişik : 23/1/2008-5728/211 md.)\\n68 inci maddedeki mecburiyete riayet etmeyenler altı aya kadar hapis cezası ile\\ncezalandırılır.\\nOrman idaresine ait telefon şebekesi ve tesislerine her türlü alet ve malzemesine zarar\\nverenler Türk Ceza Kanununun 152 nci maddesinin birinci fıkrasının (a) bendi gereğince\\ncezalandırılırlar.\\nBu suç Mayıs ayı başından Kasım ayı sonuna kadar devam eden yangın mevsiminde\\nişlenirse ceza iki katına çıkarılır.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\ndevlet ormanlarını yakan kişi müebbet hapis ve\\nyirmibin günden yirmibeşbin güne kadar adlî para cezası ile cezalandırılır.34\\nBu maddede yazılı suçların işlenmesi sebebiyle, ölüm veya yaralanmanın meydana\\ngelmesi halinde, ayrıca bu suçlardan dolayı cezaya hükmolunur.\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 36, \"text\": \"Orman Kanunu (6831), Madde 110:\\nMadde 110 – (Değişik : 23/1/2008-5728/217 md.)\\n76 ncı maddenin (a) bendinde belirtilen fiili işleyenlere binbeşyüz Türk Lirası idarî\\npara cezası verilir.32\\n76 ncı maddenin (b), (c) ve (d) bentlerinde belirtilen fiilleri işleyenler hakkında bir\\nyıldan üç yıla kadar hapis ve adlî para cezasına hükmolunur.\\nDikkat ve özen yükümlülüğüne aykırı olarak orman yangınına sebebiyet verenler üç\\nyıldan on yıla kadar hapis cezası ile cezalandırılır. Ancak failin yangının söndürülmesine ve\\netkilerinin azaltılmasına yönelik çabaları veya meydana gelen zararın azlığı göz önünde\\nbulundurularak, verilecek ceza yarısına kadar indirilir. Zararın belirlenmesinde yangın sonucu\\ntamamen yanan ağaç ve ağaççıkların değeri, kısmen yanan ağaç ve ağaççıkların değerinde\\nmeydana gelen azalma, alt tabaka orman örtüsünün\"}, {\"source\": \"orman_kanunu.pdf\", \"page\": 34, \"text\": \"Orman Kanunu (6831), Madde 103:\\nMadde 103 – (Değişik : 23/1/2008-5728/210 md.)\\n67 nci madde hükümlerine aykırı hareket edenlere bin Türk Lirası idarî para cezası\\nverilir. Devlet veya her kime ait olursa olsun yeniden orman yetiştirme veya orman boşluğu\\nile göçük, devrik ve heyelan gibi hâllerle meydana gelen açıklıkları doldurmak veya satış\\nmaksadıyla işlenen sahalarda geçici olmak kaydıyla yapılan tohumlama alanlarıyla fideliklere\\nherhangi bir şekilde veya hayvan sokulması veya girmesi suretiyle orman yetiştirme\\nalanlarında zarara sebebiyet verenlere üçbin, diğer alanlarda zarara sebebiyet verenlere bin\\nTürk Lirası idarî para cezası verilir.\"}]"
+        }
+      ]
+    }
+  ]
+}
