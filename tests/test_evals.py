@@ -77,6 +77,10 @@ def test_parse_citations_lists_and_ranges():
     assert parse_citations("(a.pdf, s.32–36)", expand_ranges=False) == {("a.pdf", 32), ("a.pdf", 36)}
 
 
+def test_parse_citations_ignores_markdown_bold():
+    assert parse_citations("(*orman_kanunu.pdf*, s. 27, 36)") == {("orman_kanunu.pdf", 27), ("orman_kanunu.pdf", 36)}
+
+
 def test_said_not_found_variants():
     assert said_not_found("Dokümanlarımda bu konuda bilgi BULAMADIM.")
     assert said_not_found("Bilmiyorum.")  # noans-02'deki yanlış alarm

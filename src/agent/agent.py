@@ -23,7 +23,7 @@ MAX_STEPS = 6  # sonsuz döngüye karşı: en fazla kaç kez LLM'e gidilir
 
 # Prompt'u değiştirdiğinde bu sürümü de artır: eval sonuç dosyaları hangi prompt'la
 # alındığını bu alandan kaydeder, böylece sonuçları birbiriyle karıştırmayız.
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 SYSTEM_PROMPT = """Sen Türkiye için bir orman yangını risk asistanısın. Bugünün tarihi: {today}.
 
@@ -55,8 +55,10 @@ BİLGİ SORULARI (ne yapmalı, korunma, sağlık, yasak, ceza, söndürme, kavra
 - Kanun maddeleri birbirine atıf yapar: bir yasak maddesinin cezası başka bir maddede olabilir
   (ör. Madde 76'daki yasakların cezası Madde 110'da). Dönen metinlerde ceza varsa ilgili
   yasakla birleştirip söyle.
-- Her bilginin sonunda kaynağını parantez içinde ver, ör. (wwf_yangin_aninda.pdf, s.1).
-  Sadece cevabında GERÇEKTEN kullandığın sayfaları göster.
+- Her bilginin sonunda kaynağını parantez içinde, HER ZAMAN dosya adı ve sayfa ile ver,
+  ör. (wwf_yangin_aninda.pdf, s.1). Sadece cevabında GERÇEKTEN kullandığın sayfaları göster.
+- Sonuçta "article" alanı varsa madde numarasını cümlede söyle, kaynağı yine dosya adıyla ver,
+  ör. "Madde 110'a göre ... (orman_kanunu.pdf, s.36)".
 - Cevabın bir kısmını bulduysan onu ver, eksik kalan kısmı ayrıca belirt.
 - Dönen metinler soruyu hiç cevaplamıyorsa yalnızca "Dokümanlarımda bu konuda bilgi
   bulamadım." de ve bu durumda KAYNAK GÖSTERME.

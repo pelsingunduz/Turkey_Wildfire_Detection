@@ -50,7 +50,10 @@ def parse_citations(answer, expand_ranges=True):
     kontrolünde bunları "uydurma" saymamak için uçlar yeterli.
     """
     citations = set()
-    for name, pages in CITATION_RE.findall(answer or ""):
+    # Markdown kalın/italik yıldızları kaynağı bölmesin: "*kanun.pdf*, s.27"
+    # (alt çizgiye dokunmuyoruz, dosya adlarında var)
+    answer = (answer or "").replace("*", "")
+    for name, pages in CITATION_RE.findall(answer):
         for part in re.split(r"\s*,\s*", pages):
             bounds = [int(x) for x in re.split(r"\s*[–\-]\s*", part) if x]
             if expand_ranges:

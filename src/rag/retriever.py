@@ -25,7 +25,8 @@ def search_documents(query, category=None, k=DEFAULT_K, client=None, collection=
     ("halk", "profesyonel", "mevzuat", "bilimsel"). client ve collection
     testlerde sahte nesne vermek için.
 
-    Her sonuç: {"source", "page", "category", "text", "distance"}.
+    Her sonuç: {"source", "page", "category", "article", "text", "distance"}.
+    article: mevzuatta madde adı ("Madde 110"), diğer dokümanlarda "".
     distance 0'a ne kadar yakınsa parça soruya o kadar benzer.
     """
     if category is not None and category not in CATEGORIES:
@@ -45,6 +46,7 @@ def search_documents(query, category=None, k=DEFAULT_K, client=None, collection=
             "source": meta["source"],
             "page": meta["page"],
             "category": meta["category"],
+            "article": meta.get("article", ""),  # eski index'lerde alan yok
             "text": text,
             "distance": round(distance, 3),
         })

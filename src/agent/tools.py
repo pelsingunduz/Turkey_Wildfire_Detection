@@ -136,9 +136,16 @@ def _top_risk(n=10, province=None):
 
 
 def _search_guidance(query, category=None):
-    """Doküman araması. LLM'e mesafeyi değil, sadece kaynak, sayfa ve metni veriyoruz."""
+    """Doküman araması. LLM'e mesafeyi değil, sadece kaynak, sayfa, (varsa) madde ve metni veriyoruz."""
     hits = search_documents(query, category=category)
-    return [{"source": h["source"], "page": h["page"], "text": h["text"]} for h in hits]
+    results = []
+    for h in hits:
+        item = {"source": h["source"], "page": h["page"]}
+        if h.get("article"):
+            item["article"] = h["article"]
+        item["text"] = h["text"]
+        results.append(item)
+    return results
 
 
 # Araç adı -> gerçek Python fonksiyonu. LLM'in uydurduğu bir isim burada yoksa

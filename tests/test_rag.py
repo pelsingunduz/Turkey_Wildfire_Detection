@@ -81,11 +81,55 @@ def test_chunk_pages_keeps_source_and_page():
 
 # --- İndeks ve arama ---
 
+# --- Madde bazlı parçalama (mevzuat) ---
+
+LAW_PAGES = [
+    {"source": "orman_kanunu.pdf", "page": 27, "text": "Kapak metni.\nMadde 76 – a) Ateş yakmak\nyasaktır."},
+    {"source": "orman_kanunu.pdf", "page": 28, "text": "devamı burada.\nEk Madde 5 – Ek hüküm."},
+    {"source": "orman_kanunu.pdf", "page": 36, "text": "Madde 110 – 76 ncı maddeye aykırı " + "ceza " * 400},
+]
+
+
+def test_law_is_split_at_article_headings_with_start_page():
+    chunks = ingest.chunk_pages(LAW_PAGES)
+    by_article = {c["article"]: c for c in chunks}
+    assert set(by_article) == {"", "Madde 76", "Ek madde 5", "Madde 110"}
+    # Madde 76 sayfa 27'de başlıyor; 28'deki devamı da aynı parçada
+    assert by_article["Madde 76"]["page"] == 27
+    assert "devamı burada" in by_article["Madde 76"]["text"]
+    assert by_article["Ek madde 5"]["page"] == 28
+
+
+def test_law_header_goes_to_embedding_but_not_to_stored_text():
+    chunks = ingest.chunk_pages(LAW_PAGES)
+    c76 = next(c for c in chunks if c["article"] == "Madde 76")
+    assert c76["header"] == "Orman Kanunu (6831), Madde 76"
+    assert ingest.embedding_input(c76).startswith("Orman Kanunu (6831), Madde 76:\n")
+    assert c76["text"].startswith("Madde 76")  # LLM'e giden metin sade
+
+
+def test_long_article_is_split_and_every_part_keeps_header():
+    parts = [c for c in ingest.chunk_pages(LAW_PAGES) if c["article"] == "Madde 110"]
+    assert len(parts) > 1
+    assert all(p["header"] == "Orman Kanunu (6831), Madde 110" for p in parts)
+    assert all(p["page"] == 36 for p in parts)
+    assert len({p["id"] for p in parts}) == len(parts)
+
+
+def test_non_law_documents_are_still_split_by_page():
+    chunks = ingest.chunk_pages([{"source": "wwf_yangin_aninda.pdf", "page": 1, "text": "Madde 3 – 112'yi ara."}])
+    assert chunks[0]["id"] == "wwf_yangin_aninda.pdf:p1:c0" and chunks[0]["article"] == ""
+
+
 def test_build_index_stores_all_chunks_with_category(index):
     collection, client = index
     assert collection.count() == 3
-    meta = collection.get(ids=["orman_kanunu.pdf:p35:c0"])["metadatas"][0]
-    assert meta == {"source": "orman_kanunu.pdf", "page": 35, "category": "mevzuat"}
+    # Mevzuat dokümanı madde bazlı bölünür; bu sahte sayfada madde başlığı yok,
+    # o yüzden tek "giriş" bölümü olur (a0) ve article boştur.
+    meta = collection.get(ids=["orman_kanunu.pdf:a0:c0"])["metadatas"][0]
+    assert meta == {"source": "orman_kanunu.pdf", "page": 35, "category": "mevzuat", "article": ""}
+    meta = collection.get(ids=["wwf_yangin_aninda.pdf:p1:c0"])["metadatas"][0]
+    assert meta["article"] == ""
 
 
 def test_build_index_rebuild_does_not_duplicate(tmp_path, monkeypatch):
@@ -108,7 +152,7 @@ def test_search_returns_closest_chunk_first(index):
     hits = search_documents("ateş yakmanın cezası ne, kanun ne diyor?", client=client, collection=collection)
     assert hits[0]["source"] == "orman_kanunu.pdf"
     assert hits[0]["page"] == 35
-    assert set(hits[0]) == {"source", "page", "category", "text", "distance"}
+    assert set(hits[0]) == {"source", "page", "category", "article", "text", "distance"}
 
 
 def test_search_category_filter(index):
@@ -127,10 +171,17 @@ def test_search_invalid_category_raises(index):
 # --- Agent aracı ---
 
 def test_search_guidance_tool_hides_distance(monkeypatch):
-    fake_hits = [{"source": "a.pdf", "page": 1, "category": "halk", "text": "metin", "distance": 0.4}]
+    fake_hits = [
+        {"source": "a.pdf", "page": 1, "category": "halk", "article": "", "text": "metin", "distance": 0.4},
+        {"source": "k.pdf", "page": 36, "category": "mevzuat", "article": "Madde 110", "text": "ceza", "distance": 0.5},
+    ]
     monkeypatch.setattr(tools, "search_documents", lambda query, category=None: fake_hits)
     result = json.loads(run_tool("search_guidance", '{"query": "ne yapmalıyım", "category": "halk"}'))
-    assert result == [{"source": "a.pdf", "page": 1, "text": "metin"}]
+    # mesafe gizlenir; article sadece mevzuat sonuçlarında (boşsa hiç eklenmez)
+    assert result == [
+        {"source": "a.pdf", "page": 1, "text": "metin"},
+        {"source": "k.pdf", "page": 36, "article": "Madde 110", "text": "ceza"},
+    ]
 
 
 def test_search_guidance_tool_returns_error_json_for_bad_category(index, monkeypatch):
