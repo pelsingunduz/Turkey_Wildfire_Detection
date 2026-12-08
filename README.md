@@ -7,13 +7,17 @@ NASA FIRMS uydu verisi ve Open-Meteo hava durumuyla beslenen, Türkiye
 genelinde orman yangını riskini **dört makine öğrenmesi modeliyle** analiz
 eden uçtan uca bir sistem. Sonuçlar bir harita dashboard'unda gösteriliyor
 ve **tool calling kullanan bir LLM asistanına** Türkçe soru sorularak da
-sorgulanabiliyor.
+sorgulanabiliyor. Asistan, resmi dokümanlar (Orman Kanunu, OGM, ÇSGB, MGM,
+WWF...) üzerinde **RAG** ile "ne yapmalıyım?" sorularına **kaynak göstererek**
+cevap veriyor ve doğruluğu **47 vakalık bir eval setiyle** ölçülüyor.
 
 > "Antalya'da yarın yangın riski en yüksek yerler neresi?"
-> "Fethiye'de son durum ne?"
+> "Ormanda mangal yakmanın cezası ne?"
 
-Asistan bu sorulara cevabı uydurmuyor: modelleri çalıştıran fonksiyonları
-çağırıyor ve sadece onların döndürdüğü sayılarla cevap veriyor.
+Asistan bu sorulara cevabı uydurmuyor: risk sorularında modelleri çalıştıran
+fonksiyonları çağırıp sadece onların döndürdüğü sayılarla, bilgi sorularında
+ise dokümanlardan bulduğu metinlerle ve `(orman_kanunu.pdf, s.36)` gibi
+kaynaklarla cevap veriyor.
 
 ## Neler Yapıyor?
 
@@ -24,6 +28,7 @@ Asistan bu sorulara cevabı uydurmuyor: modelleri çalıştıran fonksiyonları
 | Zaman serisi | Bir sonraki gün kaç sıcak nokta beklenir? | Random Forest Regressor |
 | Anomali tespiti | Bu bölge kendi geçmişine göre sıra dışı mı? | z-score (std tabanlı) |
 | Asistan (agent) | Doğal dildeki soruyu doğru araçlarla cevaplamak | OpenAI tool calling |
+| Doküman arama (RAG) | Yangında ne yapmalı, ceza ne, yasak mı? | OpenAI embedding + Chroma |
 
 Veri her 4 saatte bir otomatik çekiliyor, modeller otomatik yeniden
 eğitiliyor ve dashboard her zaman en güncel modelle çalışıyor.
@@ -50,11 +55,21 @@ FEATURE ENGINEERING (src/features.py)
 TAHMİN KATMANI (src/inference.py) ── Streamlit'ten bağımsız, test edilebilir
   find_regions · get_region_report · get_top_risk_regions
         │
-        ├──────────────────────────────┐
+        │                     7 resmi PDF (data/docs/)
+        │                              │
+        │                              ▼
+        │                     RAG (src/rag/) ── sayfa / madde bazlı chunk
+        │                       text-embedding-3-small · Chroma (data/vectorstore)
+        │                              │
+        ├──────────────────────────────┤
         ▼                              ▼
 AGENT (src/agent/)              DASHBOARD (Streamlit)
   OpenAI tool calling             🗺️ Harita: bölge seç, 4 panel + LLM özeti
-  3 araç, en fazla 6 adım         💬 Asistan: sohbet arayüzü (agent'ı çağırır)
+  4 araç, en fazla 6 adım         💬 Asistan: sohbet arayüzü (agent'ı çağırır)
+  kaynak doğrulama guardrail'i
+        │
+        ▼
+EVAL (evals/) ── 47 vaka · retrieval (hit@k, MRR) · 7 kural tabanlı agent kontrolü
 ```
 
 ## 💬 Asistan (AI Agent)
@@ -71,6 +86,7 @@ birebir karşılığı:
 | `find_regions(query)` | "Fethiye", "mugla" gibi bir ismi grid hücrelerine çevirir |
 | `get_region_report(grid_id)` | Bir hücre için 4 modelin çıktısı + hava durumu |
 | `get_top_risk_regions(n, province)` | Türkiye'de ya da bir ilde en riskli n bölge |
+| `search_guidance(query, category)` | Resmi dokümanlarda anlamsal arama; metni kaynak dosya, sayfa ve (mevzuatta) madde ile döner |
 
 **Döngü** (`src/agent/agent.py`):
 
@@ -82,7 +98,7 @@ birebir karşılığı:
 
 - **Sayılar sadece araçlardan gelir.** Sistem prompt'u, LLM'in kendi
   bildiği ya da tahmin ettiği bir sayıyı yazmasını yasaklıyor.
-- **Araç whitelist'i:** LLM sadece tanımlı üç fonksiyonu çağırabiliyor
+- **Araç whitelist'i:** LLM sadece tanımlı dört fonksiyonu çağırabiliyor
   (`_FUNCTIONS` sözlüğü); bilinmeyen bir isim ya da bozuk argüman hata
   fırlatmıyor, `{"error": ...}` olarak LLM'e geri dönüyor ve LLM düzeltebiliyor.
 - **Girdi sınırı:** `n` her zaman 1-20 aralığına çekiliyor (`MAX_TOP_N`),
@@ -93,7 +109,21 @@ birebir karşılığı:
   tespiti de 2023'tendi.)
 - **Dürüst uyarılar:** Hava durumu alınamadıysa ya da bölgenin son tespiti
   eskiyse, asistan bunu cevabında belirtiyor.
-- **Konu dışı sorular** kibarca reddediliyor.
+- **Bilgi soruları sadece dokümanlardan:** `search_guidance` sonuçlarına
+  dayanmayan bilgi yazılmıyor, her bilgi `(dosya.pdf, s.N)` ile kaynaklanıyor.
+  Kısmi cevap serbest (bulduğunu verip eksik kısmı söylüyor); hiçbir şey
+  bulamazsa "Dokümanlarımda bu konuda bilgi bulamadım" diyor ve kaynak
+  göstermiyor.
+- **Kaynak doğrulama guardrail'i** (`src/agent/citations.py`): Model ÇSGB
+  rehberini sistematik olarak `csgt_rehber.pdf` diye yazıyordu. Cevap
+  kullanıcıya gitmeden önce dosya adları bilinen 7 dosyayla karşılaştırılıyor,
+  yanlış yazılan ad `difflib` ile en yakın bilinen ada düzeltiliyor
+  (benzerlik eşiği 0.8). Benzeri olmayan bir ad değiştirilmiyor; düzeltmeler
+  `citation_fixes` alanında raporlanıyor, yani modelin hatası gizlenmiyor.
+- **Konu dışı sorular** kibarca ve hiçbir araç çağrılmadan reddediliyor.
+
+**Prompt sürümleri:** `PROMPT_VERSION` (şu an `v3`) her eval sonucuna
+kaydediliyor; hangi skorun hangi prompt'la alındığı karışmıyor.
 
 **Testler** (`tests/test_agent.py`): Gerçek API yerine sahte bir
 `FakeClient` enjekte ediliyor, böylece döngünün araç çağırma, hata yönetimi
@@ -104,6 +134,129 @@ Komut satırından da kullanılabiliyor:
 ```bash
 python -m src.agent.agent "Antalya'da yarın en riskli yerler neresi?"
 ```
+
+## 📚 RAG: Resmi Dokümanlardan Kaynaklı Cevap
+
+Asistan, "yangın görürsem ne yapmalıyım?", "ormanda mangal yakmanın cezası
+ne?" gibi bilgi sorularını 7 resmi dokümana dayanarak cevaplıyor. Dosyalar,
+kurumları ve indirme bağlantıları [`data/docs/KAYNAKLAR.md`](data/docs/KAYNAKLAR.md)'de.
+
+| Kategori | Dokümanlar | Ne için |
+|---|---|---|
+| `halk` | WWF Türkiye, Hacettepe Halk Sağlığı | Yangın anında ne yapmalı, tahliye, dumandan korunma |
+| `profesyonel` | OGM söndürme rehberi, ÇSGB iş güvenliği rehberi | Söndürme, ekipman, ilk yardım, zehirlenme |
+| `mevzuat` | 6831 sayılı Orman Kanunu, Orman Yangınları Yönetmeliği | Yasaklar, cezalar, ihbar, gönüllülük |
+| `bilimsel` | MGM orman yangını ve meteoroloji makalesi | Hava durumu, istatistikler, erken uyarı |
+
+**İndeksleme** (`src/rag/ingest.py`, `python -m src.rag.ingest`):
+
+1. PDF'ler `pypdf` ile sayfa sayfa okunuyor ve temizleniyor (satır sonunda
+   bölünen kelimeler birleştiriliyor).
+2. **Chunking:**
+   - Halk, profesyonel ve bilimsel dokümanlar sayfa içinde 800 karakterlik,
+     100 karakter örtüşen parçalara bölünüyor; bir parça hiçbir zaman iki
+     sayfaya taşmıyor, böylece her parçanın tek bir sayfa numarası var.
+   - **Mevzuat madde madde bölünüyor.** Sayfa bazlı bölmede Orman Kanunu
+     Madde 110'un (cezalar) başı bir önceki maddeyle aynı parçaya düşüyordu
+     ve "ceza" sorularında hiç bulunamıyordu. Artık `Madde N` başlıklarından
+     kesiliyor, 800 karakterden uzun maddeler ayrıca bölünüyor ve her parça
+     başladığı sayfayı alıyor.
+   - **Contextual chunk header:** Mevzuat parçalarının embedding'i
+     "Orman Kanunu (6831), Madde 110" başlığıyla birlikte hesaplanıyor ama
+     başlık saklanan metne eklenmiyor. İlk denemede başlık metne eklenmişti
+     ve model kaynağı dosya adı yerine bu başlıkla yazmaya başlamıştı; eval
+     bunu yakaladı.
+3. Parçalar OpenAI `text-embedding-3-small` ile vektöre çevriliyor (100'lük
+   gruplar) ve Chroma'ya kosinüs benzerliğiyle yazılıyor. Her parçanın
+   metadata'sı: `source`, `page`, `category`, `article`.
+4. İndeks (`data/vectorstore/`, ~580 parça) repoya commit'leniyor; Streamlit
+   Cloud aynı indeksi kullanıyor, sunucuda embedding hesaplanmıyor.
+
+**Arama** (`src/rag/retriever.py`): `search_documents(query, category, k=4)`.
+Kategori filtresi Chroma'nın `where` koşuluyla uygulanıyor. Neden var:
+"yangın görürsem ne yapmalıyım?" sorusunda filtresiz arama itfaiyeci
+talimatlarını getiriyordu, vatandaş rehberi ancak 6. sırada çıkıyordu.
+Filtre retrieval isabetini %80'den %87'ye çıkardı (aşağıda).
+
+## 📏 Değerlendirme (Eval)
+
+LLM'li bir sistemi "birkaç soru sordum, iyi görünüyor" diye değil, sabit bir
+test setiyle ölçmek için `evals/` klasörü kuruldu. Bütün iyileştirmeler bu
+ölçümle yönlendirildi.
+
+**Test seti** (`evals/cases.jsonl`, 47 vaka): 33 bilgi sorusu (halk,
+mevzuat, profesyonel, bilimsel; kategori tuzakları; cevabı dokümanlarda
+olmayan 3 soru; bir takip sorusu), 10 risk sorusu (yazım hatalı "fetiye de
+risk var mı" dahil) ve 4 konu dışı soru. Her bilgi vakasında beklenen kaynak
+sayfa düzeyinde yazılı.
+
+**1. Retrieval eval** (`python -m evals.retrieval_eval`): LLM yok, sadece
+arama. Beklenen sayfa ilk k sonuçta mı (hit@k), kaçıncı sırada (MRR)?
+
+| k=4 | hit@4 | MRR |
+|---|---|---|
+| Kategori filtresi yok | %80 | 0.65 |
+| Kategori filtresiyle | %87 | 0.71 |
+
+Mangal cezası sayfasının 2. sırada geldiği görüldü; yani "bulamadım"
+cevabının sebebi arama değil, LLM'di. Bu ayrım bir sonraki adımı belirledi.
+
+**2. Agent eval** (`python -m evals.agent_eval`): Her soru gerçek agent'tan
+geçiyor; cevap ve araç izi (trace) 7 kural tabanlı kontrolden geçiyor.
+LLM-as-judge kullanılmıyor: kontroller ucuz, hızlı ve her seferinde aynı.
+
+| Kontrol | Ne yakalar |
+|---|---|
+| `tools` | Doğru araç çağrıldı mı? Konu dışı soruda hiç araç çağrılmamalı |
+| `args` | Doğru kategori / il seçildi mi? |
+| `cites` | Bilgi cevabında kaynak var mı? |
+| `grounded` | Gösterilen her kaynak gerçekten aramadan dönmüş mü? (uydurma kaynak) |
+| `right_source` | Beklenen sayfalardan biri gösterilmiş mi? |
+| `no_answer` | Cevap varken reddetmiyor, cevap yokken uydurmuyor mu? |
+| `numbers` | Cevaptaki her yüzde araç sonuçlarında var mı? (uydurma sayı) |
+
+**İlerleme:**
+
+| Adım | Tam geçen | Bilgi soruları | right_source | Ne değişti |
+|---|---|---|---|---|
+| Baseline (prompt v1) | 31/47 | %55 | %57 | — |
+| Prompt v2 | 43/47 | %88 | %87 | Kategori kişiye göre değil konuya göre; kısmi cevap serbest; kanun maddeleri arası atıf (76 → 110) |
+| Madde bazlı chunking + prompt v3 | 45/47 | %94 | %93 | Madde 110 artık bulunuyor; kaynak her zaman dosya adıyla |
+| + Kaynak doğrulama guardrail'i | 44/47 | %91 | %90 | 2 yanlış dosya adı düzeltildi, grounded %100 |
+
+Risk soruları ve uydurma sayı kontrolü (`numbers`) her adımda %100 kaldı.
+Son satırdaki 1 vakalık düşüş guardrail'den değil, koşudan koşuya LLM
+değişkenliğinden geliyor (aşağıda).
+
+**Öğrendiklerim:**
+
+- **En büyük sorun uydurma değil, aşırı retti.** "Sadece dönen metinlere
+  dayan" kuralı modeli o kadar ürkek yapmıştı ki doğru sayfa önündeyken bile
+  "bulamadım" diyordu. Prompt v2 bunu %64'ten %100'e taşıdı.
+- **Cetvel de yanılabilir.** Checker'da üç hata bulundu ("Bilmiyorum"u ret
+  saymamak, reddederken kaynak ekleyen cevabı kısmi cevap sanmak, doküman
+  metnindeki sayıları görmemek). Her biri `tests/test_evals.py`'de bir
+  regresyon testi oldu.
+- **`--rescore`:** Sonuç dosyaları araç çıktılarını da sakladığı için checker
+  değişince agent yeniden çalıştırılmadan, ücretsiz ve gürültüsüz yeniden
+  puanlanabiliyor. Böylece checker düzeltmesinin etkisi prompt
+  değişikliğinin etkisiyle karışmıyor.
+- **Test setini düzeltmek de iz bırakmalı.** İki vakada model, etiketlenmemiş
+  ama doğru bir kaynak buldu (ihbar yükümlülüğü için Kanun Madde 68). Bu
+  sayfalar beklenen kaynaklara eklendi ve nedeni vakanın `notes` alanına
+  yazıldı.
+- **LLM koşudan koşuya değişiyor.** Aynı kod ve aynı prompt'la skor ±2 vaka
+  oynayabiliyor; tek koşuya dayanan küçük farklar anlamlı değil.
+
+```bash
+python -m evals.retrieval_eval            # LLM'siz, ~1 dk
+python -m evals.agent_eval                # 47 vaka, gerçek API çağrıları
+python -m evals.agent_eval --ids mev-02   # sadece seçili vakalar
+python -m evals.agent_eval --rescore evals/results/agent_X.json   # yeniden puanla
+```
+
+Sonuçlar `evals/results/` altına prompt sürümüyle birlikte JSON olarak
+kaydediliyor.
 
 ## Tahmin Katmanı (`src/inference.py`)
 
@@ -146,8 +299,14 @@ saatte bir** çalışıyor, bilgisayar kapalıyken bile:
 3. Veri işlenir; günlük özet ve olasılık paneli güncellenir.
 4. Dört model yeniden eğitilir.
 5. Veri ve modeller repoya commit'lenir.
-6. Streamlit Community Cloud'daki uygulama ziyaret edilerek uyanık tutulur
-   (ücretsiz katman 12 saat trafiksiz kalan uygulamayı uyutuyor).
+
+`.github/workflows/keep_awake.yml` ise **6 saatte bir** canlı uygulamayı
+ziyaret ediyor. Streamlit Community Cloud'un ücretsiz katmanı trafiksiz kalan
+uygulamaları uyutuyor. İlk denemede pipeline'ın sonuna basit bir `curl`
+eklenmişti ama uygulama yine uyuyordu: Streamlit sayfası JavaScript ve
+websocket ile yüklendiği için düz bir HTTP isteği ziyaret sayılmıyor.
+`scripts/keep_awake.py` bu yüzden Playwright ile gerçek bir tarayıcı açıyor;
+uygulama uyumuşsa "Yes, get this app back up!" butonuna basıp uyandırıyor.
 
 API key'ler GitHub Secrets / Streamlit Secrets üzerinden geliyor, kodda
 hiçbir yerde açık değil.
@@ -300,6 +459,14 @@ karşılaştırıyor.
   gereği hava durumu hiç kullanılmıyor. İl bazlı sorgularda sorun yok.
 - **Olasılık modelinin precision'ı düşük (~%20).** Yüksek recall bilinçli
   bir tercih; alarmların çoğunun yanlış alarm olabileceği bilinmeli.
+- **Asistanın cevapları koşudan koşuya değişebiliyor.** Eval skoru aynı
+  kodla ±2 vaka oynayabiliyor; bazen bulduğu bir bilgiye rağmen "bulamadım"
+  diyor (ör. rakım sorusu).
+- **Kategori tuzakları:** "Yoğun dumanda nasıl hareket etmeliyim?" gibi
+  vatandaş dilindeki ama cevabı profesyonel rehberde olan sorularda asistan
+  bazen sadece halk dokümanlarında arıyor ve kısmi cevap veriyor.
+- **Doküman kapsamı 7 PDF ile sınırlı.** AFAD yayınları ve güncel yönetmelik
+  değişiklikleri henüz yok; olmayan bilgide asistan "bulamadım" diyor.
 - **Grid-il/ilçe eşleşmesi ve hava durumu yaklaşık.** Bir 0.25° hücre birden
   fazla ilçeyi kapsayabilir; isimler hücre merkezine en yakın birimden,
   hava durumu ise il temsil noktasından geliyor.
@@ -310,9 +477,11 @@ karşılaştırıyor.
 - **İşleme:** pandas, numpy, geopandas, shapely, geopy (Nominatim)
 - **Modelleme:** scikit-learn, XGBoost
 - **LLM / Agent:** OpenAI API (tool calling, model `OPENAI_MODEL` ile seçilir)
+- **RAG:** pypdf, OpenAI `text-embedding-3-small`, Chroma
+- **Eval:** kural tabanlı checker'lar (`evals/`), sonuçlar JSON
 - **Dashboard:** Streamlit, folium, streamlit-folium
-- **Test:** pytest (28 test, internetsiz çalışır)
-- **Otomasyon:** GitHub Actions
+- **Test:** pytest (66 test, internetsiz çalışır)
+- **Otomasyon:** GitHub Actions, Playwright (uyanık tutma)
 
 ## Proje Yapısı
 
@@ -321,7 +490,9 @@ turkey-wildfire-detection/
 ├── data/
 │   ├── raw/                  # FIRMS ham CSV'leri (canlı + geçmiş)
 │   ├── processed/            # Günlük özet, tam panel, grid-il/ilçe eşleşmesi
-│   └── external/             # Nüfus yoğunluğu, il bazlı hava durumu
+│   ├── external/             # Nüfus yoğunluğu, il bazlı hava durumu
+│   ├── docs/                 # RAG için 7 resmi PDF + KAYNAKLAR.md
+│   └── vectorstore/          # Chroma indeksi (commit'li)
 ├── src/
 │   ├── ingestion.py          # FIRMS'ten canlı veri çekme
 │   ├── historical_backfill.py
@@ -330,13 +501,23 @@ turkey-wildfire-detection/
 │   ├── features.py           # Temizlik, grid, özet, panel, hava durumu
 │   ├── inference.py          # Tahmin katmanı (Streamlit'ten bağımsız)
 │   ├── models/               # occurrence, classifier, forecaster, anomaly
+│   ├── rag/
+│   │   ├── ingest.py         # PDF okuma, sayfa/madde bazlı chunking, embedding, Chroma
+│   │   └── retriever.py      # Kategori filtreli anlamsal arama
 │   └── agent/
 │       ├── tools.py          # Araç şemaları + güvenli çalıştırıcı
-│       └── agent.py          # Tool-calling döngüsü + sistem prompt'u
+│       ├── agent.py          # Tool-calling döngüsü + sistem prompt'u
+│       └── citations.py      # Kaynak doğrulama guardrail'i
 ├── dashboard/
 │   ├── app.py                # Harita sekmesi + LLM özeti
 │   └── chat.py               # Asistan sekmesi
-├── tests/                    # inference, anomaly, agent, ingestion
+├── evals/
+│   ├── cases.jsonl           # 47 vakalık test seti
+│   ├── retrieval_eval.py     # hit@k, MRR
+│   ├── agent_eval.py         # 7 kural tabanlı kontrol, --ids, --rescore
+│   └── results/              # Kıyas için saklanan sonuçlar
+├── scripts/keep_awake.py     # Streamlit uygulamasını uyanık tutma
+├── tests/                    # inference, anomaly, agent, ingestion, rag, evals, citations
 ├── notebooks/eda.ipynb
 ├── outputs/models/           # Resmi modeller (joblib)
 ├── requirements.txt
@@ -372,6 +553,13 @@ Repo güncel veri ve eğitilmiş modellerle geliyor, doğrudan başlatabilirsini
 streamlit run dashboard/app.py
 ```
 
+Repo hazır bir doküman indeksiyle geliyor. PDF eklediyseniz ya da chunking'i
+değiştirdiyseniz indeksi yeniden kurun (OpenAI key gerekir, birkaç kuruş):
+
+```bash
+python -m src.rag.ingest
+```
+
 Veriyi ve modelleri kendiniz güncellemek isterseniz:
 
 ```bash
@@ -391,15 +579,19 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
+Eval komutları için yukarıdaki [Değerlendirme](#-değerlendirme-eval) bölümüne bakın.
+
 ## Yol Haritası
 
 - [x] Uçtan uca veri hattı + 4 model + dashboard
 - [x] Tahmin katmanı (`src/inference.py`) ve testler
 - [x] Tool-calling agent + Asistan sekmesi
-- [ ] **RAG:** OGM ve AFAD dokümanlarıyla "ne yapmalıyım?" sorularına kaynaklı cevap (Chroma → pgvector)
-- [ ] **Eval:** 50-100 soruluk test seti, araç seçimi ve cevap doğruluğu ölçümü
+- [x] **RAG:** 7 resmi dokümanla "ne yapmalıyım?" sorularına kaynaklı cevap (Chroma)
+- [x] **Eval:** 47 vakalık test seti, retrieval + agent ölçümü, prompt v1 → v3 (31/47 → 45/47)
+- [x] Mevzuat için madde bazlı chunking ve kaynak doğrulama guardrail'i
+- [ ] Eval'i her değişiklikte 3 kez koşup ortalama almak (LLM değişkenliği)
 - [ ] **n8n:** Her sabah Telegram'a günlük risk özeti
-- [ ] **Servisleştirme:** FastAPI + Docker, Langfuse ile LLM izleme
+- [ ] **Servisleştirme:** FastAPI + Docker, Langfuse ile LLM izleme, pgvector
 - [ ] Olasılık eşiğinin (şu an 0.5) precision/recall dengesine göre ayarlanması
 
 ## Ekran Görüntüleri

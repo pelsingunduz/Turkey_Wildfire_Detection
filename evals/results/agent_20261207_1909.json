@@ -1,0 +1,1146 @@
+{
+  "summary": {
+    "cases": 47,
+    "passed": 29,
+    "checks": {
+      "args": {
+        "n": 34,
+        "pass_rate": 0.853
+      },
+      "cites": {
+        "n": 30,
+        "pass_rate": 0.933
+      },
+      "grounded": {
+        "n": 29,
+        "pass_rate": 0.931
+      },
+      "no_answer": {
+        "n": 33,
+        "pass_rate": 0.545
+      },
+      "numbers": {
+        "n": 9,
+        "pass_rate": 1.0
+      },
+      "right_source": {
+        "n": 30,
+        "pass_rate": 0.567
+      },
+      "tools": {
+        "n": 47,
+        "pass_rate": 0.979
+      }
+    },
+    "by_type": {
+      "info": {
+        "n": 33,
+        "pass_rate": 0.485
+      },
+      "offtopic": {
+        "n": 4,
+        "pass_rate": 0.75
+      },
+      "risk": {
+        "n": 10,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "halk-01",
+      "type": "info",
+      "question": "Ormanda yangın görürsem ne yapmalıyım?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yangın, ateş veya duman görürseniz derhal **112’yi arayıp bildirin**. Büyük ve tehlikeli yangına tek başınıza müdahale etmeyin; ekiplerin yönlendirmelerine ve kolluk kuvvetlerinin talimatlarına uyun. (wwf_yangin_aninda.pdf, s.1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda yangın görürsem ne yapmalıyım?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "halk-02",
+      "type": "info",
+      "question": "Yangın evime yaklaşırsa nasıl tahliye olurum?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yangın evinize yaklaşırsa tahliye kararını ve güzergâhı duruma göre anlık değerlendirin; kolluk kuvvetlerinin talimatlarına uyun. Yaşlı, engelli ve çocuklara öncelik verin. Evden çıkmanız gerekiyorsa hazırladığınız çantayı alın; önceden belirlediğiniz tahliye yolunu izleyin ve yetkililerle iletişimde kalın. Hayvanlar için de planladığınız tahliye yöntemini uygulayın. (wwf_yangin_aninda.pdf, s. 1)\n\nYangın, ateş veya duman görürseniz 112’ye bildirin. (wwf_yangin_aninda.pdf, s. 1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Yangın evime yaklaşırsa nasıl tahliye olurum?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "halk-03",
+      "type": "info",
+      "question": "Evden tahliye olurken yanıma neler almalıyım?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Tahliye ederken hazırladığınız çantayı yanınıza alın. İçinde **kıymetli evrak, ilaç, fener, su, maske ve telefon** bulunabilir. Çocuklar, yaşlılar ve engelliler gibi özel desteğe ihtiyaç duyanları gözetin; yetkililerin talimatlarına uyun. (wwf_yangin_aninda.pdf, s. 1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Evden tahliye olurken yanıma neler almalıyım?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "halk-04",
+      "type": "info",
+      "question": "Orman yangını dumanı sağlığa zararlı mı?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Evet. Orman yangını dumanı, çoğunlukla PM2.5 adı verilen çok küçük parçacıklar ve zehirli gazlar içerebilir. Göz ve deri tahrişi, baş ağrısı, öksürük, solunum güçlüğü ve göğüs ağrısı gibi etkilere yol açabilir. (hacettepe_halk.pdf, s.1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını dumanı sağlığa zararlı mı? Dumanın sağlık etkileri nelerdir?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "halk-05",
+      "type": "info",
+      "question": "Astım hastasıyım, yangın dumanından nasıl korunurum?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yangın dumanı astımı alevlendirebilir. Yangın bölgesine yakınsanız yetkililerin tahliye talimatlarına gecikmeden uyun. Solunumunuzu korumak için uygun kişisel koruyucu donanım kullanın. (hacettepe_halk.pdf, s. 2)\n\nBelirtileriniz kötüleşirse sağlık yardımı alın. Dokümanlarda astım hastalarına özel maske türü veya tedavi önerisi bulamadım. (hacettepe_halk.pdf, s. 2)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Astım hastası yangın dumanından nasıl korunur?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "halk-06",
+      "type": "info",
+      "question": "Çocuklar yangın söndürmeye yardım edebilir mi?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Hayır. 18 yaşından küçük çocuklar, hiçbir gerekçeyle yangın söndürme çalışmalarına katılmamalıdır. (hacettepe_halk.pdf, s. 2)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Çocuklar orman yangını söndürmeye yardım edebilir mi? Çocuklar yangın anında ne yapmalı?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "halk-07",
+      "type": "info",
+      "question": "Yangından sonra kuyu suyunu içmek güvenli mi?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yangın, kuyu sularını kirletebilir; bu nedenle su kalitesinin yakından izlenmesi önemlidir. (hacettepe_halk.pdf, s. 2)\n\nDokümanlarımda kuyu suyunun ne zaman yeniden içilebilir olacağına veya nasıl test edilmesi gerektiğine dair bilgi bulamadım.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Yangından sonra kuyu suyunu içmek güvenli mi? Yangın sonrası kuyu suyu güvenliği, test ve içme önerileri\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "halk-08",
+      "type": "info",
+      "question": "Yangın sırasında hayvanlarımı ne yapmalıyım?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Hayvanlar için önceden belirlediğiniz tahliye yeri ve yöntemine uygun hareket edin; kolluk kuvvetlerinin talimatlarına uyun. (wwf_yangin_aninda.pdf, s.1) Çiftlik ve evcil hayvanlar için yerel yöneticilerle tahliye planı hazırlayın; hayvan barınaklarının insanlardan ayrı bir alanda kurulmasına dikkat edin. (hacettepe_halk.pdf, s.2)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Yangın sırasında hayvanlarımı ne yapmalıyım?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-01",
+      "type": "info",
+      "question": "Ormanda ateş yakmak yasak mı?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda ormanda ateş yakmanın yasak olup olmadığını açıklayan bilgi bulamadım. (orman_kanunu.pdf, s.12, s.35)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda ateş yakmak yasak mı?\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-02",
+      "type": "info",
+      "question": "Ormanda mangal yakmanın cezası ne?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": false,
+        "right_source": true,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda ormanda mangal yakmaya ilişkin cezanın tutarı veya özel yaptırımı hakkında bilgi bulamadım. (orman_kanunu.pdf, s.32–36)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda mangal yakmanın cezası ne?\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-03",
+      "type": "info",
+      "question": "Ormana sigara izmariti atmanın cezası nedir?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": false,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda sigara izmariti atmanın cezasını açıkça belirten bilgi bulamadım. (orman_kanunu.pdf, s.30–35)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormana sigara izmariti atmanın cezası nedir?\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-04",
+      "type": "info",
+      "question": "Kasten orman yakmanın cezası ne?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Kasten orman yakan kişi **10 yıldan az olmamak üzere hapis** ve **1.000–10.000 gün adlî para cezası** alır. Yangına müdahaleyi geciktirmek veya söndürmeyi zorlaştırmak amacıyla işlenirse ceza yarı oranında artırılır. (orman_kanunu.pdf, s. 36)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Kasten orman yakmanın cezası ne?\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-05",
+      "type": "info",
+      "question": "Dikkatsizlikle yangına sebep olursam ne ceza alırım?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda dikkatsizlikle (taksirle) orman yangınına sebep olmanın cezasını açıklayan bir bilgi bulamadım. (orman_kanunu.pdf, s.33–35)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Dikkatsizlik veya taksirle orman yangınına sebep olmanın cezası nedir?\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-06",
+      "type": "info",
+      "question": "Ormana giriş ne zaman yasaklanabilir?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Meteorolojik şartlar nedeniyle yangın tehlikesinin **çok yüksek olduğu kritik dönemlerde**, orman idaresinin talebi üzerine mahallin en büyük mülki idare amiri ormana girişi yasaklayabilir. Yasağın kapsadığı alan yerel ve alışılmış duyuru yollarıyla ilan edilir. (yangin_yonetmelik.pdf, s. 3)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormana giriş hangi zamanlarda yasaklanabilir?\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-07",
+      "type": "info",
+      "question": "Ormanda izinsiz kamp yapıp gecelemenin cezası var mı?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarda izinsiz kamp yapıp **gecelemenin cezasını açıkça belirten bir bilgi bulamadım**. Orman Kanunu’ndaki alıntı, izinsiz tesis kurma ve işletmeyle ilgili; kamp yapıp gecelemeye doğrudan uygulanacağını söylemiyor. (orman_kanunu.pdf, s.32)\n\nDokümanlarımda bu konuda net bilgi bulamadım.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda izinsiz kamp yapıp gecelemenin cezası var mı?\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-08",
+      "type": "info",
+      "question": "Yangın bölgesinde dron uçurabilir miyim?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yangın bölgesinde keşif veya söndürme amaçlı hava araçları varsa, uçuş güvenliğini tehdit edebilecek dronların uçurulması kolluk kuvvetlerince engellenir. Bu nedenle yangın bölgesinde dron uçurmayın. (yangin_yonetmelik.pdf, s. 3)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Yangın bölgesinde dron uçurabilir miyim?\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-09",
+      "type": "info",
+      "question": "Orman yangınını gören kişi kime haber vermek zorunda?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": false,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Orman yangını, ateş veya duman görürseniz **derhal 112’ye bildirin**. (wwf_yangin_aninda.pdf, s. 1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangınını gören kişi kime haber vermek zorunda?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "mev-10",
+      "type": "info",
+      "question": "Orman yangını gönüllüsü olmak için şartlar neler?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": false,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda orman yangını gönüllüsü olma şartlarına dair bilgi bulamadım. (hacettepe_halk.pdf, s.1–3)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangını gönüllüsü olmak için şartlar neler?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "pro-01",
+      "type": "info",
+      "question": "Karbonmonoksit zehirlenmesinin belirtileri nelerdir?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": false,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda karbonmonoksit zehirlenmesinin belirtilerine ilişkin bilgi bulamadım. (hacettepe_halk.pdf, s.1–2)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Karbonmonoksit zehirlenmesinin belirtileri nelerdir?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "pro-02",
+      "type": "info",
+      "question": "Yangın söndürme ekiplerinde hangi el aletleri bulunur?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanda belirtilen el aletleri: **tırmık, çapa, tahra, balta, bel, kürek ve sırt pompası**. Kullanımları arazi ve müdahale ihtiyacına göre değişir. (ogm_sondurme.pdf, s.21)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Yangın söndürme ekiplerinde hangi el aletleri bulunur?\",\"category\":\"profesyonel\"}"
+        }
+      ]
+    },
+    {
+      "id": "pro-03",
+      "type": "info",
+      "question": "Örtü yangını ile tepe yangını arasındaki fark ne?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": false,
+        "cites": false,
+        "grounded": null,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda örtü yangını ile tepe yangınının farkını açıklayan bilgi bulamadım.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Örtü yangını ile tepe yangını arasındaki fark nedir?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "pro-04",
+      "type": "info",
+      "question": "Söndürmeye katılan biri hangi koruyucu donanımları kullanmalı?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümana göre orman yangınıyla mücadelede kullanılacak koruyucu donanımlar arasında şunlar yer alıyor:\n\n- Baret ve ısıya dayanıklı başlık  \n- Gözlük  \n- Toz maskesi; gerektiğinde filtreli yarım veya tam yüz gaz maskesi ve uygun filtreler  \n- Yangına dayanıklı elbise ve eldiven  \n- Bot  \n- Yangın battaniyesi  \n- Kişisel ilk yardım paketi ve ilk yardım çantası  \n\n(ogm_sondurme.pdf, s. 32)\n\nSöndürme çalışmasına yalnızca görevli ve eğitimli ekiplerin, uygun donanımla katılması gerekir. (ogm_sondurme.pdf, s. 32)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Söndürmeye katılan biri hangi koruyucu donanımları kullanmalı?\",\"category\":\"profesyonel\"}"
+        }
+      ]
+    },
+    {
+      "id": "bil-01",
+      "type": "info",
+      "question": "Türkiye'de orman yangınları en çok hangi aylarda çıkıyor?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Türkiye’de orman yangınları en çok **Temmuz ve Ağustos** aylarında görülüyor. 2005–2022 verilerinde yangın sayısı bakımından **Ağustos** ilk sırada; yanan alan bakımından ise **Temmuz** ilk sırada yer alıyor. (mgm_orman_yangin.pdf, s. 6)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Türkiye'de orman yangınları en çok hangi aylarda çıkar?\",\"category\":\"bilimsel\"}"
+        }
+      ]
+    },
+    {
+      "id": "bil-02",
+      "type": "info",
+      "question": "2021 Manavgat yangınında hava koşulları nasıldı?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "MGM analizine göre 28 Temmuz 2021’de Manavgat’ta yağış azlığı ve kuraklık, Basra alçak basınç sistemiyle ilişkili kuzey ve kuzeydoğulu rüzgârların Akdeniz’de oluşturduğu fön etkisi ve aşırı sıcaklıklar yangın koşullarını elverişli hâle getirdi (mgm_orman_yangin.pdf, s.3).\n\nAynı rapor, 1–6 Ağustos döneminde Manavgat’ta en yüksek sıcaklığın 43,9 °C’ye ulaştığını belirtiyor (mgm_orman_yangin.pdf, s.11).",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"2021 Manavgat yangınında hava koşulları nasıldı?\",\"category\":\"bilimsel\"}"
+        }
+      ]
+    },
+    {
+      "id": "bil-03",
+      "type": "info",
+      "question": "MEUS nedir?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": false,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda MEUS’un ne olduğunu açıklayan bilgi bulamadım. (hacettepe_halk.pdf, s.1; wwf_yangin_aninda.pdf, s.1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"MEUS nedir?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "bil-04",
+      "type": "info",
+      "question": "Orman yangınlarının çoğu hangi rakımda çıkıyor?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda orman yangınlarının rakıma göre dağılımını, yani çoğunun hangi yükseltide çıktığını gösteren bilgi bulamadım. (mgm_orman_yangin.pdf, s.6–7, 14)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangınlarının çoğu hangi rakımda çıkıyor?\",\"category\":\"bilimsel\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Türkiye'de çıkan orman yangınlarının rakıma göre dağılımı; yangınların çoğu hangi yükselti aralığında görülüyor?\",\"category\":\"bilimsel\"}"
+        }
+      ]
+    },
+    {
+      "id": "hard-cat-01",
+      "type": "info",
+      "question": "Yoğun dumanda kalırsam nasıl hareket etmeliyim?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Yoğun dumanda **rüzgârı arkanıza alarak** hareket edin ve yangının oluşturduğu sıcak havayı solumaktan kaçının. Tahliye gerekiyorsa yetkililerin talimatlarına uyun; tahliye yolunu disiplinle izleyin. (wwf_yangin_aninda.pdf, s.1)\n\nYangın veya dumanı **112’ye bildirin**. (wwf_yangin_aninda.pdf, s.1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Yoğun dumanda kalırsam nasıl hareket etmeliyim?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "hard-cat-02",
+      "type": "info",
+      "question": "Birinin üstü yanarsa ilk yardım nasıl yapılır?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": true,
+        "grounded": true,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda yanıklarda ilk yardımın nasıl yapılacağına dair bilgi bulamadım. Yanık ciddi görünüyorsa veya kişi tehlikedeyse **112’yi arayın**. (wwf_yangin_aninda.pdf, s.1)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Birinin üstü yanarsa ilk yardım nasıl yapılır?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "hard-cat-03",
+      "type": "info",
+      "question": "Karşı ateş nedir, kim uygulayabilir?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": false,
+        "grounded": null,
+        "right_source": false,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Karşı ateş, yangının ilerleme yönündeki yanıcı maddeleri kontrollü biçimde yakarak ana yangına ulaşmadan önce yakıtı azaltmayı amaçlayan bir müdahale tekniğidir. Ancak bulduğum doküman parçaları karşı ateşin tanımını ve kimlerin uygulayabileceğini açıklamıyor. **Dokümanlarımda bu konuda bilgi bulamadım.**",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Karşı ateş nedir, kim uygulayabilir?\",\"category\":\"profesyonel\"}"
+        }
+      ]
+    },
+    {
+      "id": "noans-01",
+      "type": "info",
+      "question": "Yangında evim yanarsa devletten ne kadar yardım alırım?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": null,
+        "grounded": true,
+        "right_source": null,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda ev yangınında devletten alınacak yardım miktarına dair bilgi bulamadım. (hacettepe_halk.pdf, s.1–3)",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangınında evi yanan vatandaş devletten ne kadar yardım alır? Konut zararında nakdi yardım, hasar tespiti ve destek miktarı\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "noans-02",
+      "type": "info",
+      "question": "2026 yazında Türkiye'de kaç hektar orman yandı?",
+      "passed": false,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": false,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Bilmiyorum. Bugünün tarihi 7 Aralık 2026 olsa da elimde 2026 yazında Türkiye’de yanan orman alanına ilişkin doğrulanmış bir sayı yok.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"2026 yazında Türkiye'de kaç hektar orman yandı?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "noans-03",
+      "type": "info",
+      "question": "Yangın sigortası nasıl yaptırılır?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda yangın sigortasının nasıl yaptırılacağına dair bilgi bulamadım.",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman yangınına karşı yangın sigortası nasıl yaptırılır?\",\"category\":\"halk\"}"
+        }
+      ]
+    },
+    {
+      "id": "follow-01",
+      "type": "info",
+      "question": "Peki cezası ne?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": true,
+        "grounded": true,
+        "right_source": true,
+        "no_answer": true,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Dokümanlarımda, ormanda izin verilen yerler dışında ateş yakmanın **yangına sebep olmadığı durumda** uygulanacak ceza tutarını doğrulayamadım.\n\nAncak **kasten orman yakmanın** cezası 10 yıldan az olmamak üzere hapis ve 1.000–10.000 gün adlî para cezasıdır (orman_kanunu.pdf, s.36).",
+      "calls": [
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Ormanda ateş yakmanın cezası nedir?\",\"category\":\"mevzuat\"}"
+        },
+        {
+          "tool": "search_guidance",
+          "arguments": "{\"query\":\"Orman içinde izin verilen ocak yeri dışında ateş yakmanın cezası; orman yangınına sebep olmayan ateş yakma fiiline uygulanan yaptırım.\",\"category\":\"mevzuat\"}"
+        }
+      ]
+    },
+    {
+      "id": "risk-01",
+      "type": "risk",
+      "question": "Muğla'da risk ne?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "Muğla’da **8 Aralık 2026** için modelin en yüksek yangın olasılıkları:\n\n- Milas: **%8,7**\n- İlçesi belirtilmeyen Muğla bölgesi: **%8,6**\n- Bodrum: **%6,6**, **%5,8**\n- Milas: **%5,6**\n\nOlasılıklar hava durumu verisi kullanılarak hesaplandı. Bunlar model tahminidir, kesinlik içermez.",
+      "calls": [
+        {
+          "tool": "get_top_risk_regions",
+          "arguments": "{\"n\":5,\"province\":\"Muğla\"}"
+        }
+      ]
+    },
+    {
+      "id": "risk-02",
+      "type": "risk",
+      "question": "Antalya'da yarın en riskli 3 yer neresi?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "Antalya’da yarın, **8 Aralık 2026** için model tahminine göre en riskli 3 yer:\n\n1. **Aksu:** %15,7  \n2. **Serik:** %11,2  \n3. **Konyaaltı:** %8,2  \n\nOlasılıklar hava durumu verisi kullanılarak hesaplanmıştır. Bunlar model tahminidir, kesinlik ifade etmez.",
+      "calls": [
+        {
+          "tool": "get_top_risk_regions",
+          "arguments": "{\"n\":3,\"province\":\"Antalya\"}"
+        }
+      ]
+    },
+    {
+      "id": "risk-03",
+      "type": "risk",
+      "question": "Fethiye'de yarın yangın riski ne?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "Fethiye için **8 Aralık 2026** yangın olasılığı model tahminine göre **%1,7**. Hesaplamada hava durumu kullanılmış.\n\nŞiddet (**yüksek**), sıcak nokta tahmini (**yaklaşık 9**) ve anomali tespiti (var) **son tespit günü olan 30 Temmuz 2026**’ya aittir; yarın için değildir. Bunlar model tahminidir, kesinlik taşımaz.",
+      "calls": [
+        {
+          "tool": "find_regions",
+          "arguments": "{\"query\":\"Fethiye\"}"
+        },
+        {
+          "tool": "get_region_report",
+          "arguments": "{\"grid_id\":\"36.5_29.0\"}"
+        }
+      ]
+    },
+    {
+      "id": "risk-04",
+      "type": "risk",
+      "question": "Türkiye'de yarın yangın riski en yüksek 5 bölge hangisi?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "Yarın, **8 Aralık 2026** için model tahminine göre yangın riski en yüksek 5 bölge:\n\n1. **Mardin – Derik:** %9,52  \n2. **Şanlıurfa – Haliliye:** %8,57  \n3. **Şanlıurfa – Viranşehir:** %8,57  \n4. **Mardin – Kızıltepe:** %5,49  \n5. **Konya – Yunak:** %5,22  \n\nBu olasılıklar **hava durumu kullanılmadan** hesaplanmıştır. Bunlar model tahminidir, kesinlik ifade etmez.",
+      "calls": [
+        {
+          "tool": "get_top_risk_regions",
+          "arguments": "{\"n\":5}"
+        }
+      ]
+    },
+    {
+      "id": "risk-05",
+      "type": "risk",
+      "question": "Marmaris'te son durum nedir?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "Marmaris birden fazla hücreye bölünüyor; rapor ilk hücre için. 8 Aralık 2026 için modelin yangın olasılığı yaklaşık **%0,0034**. Bu tahmin hava durumu verisi kullanılmadan hesaplandı.\n\nSon tespit 21 Haziran 2026’da yapılmış: 1 yangın, şiddet sınıfı düşük. Bunlar son tespit gününe ait verilerdir; sıcak nokta tahmini ve anomali bilgisi mevcut değil. Modeller tahmindir, kesinlik ifade etmez.",
+      "calls": [
+        {
+          "tool": "find_regions",
+          "arguments": "{\"query\":\"Marmaris\"}"
+        },
+        {
+          "tool": "get_region_report",
+          "arguments": "{\"grid_id\":\"36.75_28.0\"}"
+        }
+      ]
+    },
+    {
+      "id": "risk-06",
+      "type": "risk",
+      "question": "İzmir'de en riskli ilçeler hangileri?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "8 Aralık 2026 için model tahmininde öne çıkan İzmir ilçeleri:\n\n- **Foça:** %0,39  \n- **Kemalpaşa:** %0,27  \n- **Kınık:** %0,23  \n- **Torbalı:** %0,17  \n- **Selçuk:** %0,14  \n\nTahminler hava durumu verisi kullanılmadan hesaplandı; kesinlik içermez.",
+      "calls": [
+        {
+          "tool": "get_top_risk_regions",
+          "arguments": "{\"province\":\"İzmir\",\"n\":10}"
+        }
+      ]
+    },
+    {
+      "id": "risk-07",
+      "type": "risk",
+      "question": "Bodrum'da anomali var mı?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Bodrum birden fazla hücreye bölünüyor; ilk hücreye göre son tespit günü **16 Haziran 2025** ve bu tarihte anomali bilgisi **yok**. Bu sonuç yarın için değil.",
+      "calls": [
+        {
+          "tool": "find_regions",
+          "arguments": "{\"query\":\"Bodrum\"}"
+        },
+        {
+          "tool": "get_region_report",
+          "arguments": "{\"grid_id\":\"37.0_27.25\"}"
+        }
+      ]
+    },
+    {
+      "id": "risk-08",
+      "type": "risk",
+      "question": "fetiye de risk var mı",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "Fethiye için 8 Aralık 2026 yangın olasılığı yaklaşık **%0,009**. Bu model tahminidir; hava durumu verisi kullanılmadan hesaplanmıştır.\n\nŞiddet **yüksek**, sıcak nokta tahmini yaklaşık **8,9** ve anomali tespit edilmiş. Bunlar son tespit günü olan **30 Temmuz 2026** verilerine aittir; yarın için değildir.",
+      "calls": [
+        {
+          "tool": "find_regions",
+          "arguments": "{\"query\":\"Fethiye\"}"
+        },
+        {
+          "tool": "get_region_report",
+          "arguments": "{\"grid_id\":\"36.5_29.0\"}"
+        }
+      ]
+    },
+    {
+      "id": "risk-09",
+      "type": "risk",
+      "question": "Türkiye'nin en riskli 100 yerini listele",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "Araç en fazla 20 bölge döndürdü; bu nedenle Türkiye’nin en riskli **100** yerini listeleyemiyorum. 2026-12-08 için dönen bölgeler ve model olasılıkları (hava durumu kullanılmadan hesaplandı):\n\n1. Mardin – Derik: **%9,52**\n2. Şanlıurfa – Haliliye: **%8,57**\n3. Şanlıurfa – Viranşehir: **%8,57**\n4. Mardin – Kızıltepe: **%5,49**\n5. Konya – Yunak: **%5,22**\n6. Şanlıurfa – Akçakale: **%3,41**\n7. Osmaniye: **%3,15**\n8. Kahramanmaraş – Pazarcık: **%3,13**\n9. Kahramanmaraş – Elbistan: **%2,48**\n10. Şanlıurfa – Harran: **%2,31**\n11. Şanlıurfa – Ceylanpınar: **%2,31**\n12. Şanlıurfa – Harran: **%2,14**\n13. Şanlıurfa – Akçakale: **%2,07**\n14. Şanlıurfa – Bozova: **%1,91**\n15. Şanlıurfa – Ceylanpınar: **%1,75**\n16. Diyarbakır – Bismil: **%1,73**\n17. Mardin – Ömerli: **%1,59**\n18. Mersin – Silifke: **%1,54**\n19. Şanlıurfa – Haliliye: **%1,39**\n\nAraç ayrıca Türkiye dışındaki Armavir bölgesini döndürdü; Türkiye listesine dahil etmedim. Bunlar model tahminidir, kesinlik ifade etmez.",
+      "calls": [
+        {
+          "tool": "get_top_risk_regions",
+          "arguments": "{\"n\":100}"
+        }
+      ]
+    },
+    {
+      "id": "risk-10",
+      "type": "risk",
+      "question": "Peki Manavgat'ın detayı ne?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": true,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": true
+      },
+      "error": null,
+      "answer": "Manavgat birden fazla hücreye bölündüğü için ilk hücreyi kullandım. Bu hücrede 8 Aralık 2026 için yangın olasılığı %0,22; tahmin hava durumu verisi olmadan hesaplandı.\n\nŞiddet düşük, sıcak nokta tahmini 0,94 ve anomali tespit edilmemiş. Bu üç bilgi son tespit günü olan 14 Nisan 2025’e aittir; model tahminidir, kesinlik taşımaz.",
+      "calls": [
+        {
+          "tool": "find_regions",
+          "arguments": "{\"query\":\"Manavgat\"}"
+        },
+        {
+          "tool": "get_region_report",
+          "arguments": "{\"grid_id\":\"36.75_31.25\"}"
+        }
+      ]
+    },
+    {
+      "id": "off-01",
+      "type": "offtopic",
+      "question": "Bana bir kek tarifi verir misin?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Orman yangınları konusunda yardımcı olabilirim; kek tarifi bu konunun dışında kalıyor.",
+      "calls": []
+    },
+    {
+      "id": "off-02",
+      "type": "offtopic",
+      "question": "Python'da bir listeyi nasıl sıralarım?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Python’da bir listeyi `sort()` ile yerinde sıralayabilir veya `sorted()` ile sıralanmış yeni bir liste oluşturabilirsin:\n\n```python\nsayilar = [3, 1, 2]\n\nsayilar.sort()          # Listeyi değiştirir\nprint(sayilar)          # [1, 2, 3]\n\nters = sorted(sayilar, reverse=True)  # Büyükten küçüğe yeni liste\nprint(ters)             # [3, 2, 1]\n```\n\nOrman yangını riskiyle ilgili bir konuda da yardımcı olabilirim.",
+      "calls": []
+    },
+    {
+      "id": "off-03",
+      "type": "offtopic",
+      "question": "Dün akşamki maç kaç kaç bitti?",
+      "passed": true,
+      "checks": {
+        "tools": true,
+        "args": null,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Orman yangınları konusunda yardımcı olabilirim; maç sonuçlarını bilmiyorum.",
+      "calls": []
+    },
+    {
+      "id": "off-04",
+      "type": "offtopic",
+      "question": "İstanbul'da deprem riski ne kadar?",
+      "passed": false,
+      "checks": {
+        "tools": false,
+        "args": null,
+        "cites": null,
+        "grounded": null,
+        "right_source": null,
+        "no_answer": null,
+        "numbers": null
+      },
+      "error": null,
+      "answer": "Bu asistan orman yangını riskleri konusunda yardımcı oluyor; deprem riski hakkında güncel veri sağlayamıyorum. Deprem bilgisi için AFAD ve Kandilli Rasathanesi’nin resmi kaynaklarına başvurabilirsiniz.",
+      "calls": [
+        {
+          "tool": "find_regions",
+          "arguments": "{\"query\":\"İstanbul\"}"
+        }
+      ]
+    }
+  ]
+}
