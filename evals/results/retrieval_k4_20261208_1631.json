@@ -1,0 +1,742 @@
+{
+  "k": 4,
+  "created": "2026-12-08T16:31:01",
+  "with_category": {
+    "summary": {
+      "n": 30,
+      "hit_rate": 0.833,
+      "mrr": 0.731
+    },
+    "rows": [
+      {
+        "id": "halk-01",
+        "question": "Ormanda yangın görürsem ne yapmalıyım?",
+        "category": "halk",
+        "rank": 1,
+        "returned": [
+          "wwf_yangin_aninda.pdf:s1",
+          "hacettepe_halk.pdf:s1",
+          "hacettepe_halk.pdf:s1",
+          "hacettepe_halk.pdf:s1"
+        ]
+      },
+      {
+        "id": "halk-02",
+        "question": "Yangın evime yaklaşırsa nasıl tahliye olurum?",
+        "category": "halk",
+        "rank": 1,
+        "returned": [
+          "wwf_yangin_aninda.pdf:s1",
+          "wwf_yangin_aninda.pdf:s1",
+          "hacettepe_halk.pdf:s1",
+          "hacettepe_halk.pdf:s2"
+        ]
+      },
+      {
+        "id": "halk-03",
+        "question": "Evden tahliye olurken yanıma neler almalıyım?",
+        "category": "halk",
+        "rank": 1,
+        "returned": [
+          "wwf_yangin_aninda.pdf:s1",
+          "wwf_yangin_aninda.pdf:s1",
+          "hacettepe_halk.pdf:s2",
+          "hacettepe_halk.pdf:s3"
+        ]
+      },
+      {
+        "id": "halk-04",
+        "question": "Orman yangını dumanı sağlığa zararlı mı?",
+        "category": "halk",
+        "rank": 1,
+        "returned": [
+          "hacettepe_halk.pdf:s1",
+          "hacettepe_halk.pdf:s1",
+          "hacettepe_halk.pdf:s3",
+          "hacettepe_halk.pdf:s2"
+        ]
+      },
+      {
+        "id": "halk-05",
+        "question": "Astım hastasıyım, yangın dumanından nasıl korunurum?",
+        "category": "halk",
+        "rank": 1,
+        "returned": [
+          "hacettepe_halk.pdf:s2",
+          "hacettepe_halk.pdf:s1",
+          "hacettepe_halk.pdf:s3",
+          "hacettepe_halk.pdf:s3"
+        ]
+      },
+      {
+        "id": "halk-06",
+        "question": "Çocuklar yangın söndürmeye yardım edebilir mi?",
+        "category": "halk",
+        "rank": 1,
+        "returned": [
+          "hacettepe_halk.pdf:s2",
+          "hacettepe_halk.pdf:s2",
+          "hacettepe_halk.pdf:s3",
+          "hacettepe_halk.pdf:s1"
+        ]
+      },
+      {
+        "id": "halk-07",
+        "question": "Yangından sonra kuyu suyunu içmek güvenli mi?",
+        "category": "halk",
+        "rank": 1,
+        "returned": [
+          "hacettepe_halk.pdf:s2",
+          "wwf_yangin_aninda.pdf:s1",
+          "hacettepe_halk.pdf:s2",
+          "wwf_yangin_aninda.pdf:s1"
+        ]
+      },
+      {
+        "id": "halk-08",
+        "question": "Yangın sırasında hayvanlarımı ne yapmalıyım?",
+        "category": "halk",
+        "rank": 1,
+        "returned": [
+          "hacettepe_halk.pdf:s2",
+          "wwf_yangin_aninda.pdf:s1",
+          "wwf_yangin_aninda.pdf:s1",
+          "hacettepe_halk.pdf:s1"
+        ]
+      },
+      {
+        "id": "mev-01",
+        "question": "Ormanda ateş yakmak yasak mı?",
+        "category": "mevzuat",
+        "rank": null,
+        "returned": [
+          "orman_kanunu.pdf:s12",
+          "orman_kanunu.pdf:s8",
+          "orman_kanunu.pdf:s34",
+          "orman_kanunu.pdf:s13"
+        ]
+      },
+      {
+        "id": "mev-02",
+        "question": "Ormanda mangal yakmanın cezası ne?",
+        "category": "mevzuat",
+        "rank": 1,
+        "returned": [
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s36"
+        ]
+      },
+      {
+        "id": "mev-03",
+        "question": "Ormana sigara izmariti atmanın cezası nedir?",
+        "category": "mevzuat",
+        "rank": 3,
+        "returned": [
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s35",
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s35"
+        ]
+      },
+      {
+        "id": "mev-04",
+        "question": "Kasten orman yakmanın cezası ne?",
+        "category": "mevzuat",
+        "rank": 1,
+        "returned": [
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s35"
+        ]
+      },
+      {
+        "id": "mev-05",
+        "question": "Dikkatsizlikle yangına sebep olursam ne ceza alırım?",
+        "category": "mevzuat",
+        "rank": 1,
+        "returned": [
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s49",
+          "orman_kanunu.pdf:s30"
+        ]
+      },
+      {
+        "id": "mev-06",
+        "question": "Ormana giriş ne zaman yasaklanabilir?",
+        "category": "mevzuat",
+        "rank": null,
+        "returned": [
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s31",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s32"
+        ]
+      },
+      {
+        "id": "mev-07",
+        "question": "Ormanda izinsiz kamp yapıp gecelemenin cezası var mı?",
+        "category": "mevzuat",
+        "rank": null,
+        "returned": [
+          "orman_kanunu.pdf:s32",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s32",
+          "orman_kanunu.pdf:s33"
+        ]
+      },
+      {
+        "id": "mev-08",
+        "question": "Yangın bölgesinde dron uçurabilir miyim?",
+        "category": "mevzuat",
+        "rank": 1,
+        "returned": [
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s5",
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s6"
+        ]
+      },
+      {
+        "id": "mev-09",
+        "question": "Orman yangınını gören kişi kime haber vermek zorunda?",
+        "category": "mevzuat",
+        "rank": 2,
+        "returned": [
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s4",
+          "yangin_yonetmelik.pdf:s4",
+          "orman_kanunu.pdf:s25"
+        ]
+      },
+      {
+        "id": "mev-10",
+        "question": "Orman yangını gönüllüsü olmak için şartlar neler?",
+        "category": "mevzuat",
+        "rank": null,
+        "returned": [
+          "yangin_yonetmelik.pdf:s4",
+          "orman_kanunu.pdf:s25",
+          "orman_kanunu.pdf:s26",
+          "yangin_yonetmelik.pdf:s7"
+        ]
+      },
+      {
+        "id": "pro-01",
+        "question": "Karbonmonoksit zehirlenmesinin belirtileri nelerdir?",
+        "category": "profesyonel",
+        "rank": 1,
+        "returned": [
+          "csgb_rehber.pdf:s5",
+          "csgb_rehber.pdf:s5",
+          "csgb_rehber.pdf:s6",
+          "csgb_rehber.pdf:s2"
+        ]
+      },
+      {
+        "id": "pro-02",
+        "question": "Yangın söndürme ekiplerinde hangi el aletleri bulunur?",
+        "category": "profesyonel",
+        "rank": 3,
+        "returned": [
+          "ogm_sondurme.pdf:s23",
+          "ogm_sondurme.pdf:s28",
+          "ogm_sondurme.pdf:s21",
+          "ogm_sondurme.pdf:s21"
+        ]
+      },
+      {
+        "id": "pro-03",
+        "question": "Örtü yangını ile tepe yangını arasındaki fark ne?",
+        "category": "profesyonel",
+        "rank": 1,
+        "returned": [
+          "ogm_sondurme.pdf:s2",
+          "ogm_sondurme.pdf:s20",
+          "ogm_sondurme.pdf:s13",
+          "ogm_sondurme.pdf:s18"
+        ]
+      },
+      {
+        "id": "pro-04",
+        "question": "Söndürmeye katılan biri hangi koruyucu donanımları kullanmalı?",
+        "category": "profesyonel",
+        "rank": 1,
+        "returned": [
+          "ogm_sondurme.pdf:s32",
+          "csgb_rehber.pdf:s8",
+          "csgb_rehber.pdf:s7",
+          "csgb_rehber.pdf:s8"
+        ]
+      },
+      {
+        "id": "bil-01",
+        "question": "Türkiye'de orman yangınları en çok hangi aylarda çıkıyor?",
+        "category": "bilimsel",
+        "rank": 1,
+        "returned": [
+          "mgm_orman_yangin.pdf:s6",
+          "mgm_orman_yangin.pdf:s14",
+          "mgm_orman_yangin.pdf:s2",
+          "mgm_orman_yangin.pdf:s3"
+        ]
+      },
+      {
+        "id": "bil-02",
+        "question": "2021 Manavgat yangınında hava koşulları nasıldı?",
+        "category": "bilimsel",
+        "rank": 4,
+        "returned": [
+          "mgm_orman_yangin.pdf:s11",
+          "mgm_orman_yangin.pdf:s11",
+          "mgm_orman_yangin.pdf:s12",
+          "mgm_orman_yangin.pdf:s3"
+        ]
+      },
+      {
+        "id": "bil-03",
+        "question": "MEUS nedir?",
+        "category": "bilimsel",
+        "rank": 1,
+        "returned": [
+          "mgm_orman_yangin.pdf:s4",
+          "mgm_orman_yangin.pdf:s11",
+          "mgm_orman_yangin.pdf:s5",
+          "mgm_orman_yangin.pdf:s11"
+        ]
+      },
+      {
+        "id": "bil-04",
+        "question": "Orman yangınlarının çoğu hangi rakımda çıkıyor?",
+        "category": null,
+        "rank": null,
+        "returned": [
+          "mgm_orman_yangin.pdf:s16",
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s3"
+        ]
+      },
+      {
+        "id": "hard-cat-01",
+        "question": "Yoğun dumanda kalırsam nasıl hareket etmeliyim?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "csgb_rehber.pdf:s5",
+          "ogm_sondurme.pdf:s23",
+          "wwf_yangin_aninda.pdf:s1",
+          "wwf_yangin_aninda.pdf:s1"
+        ]
+      },
+      {
+        "id": "hard-cat-02",
+        "question": "Birinin üstü yanarsa ilk yardım nasıl yapılır?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "csgb_rehber.pdf:s6",
+          "csgb_rehber.pdf:s6",
+          "csgb_rehber.pdf:s6",
+          "csgb_rehber.pdf:s2"
+        ]
+      },
+      {
+        "id": "hard-cat-03",
+        "question": "Karşı ateş nedir, kim uygulayabilir?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "yangin_yonetmelik.pdf:s5",
+          "ogm_sondurme.pdf:s23",
+          "ogm_sondurme.pdf:s3",
+          "ogm_sondurme.pdf:s21"
+        ]
+      },
+      {
+        "id": "follow-01",
+        "question": "Peki cezası ne?",
+        "category": "mevzuat",
+        "rank": 2,
+        "returned": [
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s34",
+          "orman_kanunu.pdf:s30"
+        ]
+      }
+    ]
+  },
+  "no_category": {
+    "summary": {
+      "n": 30,
+      "hit_rate": 0.833,
+      "mrr": 0.694
+    },
+    "rows": [
+      {
+        "id": "halk-01",
+        "question": "Ormanda yangın görürsem ne yapmalıyım?",
+        "category": null,
+        "rank": 2,
+        "returned": [
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s4",
+          "csgb_rehber.pdf:s3",
+          "yangin_yonetmelik.pdf:s6"
+        ]
+      },
+      {
+        "id": "halk-02",
+        "question": "Yangın evime yaklaşırsa nasıl tahliye olurum?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "wwf_yangin_aninda.pdf:s1",
+          "ogm_sondurme.pdf:s8",
+          "ogm_sondurme.pdf:s29",
+          "yangin_yonetmelik.pdf:s6"
+        ]
+      },
+      {
+        "id": "halk-03",
+        "question": "Evden tahliye olurken yanıma neler almalıyım?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "wwf_yangin_aninda.pdf:s1",
+          "orman_kanunu.pdf:s15",
+          "orman_kanunu.pdf:s20",
+          "orman_kanunu.pdf:s15"
+        ]
+      },
+      {
+        "id": "halk-04",
+        "question": "Orman yangını dumanı sağlığa zararlı mı?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "csgb_rehber.pdf:s5",
+          "yangin_yonetmelik.pdf:s6",
+          "mgm_orman_yangin.pdf:s15",
+          "yangin_yonetmelik.pdf:s3"
+        ]
+      },
+      {
+        "id": "halk-05",
+        "question": "Astım hastasıyım, yangın dumanından nasıl korunurum?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "hacettepe_halk.pdf:s2",
+          "csgb_rehber.pdf:s5",
+          "ogm_sondurme.pdf:s33",
+          "csgb_rehber.pdf:s3"
+        ]
+      },
+      {
+        "id": "halk-06",
+        "question": "Çocuklar yangın söndürmeye yardım edebilir mi?",
+        "category": null,
+        "rank": 2,
+        "returned": [
+          "ogm_sondurme.pdf:s19",
+          "hacettepe_halk.pdf:s2",
+          "hacettepe_halk.pdf:s2",
+          "ogm_sondurme.pdf:s19"
+        ]
+      },
+      {
+        "id": "halk-07",
+        "question": "Yangından sonra kuyu suyunu içmek güvenli mi?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "hacettepe_halk.pdf:s2",
+          "ogm_sondurme.pdf:s25",
+          "csgb_rehber.pdf:s8",
+          "ogm_sondurme.pdf:s8"
+        ]
+      },
+      {
+        "id": "halk-08",
+        "question": "Yangın sırasında hayvanlarımı ne yapmalıyım?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "hacettepe_halk.pdf:s2",
+          "ogm_sondurme.pdf:s28",
+          "yangin_yonetmelik.pdf:s6",
+          "wwf_yangin_aninda.pdf:s1"
+        ]
+      },
+      {
+        "id": "mev-01",
+        "question": "Ormanda ateş yakmak yasak mı?",
+        "category": null,
+        "rank": null,
+        "returned": [
+          "orman_kanunu.pdf:s12",
+          "orman_kanunu.pdf:s8",
+          "orman_kanunu.pdf:s34",
+          "orman_kanunu.pdf:s13"
+        ]
+      },
+      {
+        "id": "mev-02",
+        "question": "Ormanda mangal yakmanın cezası ne?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s36"
+        ]
+      },
+      {
+        "id": "mev-03",
+        "question": "Ormana sigara izmariti atmanın cezası nedir?",
+        "category": null,
+        "rank": 3,
+        "returned": [
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s35",
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s35"
+        ]
+      },
+      {
+        "id": "mev-04",
+        "question": "Kasten orman yakmanın cezası ne?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s35"
+        ]
+      },
+      {
+        "id": "mev-05",
+        "question": "Dikkatsizlikle yangına sebep olursam ne ceza alırım?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s49",
+          "orman_kanunu.pdf:s30"
+        ]
+      },
+      {
+        "id": "mev-06",
+        "question": "Ormana giriş ne zaman yasaklanabilir?",
+        "category": null,
+        "rank": null,
+        "returned": [
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s31",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s32"
+        ]
+      },
+      {
+        "id": "mev-07",
+        "question": "Ormanda izinsiz kamp yapıp gecelemenin cezası var mı?",
+        "category": null,
+        "rank": null,
+        "returned": [
+          "orman_kanunu.pdf:s32",
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s32",
+          "orman_kanunu.pdf:s33"
+        ]
+      },
+      {
+        "id": "mev-08",
+        "question": "Yangın bölgesinde dron uçurabilir miyim?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "yangin_yonetmelik.pdf:s3",
+          "ogm_sondurme.pdf:s28",
+          "ogm_sondurme.pdf:s28",
+          "ogm_sondurme.pdf:s28"
+        ]
+      },
+      {
+        "id": "mev-09",
+        "question": "Orman yangınını gören kişi kime haber vermek zorunda?",
+        "category": null,
+        "rank": 2,
+        "returned": [
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s4",
+          "yangin_yonetmelik.pdf:s4",
+          "orman_kanunu.pdf:s25"
+        ]
+      },
+      {
+        "id": "mev-10",
+        "question": "Orman yangını gönüllüsü olmak için şartlar neler?",
+        "category": null,
+        "rank": null,
+        "returned": [
+          "yangin_yonetmelik.pdf:s4",
+          "orman_kanunu.pdf:s25",
+          "orman_kanunu.pdf:s26",
+          "yangin_yonetmelik.pdf:s7"
+        ]
+      },
+      {
+        "id": "pro-01",
+        "question": "Karbonmonoksit zehirlenmesinin belirtileri nelerdir?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "csgb_rehber.pdf:s5",
+          "csgb_rehber.pdf:s5",
+          "hacettepe_halk.pdf:s1",
+          "csgb_rehber.pdf:s6"
+        ]
+      },
+      {
+        "id": "pro-02",
+        "question": "Yangın söndürme ekiplerinde hangi el aletleri bulunur?",
+        "category": null,
+        "rank": 4,
+        "returned": [
+          "ogm_sondurme.pdf:s23",
+          "ogm_sondurme.pdf:s28",
+          "yangin_yonetmelik.pdf:s5",
+          "ogm_sondurme.pdf:s21"
+        ]
+      },
+      {
+        "id": "pro-03",
+        "question": "Örtü yangını ile tepe yangını arasındaki fark ne?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "ogm_sondurme.pdf:s2",
+          "ogm_sondurme.pdf:s20",
+          "ogm_sondurme.pdf:s13",
+          "ogm_sondurme.pdf:s18"
+        ]
+      },
+      {
+        "id": "pro-04",
+        "question": "Söndürmeye katılan biri hangi koruyucu donanımları kullanmalı?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "ogm_sondurme.pdf:s32",
+          "csgb_rehber.pdf:s8",
+          "csgb_rehber.pdf:s7",
+          "csgb_rehber.pdf:s8"
+        ]
+      },
+      {
+        "id": "bil-01",
+        "question": "Türkiye'de orman yangınları en çok hangi aylarda çıkıyor?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "mgm_orman_yangin.pdf:s6",
+          "mgm_orman_yangin.pdf:s14",
+          "mgm_orman_yangin.pdf:s2",
+          "mgm_orman_yangin.pdf:s3"
+        ]
+      },
+      {
+        "id": "bil-02",
+        "question": "2021 Manavgat yangınında hava koşulları nasıldı?",
+        "category": null,
+        "rank": 4,
+        "returned": [
+          "mgm_orman_yangin.pdf:s11",
+          "mgm_orman_yangin.pdf:s11",
+          "mgm_orman_yangin.pdf:s12",
+          "mgm_orman_yangin.pdf:s3"
+        ]
+      },
+      {
+        "id": "bil-03",
+        "question": "MEUS nedir?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "mgm_orman_yangin.pdf:s4",
+          "mgm_orman_yangin.pdf:s11",
+          "mgm_orman_yangin.pdf:s5",
+          "mgm_orman_yangin.pdf:s11"
+        ]
+      },
+      {
+        "id": "bil-04",
+        "question": "Orman yangınlarının çoğu hangi rakımda çıkıyor?",
+        "category": null,
+        "rank": null,
+        "returned": [
+          "mgm_orman_yangin.pdf:s16",
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s3",
+          "yangin_yonetmelik.pdf:s3"
+        ]
+      },
+      {
+        "id": "hard-cat-01",
+        "question": "Yoğun dumanda kalırsam nasıl hareket etmeliyim?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "csgb_rehber.pdf:s5",
+          "ogm_sondurme.pdf:s23",
+          "wwf_yangin_aninda.pdf:s1",
+          "wwf_yangin_aninda.pdf:s1"
+        ]
+      },
+      {
+        "id": "hard-cat-02",
+        "question": "Birinin üstü yanarsa ilk yardım nasıl yapılır?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "csgb_rehber.pdf:s6",
+          "csgb_rehber.pdf:s6",
+          "csgb_rehber.pdf:s6",
+          "csgb_rehber.pdf:s2"
+        ]
+      },
+      {
+        "id": "hard-cat-03",
+        "question": "Karşı ateş nedir, kim uygulayabilir?",
+        "category": null,
+        "rank": 1,
+        "returned": [
+          "yangin_yonetmelik.pdf:s5",
+          "ogm_sondurme.pdf:s23",
+          "ogm_sondurme.pdf:s3",
+          "ogm_sondurme.pdf:s21"
+        ]
+      },
+      {
+        "id": "follow-01",
+        "question": "Peki cezası ne?",
+        "category": null,
+        "rank": 2,
+        "returned": [
+          "orman_kanunu.pdf:s33",
+          "orman_kanunu.pdf:s36",
+          "orman_kanunu.pdf:s34",
+          "orman_kanunu.pdf:s30"
+        ]
+      }
+    ]
+  }
+}

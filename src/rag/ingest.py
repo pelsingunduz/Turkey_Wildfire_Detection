@@ -33,6 +33,23 @@ CATEGORIES = ("halk", "profesyonel", "mevzuat", "bilimsel")
 CHUNK_SIZE = 800     # bir parçanın en fazla karakter sayısı
 CHUNK_OVERLAP = 100  # ardışık iki parçanın ortak karakter sayısı
 
+# Mevzuat dokümanları sayfa sayfa değil MADDE madde bölünür: bir madde tek bir
+# konuyu anlatır, sayfa sınırı ise rastgeledir. Her parçaya bir başlık verilir
+# ("Orman Kanunu (6831), Madde 110") ve embedding'e metinle birlikte gönderilir
+# ki vektör hangi belgenin hangi maddesi olduğunu da taşısın (contextual chunk
+# header). Başlık Chroma'da saklanan metne EKLENMEZ: LLM'e giden metin sade kalır,
+# yoksa model kaynağı dosya adı yerine bu başlıkla yazmaya başlıyor.
+ARTICLE_DOC_TITLES = {
+    "orman_kanunu.pdf": "Orman Kanunu (6831)",
+    "yangin_yonetmelik.pdf": "Orman Yangınları Yönetmeliği",
+}
+# Bundan uzun maddeler split_text ile ayrıca bölünür. CHUNK_SIZE ile aynı: iki
+# sayfaya yayılan uzun bir madde bölünmezse tek bir sayfa numarası alır ve
+# ikinci sayfadaki fıkra yanlış sayfayla gösterilir (yönetmelik Madde 8/4).
+ARTICLE_MAX_CHARS = CHUNK_SIZE
+# Satır başında "Madde 110", "MADDE 18", "Ek Madde 5", "Geçici Madde 2"
+ARTICLE_RE = re.compile(r"^((?:Ek |EK |Geçici |GEÇİCİ )?(?:Madde|MADDE)) (\d+)", re.MULTILINE)
+
 
 def clean_text(text):
     """PDF'ten gelen metindeki gereksiz boşlukları ve satır kırılımlarını düzeltir."""
@@ -96,21 +113,85 @@ def split_text(text, size=CHUNK_SIZE, overlap=CHUNK_OVERLAP):
 
 
 def chunk_pages(pages):
-    """Sayfaları parçalara böler. Her parça kaynağını ve sayfasını taşır.
+    """Sayfaları parçalara böler. Her parça kaynağını, sayfasını ve (mevzuatta) maddesini taşır.
 
-    id ("dosya:pSayfa:cSıra") her parça için benzersizdir; Chroma bunu
-    anahtar olarak istiyor, bize de bir sonucun nereden geldiğini gösteriyor.
+    id her parça için benzersizdir; Chroma bunu anahtar olarak istiyor, bize de
+    bir sonucun nereden geldiğini gösteriyor.
     """
     chunks = []
+    article_pages = {}  # madde madde bölünecek dokümanların sayfaları, dosya adına göre
     for p in pages:
+        if p["source"] in ARTICLE_DOC_TITLES:
+            article_pages.setdefault(p["source"], []).append(p)
+            continue
         for j, text in enumerate(split_text(p["text"])):
             chunks.append({
                 "id": f"{p['source']}:p{p['page']}:c{j}",
                 "source": p["source"],
                 "page": p["page"],
+                "article": "",
+                "header": "",
                 "text": text,
             })
+    for source, doc_pages in article_pages.items():
+        chunks.extend(chunk_articles(doc_pages))
     return chunks
+
+
+def split_articles(pages):
+    """Bir mevzuat dokümanının sayfalarını birleştirip madde başlıklarından böler.
+
+    Dönüş: [{"article": "Madde 110", "page": başladığı sayfa, "text": ...}, ...]
+    İlk maddeden önceki metin (kapak, giriş) "article": "" ile ayrı bir bölüm olur.
+    """
+    full, page_starts = "", []  # page_starts: (birleşik metindeki konum, sayfa no)
+    for p in pages:
+        page_starts.append((len(full), p["page"]))
+        full += p["text"] + "\n"
+
+    def page_at(pos):
+        return max(page for start, page in page_starts if start <= pos)
+
+    heads = list(ARTICLE_RE.finditer(full))
+    bounds = [0] + [m.start() for m in heads] + [len(full)]
+    labels = [""] + [f"{m.group(1).capitalize()} {m.group(2)}" for m in heads]
+    sections = []
+    for label, start, end in zip(labels, bounds, bounds[1:]):
+        text = full[start:end].strip()
+        if text:
+            sections.append({"article": label, "page": page_at(start), "start": start, "text": text})
+    return sections, page_at, full
+
+
+def chunk_articles(pages):
+    """Mevzuat dokümanını madde bazlı parçalara böler ve her parçaya başlık ekler."""
+    source = pages[0]["source"]
+    title = ARTICLE_DOC_TITLES[source]
+    sections, page_at, full = split_articles(pages)
+    chunks = []
+    for i, sec in enumerate(sections):
+        parts = [sec["text"]] if len(sec["text"]) <= ARTICLE_MAX_CHARS else split_text(sec["text"])
+        header = f"{title}, {sec['article']}" if sec["article"] else title
+        search_from = sec["start"]
+        for j, part in enumerate(parts):
+            # Uzun madde bölündüyse her parçanın sayfası, parçanın başladığı yer olsun.
+            pos = full.find(part[:50], search_from)
+            page = page_at(pos) if pos != -1 else sec["page"]
+            search_from = max(search_from, pos) if pos != -1 else search_from
+            chunks.append({
+                "id": f"{source}:a{i}:c{j}",
+                "source": source,
+                "page": page,
+                "article": sec["article"],
+                "header": header,
+                "text": part,
+            })
+    return chunks
+
+
+def embedding_input(chunk):
+    """Embedding'e giden metin: varsa başlık + parça metni."""
+    return f"{chunk['header']}:\n{chunk['text']}" if chunk["header"] else chunk["text"]
 
 
 def embed_texts(texts, client=None, model=EMBED_MODEL):
@@ -138,7 +219,7 @@ def build_index(docs_dir=DOCS_DIR, index_dir=INDEX_DIR, client=None):
     unknown = sorted({c["source"] for c in chunks} - DOC_CATEGORIES.keys())
     if unknown:
         raise ValueError(f"DOC_CATEGORIES içinde olmayan doküman(lar): {unknown}")
-    vectors = embed_texts([c["text"] for c in chunks], client=client)
+    vectors = embed_texts([embedding_input(c) for c in chunks], client=client)
 
     db = chromadb.PersistentClient(path=str(index_dir))
     try:
@@ -154,7 +235,12 @@ def build_index(docs_dir=DOCS_DIR, index_dir=INDEX_DIR, client=None):
         embeddings=vectors,
         documents=[c["text"] for c in chunks],
         metadatas=[
-            {"source": c["source"], "page": c["page"], "category": DOC_CATEGORIES[c["source"]]}
+            {
+                "source": c["source"],
+                "page": c["page"],
+                "category": DOC_CATEGORIES[c["source"]],
+                "article": c["article"],  # mevzuat dışı dokümanlarda "" (Chroma None kabul etmiyor)
+            }
             for c in chunks
         ],
     )
