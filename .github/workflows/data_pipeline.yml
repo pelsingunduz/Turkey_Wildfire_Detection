@@ -33,6 +33,8 @@ jobs:
         run: python src/models/anomaly.py
       - name: Yangın olasılığı modelini eğit
         run: python src/models/occurrence.py
+      - name: Günlük risk özetini yaz (n8n için)
+        run: python -m src.daily_summary
       - name: Değişiklikleri commit'le ve push'la
         run: |
           git config user.name "github-actions[bot]"
