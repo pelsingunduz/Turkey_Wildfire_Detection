@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-09T15:29+03:00",
+  "target_date": "2026-12-10",
+  "weather_used": false,
+  "regions": [
+    {
+      "rank": 1,
+      "province": "Hatay",
+      "district": "Bilinmiyor",
+      "display_name": "Hatay",
+      "probability_pct": 9.9
+    },
+    {
+      "rank": 2,
+      "province": "Burdur",
+      "district": "Bucak",
+      "display_name": "Burdur - Bucak",
+      "probability_pct": 9.9
+    },
+    {
+      "rank": 3,
+      "province": "Denizli",
+      "district": "Çal",
+      "display_name": "Denizli - Çal",
+      "probability_pct": 9.6
+    },
+    {
+      "rank": 4,
+      "province": "Konya",
+      "district": "Yunak",
+      "display_name": "Konya - Yunak",
+      "probability_pct": 9.2
+    },
+    {
+      "rank": 5,
+      "province": "Şanlıurfa",
+      "district": "Bozova",
+      "display_name": "Şanlıurfa - Bozova",
+      "probability_pct": 6.9
+    },
+    {
+      "rank": 6,
+      "province": "Van",
+      "district": "Çaldıran",
+      "display_name": "Van - Çaldıran",
+      "probability_pct": 6.9
+    },
+    {
+      "rank": 7,
+      "province": "Ağrı",
+      "district": "Doğubayazıt",
+      "display_name": "Ağrı - Doğubayazıt",
+      "probability_pct": 6.9
+    },
+    {
+      "rank": 8,
+      "province": "İzmir",
+      "district": "Karabağlar",
+      "display_name": "İzmir - Karabağlar",
+      "probability_pct": 6.5
+    },
+    {
+      "rank": 9,
+      "province": "Mardin",
+      "district": "Ömerli",
+      "display_name": "Mardin - Ömerli",
+      "probability_pct": 6.5
+    },
+    {
+      "rank": 10,
+      "province": "Van",
+      "district": "Çaldıran",
+      "display_name": "Van - Çaldıran",
+      "probability_pct": 6.4
+    }
+  ]
+}
