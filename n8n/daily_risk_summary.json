@@ -1,0 +1,135 @@
+{
+  "name": "Günlük yangın risk özeti",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "844646b5-c2c2-4da5-a6c8-e7e7fd431631",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://raw.githubusercontent.com/pelsingunduz/Turkey_Wildfire_Detection/main/outputs/daily_summary.json",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "235e57d2-9e77-4cb7-8042-60b9d452830a",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Önceki node'un (HTTP Request) çıktısı: daily_summary.json\nconst s = $input.first().json;\n\n// 2026-12-10 -> 10.12.2026\nconst [y, m, d] = s.target_date.split('-');\n\nconst lines = s.regions.map(r => `${r.rank}. ${r.display_name}: %${r.probability_pct}`);\nlet text = `🔥 ${d}.${m}.${y} için yangın riski en yüksek ${s.regions.length} bölge\\n\\n` + lines.join('\\n');\n\nif (!s.weather_used) {\n  text += '\\n\\nℹ️ Hava durumu verisi alınamadı, tahmin sadece geçmiş yangınlara dayanıyor.';\n}\ntext += `\\n\\nVeri: ${s.generated_at.replace('T', ' ').slice(0, 16)}`;\n\n// n8n her zaman item listesi bekler: [{ json: {...} }]\nreturn [{ json: { text } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "00fc71c4-2234-420d-a246-4cafcbe45190",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "0b5ca4ac-60ea-475d-a6ca-61742b30775c",
+      "name": "Send a text message",
+      "webhookId": "73742f29-380a-40a3-92f7-702bcc2c1bfe",
+      "credentials": {
+        "telegramApi": {
+          "id": "BNZUngvcxlnKIrAO",
+          "name": "Telegram yangın botu"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1,
+    "availableInMCP": false,
+    "redactCallerExecutions": true
+  },
+  "versionId": "28d1b141-02cf-4c41-84c6-afd1d9918c80",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9601d4c7ff068dfb18572c109de65bfe935f715382cb2c354361879784a62228"
+  },
+  "nodeGroups": [],
+  "id": "wU95vTBG7VP4GYl3",
+  "tags": []
+}
