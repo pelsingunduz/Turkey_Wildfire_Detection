@@ -29,6 +29,7 @@ kaynaklarla cevap veriyor.
 | Anomali tespiti | Bu bölge kendi geçmişine göre sıra dışı mı? | z-score (std tabanlı) |
 | Asistan (agent) | Doğal dildeki soruyu doğru araçlarla cevaplamak | OpenAI tool calling |
 | Doküman arama (RAG) | Yangında ne yapmalı, ceza ne, yasak mı? | OpenAI embedding + Chroma |
+| Günlük bildirim | Yarın en riskli 10 bölge hangisi? (her sabah Telegram'a) | n8n (self-hosted) |
 
 Veri her 4 saatte bir otomatik çekiliyor, modeller otomatik yeniden
 eğitiliyor ve dashboard her zaman en güncel modelle çalışıyor.
@@ -70,6 +71,10 @@ AGENT (src/agent/)              DASHBOARD (Streamlit)
         │
         ▼
 EVAL (evals/) ── 47 vaka · retrieval (hit@k, MRR) · 7 kural tabanlı agent kontrolü
+
+GÜNLÜK BİLDİRİM
+  get_top_risk_regions ─► outputs/daily_summary.json (her 4 saatte, Actions)
+        ─► n8n (Mac'te Docker, her sabah 08:00) ─► Telegram botu
 ```
 
 ## 💬 Asistan (AI Agent)
@@ -298,7 +303,9 @@ saatte bir** çalışıyor, bilgisayar kapalıyken bile:
 2. Hava durumu artımlı güncellenir (sadece eksik günler).
 3. Veri işlenir; günlük özet ve olasılık paneli güncellenir.
 4. Dört model yeniden eğitilir.
-5. Veri ve modeller repoya commit'lenir.
+5. Yarın için en riskli 10 bölge `outputs/daily_summary.json`'a yazılır
+   (`python -m src.daily_summary`).
+6. Veri, modeller ve özet repoya commit'lenir.
 
 `.github/workflows/keep_awake.yml` ise **6 saatte bir** canlı uygulamayı
 ziyaret ediyor. Streamlit Community Cloud'un ücretsiz katmanı trafiksiz kalan
@@ -308,8 +315,26 @@ websocket ile yüklendiği için düz bir HTTP isteği ziyaret sayılmıyor.
 `scripts/keep_awake.py` bu yüzden Playwright ile gerçek bir tarayıcı açıyor;
 uygulama uyumuşsa "Yes, get this app back up!" butonuna basıp uyandırıyor.
 
+### n8n ile günlük Telegram özeti
+
+Her sabah 08:00'de en riskli 10 bölge Telegram'a geliyor. Akış
+`n8n/daily_risk_summary.json` dosyasında, 4 node'dan oluşuyor:
+
+```
+Schedule Trigger (08:00, Europe/Istanbul)
+  → HTTP Request   raw.githubusercontent.com/.../outputs/daily_summary.json
+  → Code (JS)      Türkçe mesajı oluşturur, hava durumu yoksa not düşer
+  → Telegram       BotFather ile açılmış bot, Send Message
+```
+
+Neden böyle bölündü: n8n modeli çalıştırmıyor, sadece "postacı". Tahmin
+zaten GitHub Actions'ta hesaplanıyor; n8n tarafında Python, model ya da API
+key gerekmiyor. n8n ücretsiz, self-hosted olarak Docker'da çalışıyor; kurulum
+ve içe aktarma adımları [`n8n/README.md`](n8n/README.md) dosyasında.
+
 API key'ler GitHub Secrets / Streamlit Secrets üzerinden geliyor, kodda
-hiçbir yerde açık değil.
+hiçbir yerde açık değil. Telegram bot token'ı sadece n8n'in şifreli
+credential deposunda duruyor; dışa aktarılan workflow'da yok.
 
 ## Tasarım Kararları ve Gerekçeleri
 
@@ -467,6 +492,9 @@ karşılaştırıyor.
   bazen sadece halk dokümanlarında arıyor ve kısmi cevap veriyor.
 - **Doküman kapsamı 7 PDF ile sınırlı.** AFAD yayınları ve güncel yönetmelik
   değişiklikleri henüz yok; olmayan bilgide asistan "bulamadım" diyor.
+- **n8n bildirimi Mac açıkken çalışıyor.** n8n self-hosted (Docker); Mac
+  08:00'de uykudaysa o günün mesajı gelmiyor, kaçırılan saat telafi edilmiyor.
+  Kalıcı çözüm Adım 6'daki sunucuya taşımak.
 - **Grid-il/ilçe eşleşmesi ve hava durumu yaklaşık.** Bir 0.25° hücre birden
   fazla ilçeyi kapsayabilir; isimler hücre merkezine en yakın birimden,
   hava durumu ise il temsil noktasından geliyor.
@@ -480,8 +508,8 @@ karşılaştırıyor.
 - **RAG:** pypdf, OpenAI `text-embedding-3-small`, Chroma
 - **Eval:** kural tabanlı checker'lar (`evals/`), sonuçlar JSON
 - **Dashboard:** Streamlit, folium, streamlit-folium
-- **Test:** pytest (66 test, internetsiz çalışır)
-- **Otomasyon:** GitHub Actions, Playwright (uyanık tutma)
+- **Test:** pytest (70 test, internetsiz çalışır)
+- **Otomasyon:** GitHub Actions, Playwright (uyanık tutma), n8n (Docker) + Telegram Bot API
 
 ## Proje Yapısı
 
@@ -500,6 +528,7 @@ turkey-wildfire-detection/
 │   ├── geocode_grid.py       # Grid hücrelerine il/ilçe isimleri
 │   ├── features.py           # Temizlik, grid, özet, panel, hava durumu
 │   ├── inference.py          # Tahmin katmanı (Streamlit'ten bağımsız)
+│   ├── daily_summary.py      # n8n için günlük risk özeti JSON'u
 │   ├── models/               # occurrence, classifier, forecaster, anomaly
 │   ├── rag/
 │   │   ├── ingest.py         # PDF okuma, sayfa/madde bazlı chunking, embedding, Chroma
@@ -516,10 +545,15 @@ turkey-wildfire-detection/
 │   ├── retrieval_eval.py     # hit@k, MRR
 │   ├── agent_eval.py         # 7 kural tabanlı kontrol, --ids, --rescore
 │   └── results/              # Kıyas için saklanan sonuçlar
+├── n8n/
+│   ├── daily_risk_summary.json  # n8n workflow'u (içe aktarılabilir)
+│   └── README.md             # Docker kurulumu, Telegram botu, içe aktarma
 ├── scripts/keep_awake.py     # Streamlit uygulamasını uyanık tutma
 ├── tests/                    # inference, anomaly, agent, ingestion, rag, evals, citations
 ├── notebooks/eda.ipynb
-├── outputs/models/           # Resmi modeller (joblib)
+├── outputs/
+│   ├── models/               # Resmi modeller (joblib)
+│   └── daily_summary.json    # Yarın en riskli 10 bölge (n8n okuyor)
 ├── requirements.txt
 └── requirements-dev.txt      # + pytest
 ```
@@ -590,7 +624,7 @@ Eval komutları için yukarıdaki [Değerlendirme](#-değerlendirme-eval) bölü
 - [x] **Eval:** 47 vakalık test seti, retrieval + agent ölçümü, prompt v1 → v3 (31/47 → 45/47)
 - [x] Mevzuat için madde bazlı chunking ve kaynak doğrulama guardrail'i
 - [ ] Eval'i her değişiklikte 3 kez koşup ortalama almak (LLM değişkenliği)
-- [ ] **n8n:** Her sabah Telegram'a günlük risk özeti
+- [x] **n8n:** Her sabah Telegram'a günlük risk özeti (self-hosted, ücretsiz)
 - [ ] **Servisleştirme:** FastAPI + Docker, Langfuse ile LLM izleme, pgvector
 - [ ] Olasılık eşiğinin (şu an 0.5) precision/recall dengesine göre ayarlanması
 
