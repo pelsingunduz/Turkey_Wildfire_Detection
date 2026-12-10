@@ -16,11 +16,16 @@ kesilirse (ağ sorunu, Ctrl+C) o ana kadarki ilerleme kaybolmaz, script
 tekrar çalıştırıldığında kaldığı yerden devam eder.
 """
 
-import pandas as pd
 import time
+
+import numpy as np
+import pandas as pd
 from geopy.geocoders import Nominatim
 
 LOCATION_NAMES_PATH = "data/processed/grid_location_names.csv"
+# 81 ilin resmi adları. Nüfus yoğunluğu dosyası zaten tam bu listeyi tutuyor;
+# ayrı bir sabit yazmak yerine oradan okuyoruz ki iki liste birbirinden kopmasın.
+PROVINCES_PATH = "data/external/il_population_density.csv"
 DAILY_SUMMARY_PATH = "data/processed/daily_grid_summary.csv"
 CHECKPOINT_EVERY = 50
 RATE_LIMIT_SECONDS = 1.1
@@ -47,6 +52,47 @@ def get_province_district(lat, lon):
         return 'Bilinmiyor', 'Bilinmiyor'
 
 
+def _cell_center(grid_id):
+    """'39.25_44.0' -> (39.375, 44.125). grid_id hücrenin sol-alt köşesi, merkez +0.125."""
+    lat, lon = (float(x) for x in grid_id.split('_'))
+    return lat + 0.125, lon + 0.125
+
+
+def relabel_foreign_cells(names, turkish_provinces):
+    """İli Türkiye'nin 81 ilinden biri olmayan hücreleri en yakın Türk hücresinin il/ilçesiyle etiketler.
+
+    Neden: Sınırdaki bir 0.25° karenin merkezi komşu ülkeye düşebiliyor
+    (ör. 39.25_44.0 -> İran'daki "Çaldıran Şehristanı"). Karedeki tespitler ise
+    Türkiye tarafında (clean_hotspots_turkey sınır filtresinden geçmiş). Nominatim
+    merkez noktaya baktığı için komşu ülkenin adını veriyor. Bu hücreleri, merkezi
+    en yakın olan Türk hücresinin il/ilçesine bağlıyoruz. Denizde kalıp hiç isim
+    bulunamayan ('Bilinmiyor') hücreler de aynı şekilde düzelir.
+
+    Saf fonksiyon (ağ yok): (yeni tablo, değişenlerin listesi) döndürür.
+    """
+    names = names.copy()
+    is_turkish = names['province'].isin(set(turkish_provinces))
+    if is_turkish.all() or not is_turkish.any():
+        return names, []
+
+    centers = np.array([_cell_center(g) for g in names['grid_id']])
+    turkish_idx = np.flatnonzero(is_turkish.to_numpy())
+    changes = []
+    for i in np.flatnonzero(~is_turkish.to_numpy()):
+        # 0.25° karelerde birkaç hücrelik mesafe için düz (öklid) uzaklık yeterli.
+        distances = ((centers[turkish_idx] - centers[i]) ** 2).sum(axis=1)
+        nearest = turkish_idx[distances.argmin()]
+        old = (names.at[i, 'province'], names.at[i, 'district'])
+        names.at[i, 'province'] = names.at[nearest, 'province']
+        names.at[i, 'district'] = names.at[nearest, 'district']
+        changes.append({
+            'grid_id': names.at[i, 'grid_id'],
+            'from': f"{old[0]} - {old[1]}",
+            'to': f"{names.at[i, 'province']} - {names.at[i, 'district']}",
+        })
+    return names, changes
+
+
 def load_existing():
     try:
         return pd.read_csv(LOCATION_NAMES_PATH)
@@ -69,10 +115,6 @@ def run():
     print(f"[run] Zaten bilinen: {len(existing)} hücre")
     print(f"[run] Eksik (sorgulanacak): {len(missing)} hücre")
 
-    if len(missing) == 0:
-        print("[run] Eksik hücre yok, yapılacak bir şey kalmadı.")
-        return existing
-
     new_rows = []
     for i, row in missing.iterrows():
         center_lat = row['grid_lat'] + 0.125
@@ -89,6 +131,14 @@ def run():
             print(f"  [checkpoint] {len(checkpoint_df)} hücre kaydedildi")
 
     final_df = pd.concat([existing, pd.DataFrame(new_rows)], ignore_index=True)
+
+    # Yeni eklenenler dahil, komşu ülke adı almış hücreleri Türk ilçesine bağla.
+    turkish_provinces = pd.read_csv(PROVINCES_PATH)['province']
+    final_df, changes = relabel_foreign_cells(final_df, turkish_provinces)
+    for c in changes:
+        print(f"  [yeniden etiket] {c['grid_id']}: {c['from']} -> {c['to']}")
+    print(f"[run] {len(changes)} sınır ötesi/bilinmeyen hücre yeniden etiketlendi")
+
     final_df.to_csv(LOCATION_NAMES_PATH, index=False)
     print(f"[run] Tamamlandı. Toplam {len(final_df)} hücre kaydedildi -> {LOCATION_NAMES_PATH}")
     return final_df
