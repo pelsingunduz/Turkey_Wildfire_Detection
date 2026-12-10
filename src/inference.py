@@ -133,6 +133,24 @@ def load_grid_catalog():
     return grids.reset_index(drop=True)
 
 
+def province_weather_points(catalog):
+    """Her il için hava durumunun sorulacağı nokta: ilin hücre merkezlerinin ortalaması.
+
+    Neden il bazında, hücre bazında değil:
+      1) Eğitim verisi (weather_backfill.py) her ilin hücrelerinin ortalama
+         merkezinden çekilen hava durumuyla üretildi. Tahminde de aynı noktayı
+         sormak eğitim/tahmin farkını (training/serving skew) kapatıyor.
+      2) Open-Meteo'nun ücretsiz katmanı her konumu ayrı çağrı sayıyor
+         (dakikada ~600). Türkiye geneli ~1290 hücre limiti aşıyordu; 81 il
+         merkezi tek istekte rahatça sığıyor.
+    Formül weather_backfill.compute_province_centroids ile aynı (+0.125 = hücre
+    merkezi); o fonksiyon CSV okuduğu için burada katalogdan hesaplıyoruz."""
+    return catalog.groupby('province').agg(
+        lat=('grid_lat', lambda x: (x + 0.125).mean()),
+        lon=('grid_lon', lambda x: (x + 0.125).mean()),
+    ).reset_index()
+
+
 def _grid_row(grid_id):
     catalog = load_grid_catalog()
     match = catalog[catalog['grid_id'] == grid_id]
@@ -212,6 +230,7 @@ def get_region_report(grid_id, fetch_weather=True):
     data_end = daily_summary['date'].max()
 
     # 1) Yangın olasılığı -- her hücre için hesaplanabilir
+    point = province_weather_points(load_grid_catalog()).set_index('province').loc[row['province']]
     occ_features, target_date = build_latest_occurrence_features(
         daily_summary,
         grid_id=grid_id,
@@ -219,6 +238,8 @@ def get_region_report(grid_id, fetch_weather=True):
         grid_lon=row['grid_lon'],
         as_of_date=today_in_turkey(),
         fetch_weather=fetch_weather,
+        weather_lat=point['lat'],
+        weather_lon=point['lon'],
     )
     # Hava durumu alınamadığında sütunlar None (object tipi) oluyor; XGBoost
     # yalnızca sayısal tip kabul ettiği için float'a çeviriyoruz (None -> NaN).
@@ -304,10 +325,17 @@ def build_all_occurrence_features(as_of_date=None, window_days=30, fetch_weather
     features['rolling_7_occurrence_rate'] = features['grid_id'].map(occurrence_rate(7)).fillna(0.0)
     features['rolling_30_occurrence_rate'] = features['grid_id'].map(occurrence_rate(window_days)).fillna(0.0)
 
-    weather = (
-        fetch_forecast_weather_batch(list(zip(features['grid_lat'], features['grid_lon'])), target_date)
-        if fetch_weather else [None] * len(features)
-    )
+    if fetch_weather:
+        # Hücre başına değil il başına sor (bkz. province_weather_points), sonra
+        # her hücreye kendi ilinin hava durumunu ver.
+        points = province_weather_points(catalog)
+        by_province = dict(zip(
+            points['province'],
+            fetch_forecast_weather_batch(list(zip(points['lat'], points['lon'])), target_date),
+        ))
+        weather = [by_province.get(p) for p in catalog['province']]
+    else:
+        weather = [None] * len(features)
     for col in WEATHER_FEATURE_COLUMNS:
         features[col] = [w[col] if w else np.nan for w in weather]
 
