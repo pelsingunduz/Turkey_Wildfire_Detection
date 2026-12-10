@@ -48,3 +48,18 @@ def test_write_summary_keeps_turkish_characters(tmp_path):
     raw = path.read_text(encoding="utf-8")
     assert "Köyceğiz" in raw
     assert json.loads(raw)["regions"][0]["district"] == "Köyceğiz"
+
+
+def test_unique_by_name_keeps_highest_and_limits():
+    from src.daily_summary import unique_by_name
+
+    regions = [
+        _region("Van", "Çaldıran", 0.14),
+        _region("Ağrı", "Doğubayazıt", 0.13),
+        _region("Van", "Çaldıran", 0.12),
+        _region("Bitlis", "Adilcevaz", 0.11),
+    ]
+    unique = unique_by_name(regions, 2)
+
+    assert [r["display_name"] for r in unique] == ["Van - Çaldıran", "Ağrı - Doğubayazıt"]
+    assert unique[0]["fire_probability"] == 0.14

@@ -23,6 +23,21 @@ from src.inference import TIMEZONE, get_top_risk_regions
 
 SUMMARY_PATH = "outputs/daily_summary.json"
 TOP_N = 10
+# Bir ilçe birden fazla 0.25° hücreye yayılabiliyor; aynı ismi tekrar göstermemek
+# için daha fazla hücre alıp isim bazında tekilleştiriyoruz.
+CANDIDATE_N = 30
+
+
+def unique_by_name(regions, n):
+    """Aynı display_name'e sahip hücrelerden sadece ilkini (en yüksek olasılıklı) tutar.
+
+    regions zaten olasılığa göre azalan sıralı geldiği için ilk görülen en yüksek olandır."""
+    seen, unique = set(), []
+    for r in regions:
+        if r["display_name"] not in seen:
+            seen.add(r["display_name"])
+            unique.append(r)
+    return unique[:n]
 
 
 def build_summary(regions, generated_at):
@@ -58,7 +73,7 @@ def write_summary(summary, path=SUMMARY_PATH):
 
 
 def main():
-    regions = get_top_risk_regions(n=TOP_N)
+    regions = unique_by_name(get_top_risk_regions(n=CANDIDATE_N), TOP_N)
     generated_at = pd.Timestamp.now(tz=TIMEZONE).isoformat(timespec="minutes")
     summary = build_summary(regions, generated_at)
     write_summary(summary)
