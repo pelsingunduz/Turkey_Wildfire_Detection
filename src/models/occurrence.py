@@ -54,14 +54,28 @@ accuracy verir ama işe yaramaz. Bu yüzden:
 
 SPLIT: forecaster.py'daki prensiple aynı -- KRONOLOJİK (rastgele değil),
 çünkü bu temelde bir zaman serisi problemi.
+
+KALİBRASYON: scale_pos_weight (~30) recall'u artırıyor ama çıkan skorları
+yukarı şişiriyor -- sıralama doğru, yüzdeler değil (Aralık'ta %54 gibi).
+Resmi model bu yüzden kalibre ediliyor: eğitim setinin son %20'si ayrı bir
+kalibrasyon dilimi olarak ayrılıyor (eğitim %64 -> kalibrasyon %16 -> test
+%20, hepsi kronolojik), XGBoost ilk dilimde eğitiliyor, isotonic regression
+ikinci dilimde "skor -> gerçek yangın oranı" eğrisini öğreniyor. Isotonic
+monoton olduğu için sıralama (ROC-AUC) neredeyse değişmiyor; Brier skoru ve
+güvenilirlik tablosu olasılıkların ne kadar düzeldiğini gösteriyor.
 """
 
+import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import roc_auc_score, classification_report, precision_recall_fscore_support
+from sklearn.calibration import CalibratedClassifierCV
+from sklearn.frozen import FrozenEstimator
+from sklearn.metrics import (
+    brier_score_loss, classification_report, precision_recall_fscore_support, roc_auc_score,
+)
 import joblib
 
 
@@ -116,6 +130,52 @@ def chronological_split(df, test_ratio=0.2):
     print(f"[chronological_split] Train: {len(train)} (yangın oranı {train[TARGET_COLUMN].mean():.2%}), "
           f"Test: {len(test)} (yangın oranı {test[TARGET_COLUMN].mean():.2%})")
     return train, test
+
+
+def calibrate_model(model, X_calib, y_calib):
+    """Eğitilmiş bir modeli, ayrı bir kalibrasyon diliminde isotonic regression ile kalibre eder.
+
+    FrozenEstimator: alttaki model YENİDEN EĞİTİLMEZ, sadece üstüne skor -> oran
+    eğrisi öğrenilir. Dönen nesne de predict_proba sunduğu için inference.py
+    hiçbir değişiklik olmadan kullanabiliyor."""
+    calibrated = CalibratedClassifierCV(FrozenEstimator(model), method='isotonic')
+    calibrated.fit(X_calib, y_calib)
+    return calibrated
+
+
+def reliability_table(y_true, y_proba, n_bins=10):
+    """Tahminleri eşit büyüklükte n_bins kutuya böler; her kutuda ortalama tahmin
+    ile gerçekleşen yangın oranını yan yana koyar. Kalibre bir modelde ikisi yakındır.
+
+    Eşit genişlik yerine eşit sayıda örnekli (quantile) kutular: yangın nadir
+    olduğu için tahminlerin çoğu küçük değerlerde yığılıyor."""
+    df = pd.DataFrame({'proba': np.asarray(y_proba), 'actual': np.asarray(y_true)})
+    df['bin'] = pd.qcut(df['proba'].rank(method='first'), q=n_bins, labels=False)
+    return df.groupby('bin').agg(
+        mean_predicted=('proba', 'mean'), actual_rate=('actual', 'mean'), n=('actual', 'size'),
+    ).reset_index(drop=True)
+
+
+def evaluate_calibration(y_test, raw_proba, calibrated_proba):
+    """Kalibrasyon öncesi/sonrası: ROC-AUC (sıralama) ve Brier (olasılık doğruluğu)."""
+    print("\n" + "=" * 50)
+    print("KALİBRASYON (test seti)")
+    print("=" * 50)
+    summary = {}
+    for label, proba in [("ham XGBoost", raw_proba), ("kalibre", calibrated_proba)]:
+        summary[label] = {
+            'roc_auc': roc_auc_score(y_test, proba),
+            'brier': brier_score_loss(y_test, proba),
+            'mean_predicted': float(np.mean(proba)),
+        }
+        print(f"[{label}] ROC-AUC: {summary[label]['roc_auc']:.4f}  "
+              f"Brier: {summary[label]['brier']:.4f}  "
+              f"ortalama tahmin: {summary[label]['mean_predicted']:.2%}")
+    print(f"Gerçek yangın oranı (test): {np.mean(y_test):.2%}")
+    for label, proba in [("ham XGBoost", raw_proba), ("kalibre", calibrated_proba)]:
+        print(f"\nGüvenilirlik tablosu -- {label}:")
+        print(reliability_table(y_test, proba).to_string(index=False, float_format=lambda v: f"{v:.3f}"))
+    return summary
 
 
 def evaluate_model(name, y_test, y_pred, y_proba, results):
@@ -260,13 +320,23 @@ def run():
     comparison_df = pd.DataFrame(results).sort_values('roc_auc', ascending=False)
     print(comparison_df.to_string(index=False))
 
-    # Dashboard'un kullandığı ana model: XGBoost.
-    # En yüksek ROC-AUC ve en yüksek recall -- erken uyarı sisteminde
-    # kaçırılan bir yangının maliyeti yanlış alarmdan çok daha yüksek
-    # olduğu için düşük precision kasıtlı bir tercih. Eşik değeri (şu an
-    # varsayılan 0.5) ileride precision/recall dengesini ayarlamak için
-    # değiştirilebilir.
-    joblib.dump(xgb_model, "outputs/models/occurrence.joblib")
+    # Dashboard'un kullandığı ana model: XGBoost (en yüksek ROC-AUC ve recall).
+    # Resmi model KALİBRE edilmiş hali: aynı ayarlarla eğitim setinin ilk
+    # %80'inde eğitilip son %20'sinde kalibre ediliyor (bkz. modül docstring'i).
+    fit_part, calib_part = chronological_split(train, test_ratio=0.2)
+    y_fit = fit_part[TARGET_COLUMN]
+    main_model = XGBClassifier(
+        n_estimators=100, scale_pos_weight=(y_fit == 0).sum() / (y_fit == 1).sum(),
+        random_state=42, eval_metric='logloss', n_jobs=-1
+    )
+    main_model.fit(fit_part[FEATURE_COLUMNS], y_fit)
+    calibrated = calibrate_model(main_model, calib_part[FEATURE_COLUMNS], calib_part[TARGET_COLUMN])
+    evaluate_calibration(
+        y_test,
+        main_model.predict_proba(X_test)[:, 1],
+        calibrated.predict_proba(X_test)[:, 1],
+    )
+    joblib.dump(calibrated, "outputs/models/occurrence.joblib")
 
     return comparison_df
 

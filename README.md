@@ -448,6 +448,24 @@ XGBoost en yüksek ROC-AUC ve recall'a sahip. Erken uyarıda kaçırılan
 yangının maliyeti yanlış alarmdan çok daha yüksek, düşük precision bilinçli
 bir tercih.
 
+### Kalibrasyon: sıralama aynı, yüzdeler gerçekçi
+
+`scale_pos_weight` (~30) recall'u artırıyor ama skorları şişiriyordu: test
+setinde gerçek yangın oranı %3.4 iken ham modelin ortalama tahmini %21.8'di
+(Aralık'ta "%54" gibi mesajlar buradan geliyordu). Resmi model artık
+kalibre ediliyor: eğitim %64 → kalibrasyon %16 → test %20 (kronolojik),
+XGBoost ilk dilimde eğitiliyor, isotonic regression ikinci dilimde skor →
+gerçek oran eğrisini öğreniyor.
+
+| Test seti | ROC-AUC | Brier ↓ | Ortalama tahmin (gerçek %3.41) |
+|---|---|---|---|
+| Ham XGBoost | 0.9076 | 0.0905 | %21.81 |
+| **Kalibre** | **0.9074** | **0.0242** | **%3.05** |
+
+Sıralama değişmedi (isotonic monoton), olasılık hatası (Brier) ~%73 düştü.
+Güvenilirlik tablosunda en riskli %10'luk dilim için ham model %80 diyordu,
+gerçekleşen %24'tü; kalibre model %22 diyor.
+
 ### Feature denemeleri: aynı model, aynı split, tek fark o feature
 
 | Denenen feature | Olmadan | İle | Karar |
@@ -495,6 +513,8 @@ karşılaştırıyor.
   fark kayboluyor. Eğitim de böyle yapıldığı için tutarlı, ama ince değil.
 - **Olasılık modelinin precision'ı düşük (~%20).** Yüksek recall bilinçli
   bir tercih; alarmların çoğunun yanlış alarm olabileceği bilinmeli.
+  Gösterilen yüzdeler kalibre edildiği için gerçek oranlara yakın: kışın
+  en riskli hücrelerde bile %10-20 civarı olması beklenen bir durum.
 - **Asistanın cevapları koşudan koşuya değişebiliyor.** Eval skoru aynı
   kodla ±2 vaka oynayabiliyor; bazen bulduğu bir bilgiye rağmen "bulamadım"
   diyor (ör. rakım sorusu).
