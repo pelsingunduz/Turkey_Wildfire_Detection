@@ -110,6 +110,35 @@ def _load_models():
     }
 
 
+# ---------------------------------------------------------------------------
+# Sabit ısı kaynakları (sanayi, termik santral, rafineri)
+# ---------------------------------------------------------------------------
+# FIRMS yüksek sıcaklıktaki her noktayı "sıcak nokta" sayar; Aliağa, İskenderun,
+# Karabük, Soma gibi hücrelerde neredeyse her gün tespit var. Ham veride
+# FIRMS'in "sabit kaynak" etiketi olmadığı için istatistikle ayırıyoruz:
+# orman yangını mevsimseldir ve aralıklıdır; sabit kaynak yıl boyu, sık görülür.
+# Eşikler veriye bakılarak seçildi (2026-12): bu ikisiyle 22 hücre, hepsi
+# bilinen sanayi/enerji bölgeleri. %20-30 bandı karışık (tarım yakması da var).
+STATIC_SOURCE_MIN_DAY_RATE = 0.30        # tüm günlerin en az %30'unda tespit
+STATIC_SOURCE_MIN_MONTH_COVERAGE = 0.90  # ayların en az %90'ında tespit
+
+
+def find_static_source_cells(daily_summary,
+                             min_day_rate=STATIC_SOURCE_MIN_DAY_RATE,
+                             min_month_coverage=STATIC_SOURCE_MIN_MONTH_COVERAGE):
+    """Hem sık hem yıl boyu tespit veren hücrelerin grid_id kümesini döndürür.
+
+    Saf fonksiyon: sadece verilen tabloya bakar, test edilebilir."""
+    months = daily_summary['date'].dt.to_period('M')
+    per_cell = daily_summary.assign(month=months).groupby('grid_id').agg(
+        days=('date', 'nunique'), months=('month', 'nunique'),
+    )
+    day_rate = per_cell['days'] / daily_summary['date'].nunique()
+    month_coverage = per_cell['months'] / months.nunique()
+    mask = (day_rate >= min_day_rate) & (month_coverage >= min_month_coverage)
+    return set(per_cell.index[mask])
+
+
 @lru_cache(maxsize=1)
 def load_grid_catalog():
     """İzlenen tüm grid hücreleri, il/ilçe isimleriyle birlikte.
@@ -123,6 +152,7 @@ def load_grid_catalog():
     grids = grids.merge(names, on='grid_id', how='left')
     grids[['province', 'district']] = grids[['province', 'district']].fillna(UNKNOWN)
     grids = grids[~((grids['province'] == UNKNOWN) & (grids['district'] == UNKNOWN))].copy()
+    grids['static_source'] = grids['grid_id'].isin(find_static_source_cells(_load_daily_summary()))
     grids['display_name'] = np.where(
         grids['district'] == UNKNOWN,
         grids['province'],
@@ -167,6 +197,9 @@ def _region_info(row):
         'district': row['district'],
         'grid_lat': float(row['grid_lat']),
         'grid_lon': float(row['grid_lon']),
+        # True ise bu hücredeki tespitler büyük olasılıkla sanayi/enerji tesisi,
+        # orman yangını değil (bkz. find_static_source_cells).
+        'static_source': bool(row['static_source']),
     }
 
 def today_in_turkey():
@@ -342,10 +375,13 @@ def build_all_occurrence_features(as_of_date=None, window_days=30, fetch_weather
     return features.reset_index(drop=True), target_date
 
 
-def get_top_risk_regions(n=10, fetch_weather=True, province=None):
+def get_top_risk_regions(n=10, fetch_weather=True, province=None, include_static_sources=False):
     """Bir sonraki gün için yangın olasılığı en yüksek n bölgeyi döndürür.
 
     province verilirse yalnızca o ilin hücreleri arasında sıralar.
+    Sabit ısı kaynakları (sanayi vb.) varsayılan olarak sıralamaya alınmaz:
+    model orada "yarın da tespit olur" diye doğru tahmin ediyor ama tahmin
+    ettiği şey orman yangını değil. include_static_sources=True ile dahil edilir.
     Zamanlanmış uyarılar (n8n) ve "en riskli yerler neresi?" gibi agent
     soruları için tasarlandı. Sadece olasılık modelini çalıştırır; bir
     bölgenin ayrıntısı için get_region_report kullanılmalı."""
@@ -364,8 +400,12 @@ def get_top_risk_regions(n=10, fetch_weather=True, province=None):
     features['fire_probability'] = _load_models()['occurrence'].predict_proba(X)[:, 1]
     features['weather_used'] = ~X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1)
 
-    ranked = features.merge(load_grid_catalog()[['grid_id', 'province', 'district', 'display_name']], on='grid_id')
-    
+    ranked = features.merge(
+        load_grid_catalog()[['grid_id', 'province', 'district', 'display_name', 'static_source']], on='grid_id'
+    )
+    if not include_static_sources:
+        ranked = ranked[~ranked['static_source']]
+
     ranked = ranked.sort_values('fire_probability', ascending=False).head(n)
 
     return [

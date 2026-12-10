@@ -409,6 +409,14 @@ credential deposunda duruyor; dışa aktarılan workflow'da yok.
   soruyordu: Open-Meteo'nun ücretsiz katmanı her konumu ayrı çağrı saydığı
   için ~1290 hücre dakikalık limiti aşıyor ve Türkiye geneli sıralamada hava
   durumu hiç kullanılamıyordu. 81 il merkezi tek isteğe sığıyor.
+- **Sabit ısı kaynakları sıralamadan çıkarılıyor:** FIRMS bacaları,
+  rafineri alevlerini ve termik santralleri de "sıcak nokta" olarak görüyor.
+  Ham veride "sabit kaynak" etiketi olmadığı için istatistikle ayrılıyor: tüm
+  günlerin en az %30'unda **ve** ayların en az %90'ında tespit veren hücreler
+  (22 hücre: Aliağa, İskenderun, Karabük, Soma, Kütahya, Dilovası...)
+  `static_source=True` işaretleniyor ve "en riskli bölgeler" sıralamasına
+  alınmıyor. Orman yangını mevsimsel ve aralıklı olduğu için bu iki koşulu
+  birlikte sağlamıyor. Bölge raporunda hücre görünmeye devam ediyor.
 - **Adalet kuralı:** Bir sıralamada hücrelerin sadece bir kısmı için hava
   durumu alınabildiyse, hiçbirinde kullanılmıyor. Aksi halde hava durumu
   olan hücreler olmayanlarla haksız şekilde karşılaştırılırdı.

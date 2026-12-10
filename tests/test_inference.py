@@ -192,3 +192,28 @@ def test_cells_get_their_province_weather(monkeypatch):
     per_province = features.assign(province=catalog['province'].values).groupby('province')['temp_max'].nunique()
     assert (per_province == 1).all()
     assert features['temp_max'].nunique() == catalog['province'].nunique()
+
+
+def test_find_static_source_cells_needs_frequent_and_year_round():
+    """Sadece hem sık (günlerin >= %30'u) hem yıl boyu (ayların >= %90'ı) tespit
+    veren hücre sabit kaynak sayılmalı. Yaz yangını sık ama mevsimsel olduğu için,
+    yıl boyu ama seyrek hücre de seyrek olduğu için sayılmamalı."""
+    days = pd.date_range("2025-01-01", "2025-12-31", freq="D")
+    rows = [("factory", d) for d in days]                                    # her gün
+    rows += [("summer_fire", d) for d in days if d.month in (7, 8, 9, 10)]   # %34, 4 ay
+    rows += [("rare_all_year", d) for d in days if d.day == 1]               # 12 ay, %3
+    df = pd.DataFrame(rows, columns=["grid_id", "date"])
+
+    assert inference.find_static_source_cells(df) == {"factory"}
+
+
+def test_top_risk_excludes_static_sources_by_default():
+    catalog = inference.load_grid_catalog()
+    assert catalog['static_source'].sum() > 0  # gerçek veride sanayi hücreleri var
+
+    top = inference.get_top_risk_regions(n=50, fetch_weather=False)
+    assert not any(r['static_source'] for r in top)
+
+    with_static = inference.get_top_risk_regions(n=len(catalog), fetch_weather=False,
+                                                 include_static_sources=True)
+    assert sum(r['static_source'] for r in with_static) == catalog['static_source'].sum()
