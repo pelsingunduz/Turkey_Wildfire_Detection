@@ -402,10 +402,13 @@ credential deposunda duruyor; dışa aktarılan workflow'da yok.
 
 ### Servis katmanı ve LLM
 
-- **Hava durumu, eğitimdekiyle aynı şekilde:** Eğitim il bazlı archive
-  verisiyle yapıldığı için tahminde de il bazlı forecast kullanılıyor
-  (training/serving skew yok). İstekler 100 konumluk gruplar halinde ve her
-  grup 2 kez yeniden deneniyor.
+- **Hava durumu, eğitimdekiyle aynı şekilde:** Eğitim verisi her ilin
+  hücrelerinin ortalama merkezinden çekilen archive verisiyle üretildi;
+  tahminde de aynı il merkezleri için forecast isteniyor ve her hücre kendi
+  ilinin değerini alıyor (training/serving skew yok). İlk sürüm hücre başına
+  soruyordu: Open-Meteo'nun ücretsiz katmanı her konumu ayrı çağrı saydığı
+  için ~1290 hücre dakikalık limiti aşıyor ve Türkiye geneli sıralamada hava
+  durumu hiç kullanılamıyordu. 81 il merkezi tek isteğe sığıyor.
 - **Adalet kuralı:** Bir sıralamada hücrelerin sadece bir kısmı için hava
   durumu alınabildiyse, hiçbirinde kullanılmıyor. Aksi halde hava durumu
   olan hücreler olmayanlarla haksız şekilde karşılaştırılırdı.
@@ -479,9 +482,9 @@ karşılaştırıyor.
 - **Tahminler son tespit gününe dayanıyor.** Günlük özet sadece tespit olan
   günleri tutuyor; uzun süredir tespit olmayan bir bölgenin lag ve anomali
   değerleri o son güne ait. Dashboard ve asistan bunu açıkça belirtiyor.
-- **Türkiye geneli sıralamada hava durumu eksik kalabilir.** ~1300 konum,
-  Open-Meteo'nun ücretsiz kotasını aşabiliyor; bu durumda adalet kuralı
-  gereği hava durumu hiç kullanılmıyor. İl bazlı sorgularda sorun yok.
+- **Hava durumu il çözünürlüğünde.** Her hücre ilinin merkezindeki hava
+  durumunu alıyor; büyük illerde (ör. Konya, Sivas) kıyı ile iç kesim arasındaki
+  fark kayboluyor. Eğitim de böyle yapıldığı için tutarlı, ama ince değil.
 - **Olasılık modelinin precision'ı düşük (~%20).** Yüksek recall bilinçli
   bir tercih; alarmların çoğunun yanlış alarm olabileceği bilinmeli.
 - **Asistanın cevapları koşudan koşuya değişebiliyor.** Eval skoru aynı

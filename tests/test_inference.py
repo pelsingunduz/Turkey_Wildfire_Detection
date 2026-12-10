@@ -160,5 +160,35 @@ def test_province_query_fetches_weather_only_for_that_province(monkeypatch):
     monkeypatch.setattr(inference, "fetch_forecast_weather_batch", record_batch)
     inference.get_top_risk_regions(n=3, province="antalya")
 
-    antalya_cells = (inference.load_grid_catalog()['province'] == 'Antalya').sum()
-    assert requested == [antalya_cells]
+    # İl bazlı hava durumu: Antalya'nın kaç hücresi olursa olsun tek nokta sorulur.
+    assert requested == [1]
+
+
+def test_nationwide_query_asks_one_point_per_province(monkeypatch):
+    """Türkiye geneli sıralama, 1290 hücre yerine 81 il merkezini sormalı
+    (Open-Meteo ücretsiz limiti + eğitimdeki il bazlı hava durumuyla tutarlılık)."""
+    requested = []
+
+    def record_batch(coords, target_date):
+        requested.append(len(coords))
+        return [None] * len(coords)
+
+    monkeypatch.setattr(inference, "fetch_forecast_weather_batch", record_batch)
+    inference.get_top_risk_regions(n=3)
+
+    assert requested == [inference.load_grid_catalog()['province'].nunique()]
+
+
+def test_cells_get_their_province_weather(monkeypatch):
+    """Her il farklı hava durumu alırsa, aynı ildeki hücreler aynı değeri görmeli."""
+    def weather_by_index(coords, target_date):
+        return [{'temp_max': float(i), 'precip_sum': 0.0, 'wind_speed_max': 10.0,
+                 'wind_direction_dominant': 180.0} for i in range(len(coords))]
+
+    monkeypatch.setattr(inference, "fetch_forecast_weather_batch", weather_by_index)
+    features, _ = inference.build_all_occurrence_features(as_of_date=inference.today_in_turkey())
+    catalog = inference.load_grid_catalog()
+
+    per_province = features.assign(province=catalog['province'].values).groupby('province')['temp_max'].nunique()
+    assert (per_province == 1).all()
+    assert features['temp_max'].nunique() == catalog['province'].nunique()

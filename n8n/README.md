@@ -61,5 +61,5 @@ Faydalı komutlar: `docker logs -f n8n`, `docker stop n8n`, `docker start n8n`.
 ## Sınırlamalar
 
 - n8n Mac'te çalıştığı için Mac 08:00'de kapalı ya da uykudaysa o günün mesajı gelmez (kaçırılan çalıştırma telafi edilmez).
-- Türkiye geneli 1282 hücre için hava durumu Open-Meteo'nun ücretsiz limitine takılabiliyor; o zaman tahmin hava durumu olmadan yapılır ve mesajda belirtilir.
+- Open-Meteo'ya ulaşılamazsa tahmin hava durumu olmadan yapılır ve mesajda belirtilir (`weather_used: false`).
 - `raw.githubusercontent.com` birkaç dakikalık önbellek tutar; pipeline'dan hemen sonra eski JSON gelebilir.
