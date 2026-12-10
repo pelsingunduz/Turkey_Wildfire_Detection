@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-10T06:44+03:00",
+  "generated_at": "2026-12-10T22:20+03:00",
   "target_date": "2026-12-11",
-  "weather_used": false,
+  "weather_used": true,
   "regions": [
     {
       "rank": 1,
-      "province": "Ağrı",
-      "district": "Doğubayazıt",
-      "display_name": "Ağrı - Doğubayazıt",
-      "probability_pct": 14.3
+      "province": "Samsun",
+      "district": "Bafra",
+      "display_name": "Samsun - Bafra",
+      "probability_pct": 4.0
     },
     {
       "rank": 2,
-      "province": "Van",
-      "district": "Çaldıran",
-      "display_name": "Van - Çaldıran",
-      "probability_pct": 14.3
+      "province": "Kocaeli",
+      "district": "Derince",
+      "display_name": "Kocaeli - Derince",
+      "probability_pct": 4.0
     },
     {
       "rank": 3,
-      "province": "Hatay",
-      "district": "Bilinmiyor",
-      "display_name": "Hatay",
-      "probability_pct": 14.1
+      "province": "Samsun",
+      "district": "Kavak",
+      "display_name": "Samsun - Kavak",
+      "probability_pct": 2.8
     },
     {
       "rank": 4,
-      "province": "Batı Azerbaycan Eyaleti",
-      "district": "Çaldıran Şehristanı",
-      "display_name": "Batı Azerbaycan Eyaleti - Çaldıran Şehristanı",
-      "probability_pct": 13.4
+      "province": "Kırklareli",
+      "district": "Babaeski",
+      "display_name": "Kırklareli - Babaeski",
+      "probability_pct": 2.6
     },
     {
       "rank": 5,
-      "province": "Van",
-      "district": "Çaldıran",
-      "display_name": "Van - Çaldıran",
-      "probability_pct": 13.4
+      "province": "Samsun",
+      "district": "Ladik",
+      "display_name": "Samsun - Ladik",
+      "probability_pct": 2.6
     },
     {
       "rank": 6,
-      "province": "Iğdır",
-      "district": "Aralık",
-      "display_name": "Iğdır - Aralık",
-      "probability_pct": 13.2
+      "province": "Kırklareli",
+      "district": "Bilinmiyor",
+      "display_name": "Kırklareli",
+      "probability_pct": 1.4
     },
     {
       "rank": 7,
-      "province": "Van",
-      "district": "Özalp",
-      "display_name": "Van - Özalp",
-      "probability_pct": 12.0
+      "province": "Antalya",
+      "district": "Serik",
+      "display_name": "Antalya - Serik",
+      "probability_pct": 1.4
     },
     {
       "rank": 8,
-      "province": "Ağrı",
-      "district": "Doğubayazıt",
-      "display_name": "Ağrı - Doğubayazıt",
-      "probability_pct": 11.8
+      "province": "Şanlıurfa",
+      "district": "Harran",
+      "display_name": "Şanlıurfa - Harran",
+      "probability_pct": 1.4
     },
     {
       "rank": 9,
-      "province": "Bitlis",
-      "district": "Adilcevaz",
-      "display_name": "Bitlis - Adilcevaz",
-      "probability_pct": 11.4
+      "province": "Şanlıurfa",
+      "district": "Ceylanpınar",
+      "display_name": "Şanlıurfa - Ceylanpınar",
+      "probability_pct": 1.4
     },
     {
       "rank": 10,
-      "province": "Bitlis",
-      "district": "Adilcevaz",
-      "display_name": "Bitlis - Adilcevaz",
-      "probability_pct": 11.4
+      "province": "Şanlıurfa",
+      "district": "Siverek",
+      "display_name": "Şanlıurfa - Siverek",
+      "probability_pct": 1.4
     }
   ]
 }
