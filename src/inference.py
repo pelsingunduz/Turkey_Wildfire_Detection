@@ -44,9 +44,12 @@ for _path in (_SRC_DIR, os.path.join(_SRC_DIR, "models")):
         sys.path.append(_path)
 
 from features import (  # noqa: E402
+    DRYNESS_FEATURE_COLUMNS,
+    NEIGHBOR_FEATURE_COLUMNS,
     WEATHER_FEATURE_COLUMNS,
     build_latest_occurrence_features,
     fetch_forecast_weather_batch,
+    neighbor_features_as_of,
 )
 from anomaly import calculate_zscore_features, flag_anomalies  # noqa: E402
 from forecaster import add_lag_features, predict_clipped, FEATURE_COLUMNS as FORECASTER_FEATURES  # noqa: E402
@@ -137,6 +140,17 @@ def find_static_source_cells(daily_summary,
     month_coverage = per_cell['months'] / months.nunique()
     mask = (day_rate >= min_day_rate) & (month_coverage >= min_month_coverage)
     return set(per_cell.index[mask])
+
+
+def _occurrence_columns():
+    """Olasılık modelinin BEKLEDİĞİ feature'lar, modelin kendisinden okunur.
+
+    Kodda yeni bir feature eklendiğinde (occurrence.FEATURE_COLUMNS) repodaki
+    model dosyası pipeline onu yeniden eğitene kadar eski listeyle kalır. Sütun
+    listesini modelden almak, bu geçiş sırasında eski modelin de çalışmasını
+    sağlıyor (yeni sütunlar hesaplanır ama kullanılmaz)."""
+    model = _load_models()['occurrence']
+    return list(getattr(model, 'feature_names_in_', OCCURRENCE_FEATURES))
 
 
 @lru_cache(maxsize=1)
@@ -276,7 +290,7 @@ def get_region_report(grid_id, fetch_weather=True):
     )
     # Hava durumu alınamadığında sütunlar None (object tipi) oluyor; XGBoost
     # yalnızca sayısal tip kabul ettiği için float'a çeviriyoruz (None -> NaN).
-    occ_X = occ_features[OCCURRENCE_FEATURES].astype(float)
+    occ_X = occ_features[_occurrence_columns()].astype(float)
     probability = float(models['occurrence'].predict_proba(occ_X)[0, 1])
     weather_used = not occ_X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1).iloc[0]
 
@@ -354,6 +368,7 @@ def build_all_occurrence_features(as_of_date=None, window_days=30, fetch_weather
     features['month'] = target_date.month
     features['day_of_year'] = target_date.dayofyear
     features['is_summer'] = int(target_date.month in [6, 7, 8])
+    features['is_weekend'] = int(target_date.dayofweek >= 5)
     features['lag_1_occurred'] = features['grid_id'].map(occurrence_rate(1)).fillna(0.0)
     features['rolling_7_occurrence_rate'] = features['grid_id'].map(occurrence_rate(7)).fillna(0.0)
     features['rolling_30_occurrence_rate'] = features['grid_id'].map(occurrence_rate(window_days)).fillna(0.0)
@@ -369,8 +384,12 @@ def build_all_occurrence_features(as_of_date=None, window_days=30, fetch_weather
         weather = [by_province.get(p) for p in catalog['province']]
     else:
         weather = [None] * len(features)
-    for col in WEATHER_FEATURE_COLUMNS:
-        features[col] = [w[col] if w else np.nan for w in weather]
+    for col in WEATHER_FEATURE_COLUMNS + DRYNESS_FEATURE_COLUMNS:
+        features[col] = [w.get(col, np.nan) if w else np.nan for w in weather]
+
+    neighbors = neighbor_features_as_of(daily_summary, as_of)
+    features = features.merge(neighbors, on='grid_id', how='left')
+    features[NEIGHBOR_FEATURE_COLUMNS] = features[NEIGHBOR_FEATURE_COLUMNS].fillna(0.0)
 
     return features.reset_index(drop=True), target_date
 
@@ -388,14 +407,15 @@ def get_top_risk_regions(n=10, fetch_weather=True, province=None, include_static
     features, target_date = build_all_occurrence_features(
         as_of_date=today_in_turkey(), fetch_weather=fetch_weather, province=province
     )
-    X = features[OCCURRENCE_FEATURES].astype(float)
+    X = features[_occurrence_columns()].astype(float)
     # Hücrelerin bir kısmı hava durumuyla, bir kısmı hava durumu olmadan
     # puanlanırsa sıralama gerçek riske değil hangi API isteğinin başarılı
     # olduğuna bağlı olur. Adil karşılaştırma için bu durumda hepsini hava
     # durumu olmadan puanlıyoruz (weather_used alanı da hepsinde False olur).
     has_weather = ~X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1)
     if has_weather.any() and not has_weather.all():
-        X[WEATHER_FEATURE_COLUMNS] = np.nan
+        weather_like = [c for c in X.columns if c in WEATHER_FEATURE_COLUMNS + DRYNESS_FEATURE_COLUMNS]
+        X[weather_like] = np.nan
 
     features['fire_probability'] = _load_models()['occurrence'].predict_proba(X)[:, 1]
     features['weather_used'] = ~X[WEATHER_FEATURE_COLUMNS].isna().all(axis=1)

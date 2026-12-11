@@ -74,7 +74,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.frozen import FrozenEstimator
 from sklearn.metrics import (
-    brier_score_loss, classification_report, precision_recall_fscore_support, roc_auc_score,
+    average_precision_score, brier_score_loss, classification_report, precision_recall_fscore_support, roc_auc_score,
 )
 import joblib
 
@@ -93,12 +93,19 @@ WEATHER_COLUMNS = ['temp_max', 'precip_sum', 'wind_speed_max', 'wind_direction_d
 # Resmi modelde kullanılan feature seti: taban + hava durumu (ölçülebilir
 # iyileşme sağladığı için dahil). population_density İÇERMİYOR (ölçülen
 # etkisi negatif/ihmal edilebilir çıktı -- bkz. modül docstring'i).
-FEATURE_COLUMNS = BASE_FEATURE_COLUMNS + WEATHER_COLUMNS
+FEATURE_COLUMNS = BASE_FEATURE_COLUMNS + WEATHER_COLUMNS + ['neighbor_lag_1_rate', 'neighbor_rolling_7_rate']
 
-# Sadece evaluate_population_density_impact() içindeki ablation testi için
-# -- taban sete göre test edilir (hava durumu olmadan), orijinal ölçümle
-# tutarlı kalması için.
-WITH_POPULATION_DENSITY_FEATURE_COLUMNS = BASE_FEATURE_COLUMNS + ['population_density']
+# Feature grupları (bkz. features.py). Bir grup resmi modele ancak ablation'da
+# ROC-AUC'yi en az ABLATION_MIN_GAIN artırırsa alınır.
+# Komşu hücreler: ölçüldü (2026-12), +0.0037 ROC-AUC / +0.0081 PR-AUC -> resmi modelde.
+NEIGHBOR_COLUMNS = ['neighbor_lag_1_rate', 'neighbor_rolling_7_rate']
+# Kuruluk: son yağmurdan beri geçen gün, 7/30 günlük yağış, 7 günlük ort. sıcaklık.
+# Ölçüldü (2026-12): -0.0037 ROC-AUC / -0.0096 PR-AUC (tek tek de hepsi negatif)
+# -> resmi modelde DEĞİL. Panelde ve serving'de hesaplanmaya devam ediyor; her 4 saatteki
+# yeniden eğitimde ablation tekrar ölçüyor, veri büyüyünce karar değişebilir.
+DRYNESS_COLUMNS = ['days_since_rain', 'precip_7d', 'precip_30d', 'temp_max_7d_mean']
+CALENDAR_EXTRA_COLUMNS = ['is_weekend']
+ABLATION_MIN_GAIN = 0.002
 TARGET_COLUMN = 'fire_occurred'
 
 
@@ -202,80 +209,58 @@ def evaluate_model(name, y_test, y_pred, y_proba, results):
     return auc
 
 
-def evaluate_population_density_impact(train, test):
-    """population_density feature'ının gerçekten işe yarayıp yaramadığını
-    ölçer: aynı algoritma (XGBoost), aynı split, tek fark bu feature'ın
-    olup olmaması. Varsayıma değil ölçüme dayalı karar vermek için."""
+def evaluate_feature_group(train, test, name, base_cols, extra_cols):
+    """Bir feature grubunun gerçekten işe yarayıp yaramadığını ölçer (ablation):
+    aynı algoritma (XGBoost), aynı split, tek fark extra_cols'un olup olmaması.
+    Varsayıma değil ölçüme dayalı karar vermek için.
+
+    ROC-AUC sıralama kalitesi; PR-AUC (average precision) nadir sınıfta (%3
+    yangın) pozitifleri ne kadar iyi öne çıkardığımızı daha hassas gösterir.
+    Karar kuralı ROC-AUC farkı: +0.002 ve üzeri ise feature tutulur."""
     y_train, y_test = train[TARGET_COLUMN], test[TARGET_COLUMN]
     pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
 
     print("\n" + "=" * 50)
-    print("İNSAN KAYNAKLI RİSK FAKTÖRÜ ETKİSİ (population_density)")
+    print(f"FEATURE ETKİSİ: {name}")
     print("=" * 50)
 
-    aucs = {}
-    for label, cols in [("population_density OLMADAN", BASE_FEATURE_COLUMNS),
-                         ("population_density İLE", WITH_POPULATION_DENSITY_FEATURE_COLUMNS)]:
+    scores = {}
+    for label, cols in [("OLMADAN", base_cols), ("İLE", base_cols + extra_cols)]:
         model = XGBClassifier(
             n_estimators=100, scale_pos_weight=pos_weight, random_state=42,
             eval_metric='logloss', n_jobs=-1
         )
         model.fit(train[cols], y_train)
         proba = model.predict_proba(test[cols])[:, 1]
-        auc = roc_auc_score(y_test, proba)
-        aucs[label] = auc
-        print(f"[{label}] ROC-AUC: {auc:.4f}")
+        scores[label] = (roc_auc_score(y_test, proba), average_precision_score(y_test, proba))
+        print(f"[{name} {label}] ROC-AUC: {scores[label][0]:.4f}  PR-AUC: {scores[label][1]:.4f}")
 
-    diff = aucs["population_density İLE"] - aucs["population_density OLMADAN"]
-    print(f"\nFark: {diff:+.4f} ROC-AUC puanı")
-    if abs(diff) < 0.002:
-        print("Sonuç: Fark ihmal edilebilir düzeyde -- feature gürültüden öteye geçmiyor gibi görünüyor.")
-    elif diff > 0:
-        print("Sonuç: population_density modeli ölçülebilir şekilde iyileştiriyor.")
-    else:
-        print("Sonuç: population_density modeli İYİLEŞTİRMİYOR, hatta hafifçe kötüleştiriyor.")
-
-
-def evaluate_weather_impact(train, test):
-    """Hava durumu feature'larının (sıcaklık, yağış, rüzgar hızı/yönü) gerçekten
-    işe yarayıp yaramadığını ölçer -- aynı mantık, population_density ile
-    yapılan değerlendirmenin aynısı (bkz. evaluate_population_density_impact)."""
-    y_train, y_test = train[TARGET_COLUMN], test[TARGET_COLUMN]
-    pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
-
-    print("\n" + "=" * 50)
-    print("SENSÖR FÜZYONU ETKİSİ (hava durumu: sıcaklık, yağış, rüzgar)")
-    print("=" * 50)
-
-    aucs = {}
-    for label, cols in [("hava durumu OLMADAN", BASE_FEATURE_COLUMNS),
-                         ("hava durumu İLE", FEATURE_COLUMNS)]:
-        model = XGBClassifier(
-            n_estimators=100, scale_pos_weight=pos_weight, random_state=42,
-            eval_metric='logloss', n_jobs=-1
-        )
-        model.fit(train[cols], y_train)
-        proba = model.predict_proba(test[cols])[:, 1]
-        auc = roc_auc_score(y_test, proba)
-        aucs[label] = auc
-        print(f"[{label}] ROC-AUC: {auc:.4f}")
-
-    diff = aucs["hava durumu İLE"] - aucs["hava durumu OLMADAN"]
-    print(f"\nFark: {diff:+.4f} ROC-AUC puanı")
-    if abs(diff) < 0.002:
-        print("Sonuç: Fark ihmal edilebilir düzeyde -- feature'lar gürültüden öteye geçmiyor gibi görünüyor.")
-    elif diff > 0:
-        print("Sonuç: Hava durumu feature'ları modeli ölçülebilir şekilde iyileştiriyor.")
-    else:
-        print("Sonuç: Hava durumu feature'ları İYİLEŞTİRMİYOR, hatta hafifçe kötüleştiriyor.")
+    diff = scores["İLE"][0] - scores["OLMADAN"][0]
+    keep = diff >= ABLATION_MIN_GAIN
+    print(f"Fark: {diff:+.4f} ROC-AUC, {scores['İLE'][1] - scores['OLMADAN'][1]:+.4f} PR-AUC "
+          f"-> {'TUT' if keep else 'ALMA'}")
+    return {'name': name, 'auc_without': scores["OLMADAN"][0], 'auc_with': scores["İLE"][0],
+            'pr_auc_without': scores["OLMADAN"][1], 'pr_auc_with': scores["İLE"][1],
+            'diff': diff, 'keep': keep}
 
 
 def run():
     df = prepare_data()
     train, test = chronological_split(df)
 
-    evaluate_population_density_impact(train, test)
-    evaluate_weather_impact(train, test)
+    # Her feature grubu, resmi modelden ÇIKARILDIĞINDA ne kaybettirdiğine göre değil,
+    # taban sete EKLENDİĞİNDE ne kazandırdığına göre ölçülüyor (aynı karşılaştırma noktası).
+    ablations = [
+        evaluate_feature_group(train, test, "population_density", BASE_FEATURE_COLUMNS, ['population_density']),
+        evaluate_feature_group(train, test, "hava durumu", BASE_FEATURE_COLUMNS, WEATHER_COLUMNS),
+        evaluate_feature_group(train, test, "komşu hücreler", BASE_FEATURE_COLUMNS + WEATHER_COLUMNS,
+                               NEIGHBOR_COLUMNS),
+        evaluate_feature_group(train, test, "kuruluk", BASE_FEATURE_COLUMNS + WEATHER_COLUMNS + NEIGHBOR_COLUMNS,
+                               DRYNESS_COLUMNS),
+        evaluate_feature_group(train, test, "hafta sonu", BASE_FEATURE_COLUMNS + WEATHER_COLUMNS + NEIGHBOR_COLUMNS,
+                               CALENDAR_EXTRA_COLUMNS),
+    ]
+    print("\n" + pd.DataFrame(ablations).to_string(index=False, float_format=lambda v: f"{v:.4f}"))
 
     X_train, y_train = train[FEATURE_COLUMNS], train[TARGET_COLUMN]
     X_test, y_test = test[FEATURE_COLUMNS], test[TARGET_COLUMN]
