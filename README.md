@@ -380,7 +380,8 @@ credential deposunda duruyor; dışa aktarılan workflow'da yok.
   eğitilmesine (data leakage) yol açardı.
 - **Olasılık modelinde target leakage önleme:** `avg_brightness`, `avg_frp`
   gibi sadece yangın olduktan sonra ölçülebilen değerler feature değil.
-  Sadece konum, takvim, geçmiş oranlar ve hava durumu kullanılıyor.
+  Sadece konum, takvim, geçmiş oranlar, komşu hücrelerin geçmişi ve hava
+  durumu kullanılıyor.
 - **Aşırı sınıf dengesizliği (~%3.3 yangın):** `class_weight='balanced'` ve
   `scale_pos_weight`; başarı ölçütü accuracy değil ROC-AUC ve yangın
   sınıfının precision/recall'u.
@@ -440,9 +441,9 @@ credential deposunda duruyor; dışa aktarılan workflow'da yok.
 
 | Model | ROC-AUC | Precision (yangın) | Recall (yangın) | F1 (yangın) |
 |---|---|---|---|---|
-| **XGBoost** | **0.92** | 0.20 | 0.77 | 0.32 |
-| Logistic Regression | 0.90 | 0.23 | 0.71 | 0.35 |
-| Random Forest | 0.88 | 0.71 | 0.24 | 0.36 |
+| **XGBoost** | **0.91** | 0.19 | 0.78 | 0.31 |
+| Logistic Regression | 0.90 | 0.21 | 0.74 | 0.32 |
+| Random Forest | 0.88 | 0.71 | 0.20 | 0.31 |
 
 XGBoost en yüksek ROC-AUC ve recall'a sahip. Erken uyarıda kaçırılan
 yangının maliyeti yanlış alarmdan çok daha yüksek, düşük precision bilinçli
@@ -451,32 +452,52 @@ bir tercih.
 ### Kalibrasyon: sıralama aynı, yüzdeler gerçekçi
 
 `scale_pos_weight` (~30) recall'u artırıyor ama skorları şişiriyordu: test
-setinde gerçek yangın oranı %3.4 iken ham modelin ortalama tahmini %21.8'di
+setinde gerçek yangın oranı %3.4 iken ham modelin ortalama tahmini %21.2'ydi
 (Aralık'ta "%54" gibi mesajlar buradan geliyordu). Resmi model artık
 kalibre ediliyor: eğitim %64 → kalibrasyon %16 → test %20 (kronolojik),
 XGBoost ilk dilimde eğitiliyor, isotonic regression ikinci dilimde skor →
 gerçek oran eğrisini öğreniyor.
 
-| Test seti | ROC-AUC | Brier ↓ | Ortalama tahmin (gerçek %3.41) |
+| Test seti | ROC-AUC | Brier ↓ | Ortalama tahmin (gerçek %3.40) |
 |---|---|---|---|
-| Ham XGBoost | 0.9076 | 0.0905 | %21.81 |
-| **Kalibre** | **0.9074** | **0.0242** | **%3.05** |
+| Ham XGBoost | 0.9103 | 0.0875 | %21.20 |
+| **Kalibre** | **0.9099** | **0.0240** | **%3.08** |
 
 Sıralama değişmedi (isotonic monoton), olasılık hatası (Brier) ~%73 düştü.
 Güvenilirlik tablosunda en riskli %10'luk dilim için ham model %80 diyordu,
-gerçekleşen %24'tü; kalibre model %22 diyor.
+gerçekleşen %24'tü; kalibre model %23 diyor.
 
-### Feature denemeleri: aynı model, aynı split, tek fark o feature
+### Feature denemeleri (ablation): aynı model, aynı split, tek fark o grup
 
-| Denenen feature | Olmadan | İle | Karar |
-|---|---|---|---|
-| Nüfus yoğunluğu (TÜİK 2021) | 0.9135 | 0.9129 | ❌ Eklenmedi |
-| Hava durumu (Open-Meteo) | 0.9135 | **0.9183** | ✅ Resmi modelde |
+Her grup, bir taban sete **eklendiğinde** ne kazandırdığına göre ölçülüyor
+(`evaluate_feature_group`). Kural: ROC-AUC en az **+0.002** artmıyorsa grup
+resmi modele girmiyor. Nadir sınıfta (%3 yangın) pozitifleri öne çıkarma
+gücünü daha hassas gösterdiği için PR-AUC (average precision) da raporlanıyor.
+Ablation her 4 saatteki yeniden eğitimde tekrar çalışıyor; tablo 2026-12-11
+ölçümü.
 
-Nüfus yoğunluğu modeli iyileştirmedi; deneme kodu
-(`evaluate_population_density_impact`) "denendi, ölçüldü, eklenmedi"
-kararının kanıtı olarak korunuyor. Hava durumu ise "sıcak + kuru + rüzgarlı
-= yüksek risk" ilişkisini modele kazandırdı.
+| Denenen grup | Taban | ROC-AUC olmadan → ile | PR-AUC farkı | Karar |
+|---|---|---|---|---|
+| Nüfus yoğunluğu (TÜİK 2021) | taban | 0.9000 → 0.9012 (+0.0012) | -0.0011 | ❌ Eklenmedi |
+| Hava durumu (Open-Meteo, il merkezi) | taban | 0.9000 → **0.9088** (+0.0088) | +0.0289 | ✅ Resmi modelde |
+| Komşu hücreler (dün + son 7 gün, 8 komşu) | taban + hava | 0.9088 → **0.9112** (+0.0024) | +0.0013 | ✅ Resmi modelde |
+| Kuruluk (yağmursuz gün, 7/30 gün yağış, 7 gün sıcaklık) | taban + hava + komşu | 0.9112 → 0.9108 (-0.0004) | +0.0015 | ❌ Eklenmedi |
+| Hafta sonu | taban + hava + komşu | 0.9112 → 0.9117 (+0.0005) | +0.0038 | ❌ Eklenmedi |
+
+- **Hava durumu** "sıcak + kuru + rüzgarlı = yüksek risk" ilişkisini
+  kazandırdı; en büyük kazanç PR-AUC'de.
+- **Komşu hücreler:** yangın yayılır, tarımsal yakım bölgeseldir; hücrenin
+  kendi geçmişi bunu göremez. Feature'lar sadece geçmiş günlere bakıyor
+  (`shift(1)`); serving tarafı (`neighbor_features_as_of`) aynı tanımı
+  kullanıyor ve bir test iki değerin eşit olduğunu doğruluyor.
+- **Kuruluk** sezgisel olarak güçlü ama ölçümde katkısı yok. Olası neden:
+  eğitimde sadece iki yaz var, 30 günlük pencereler "o yılın" desenini
+  ezberletiyor; ayrıca FIRMS tespitlerinin çoğu takvime bağlı tarımsal
+  yakım. Feature'lar panelde ve serving'de (forecast API `past_days=30`)
+  hesaplanmaya devam ediyor, veri büyüdükçe ablation yeniden karar verecek.
+- **Hafta sonu:** uydu her gün geçiyor ve tarımsal yakım haftalık ritim
+  izlemiyor; ROC-AUC katkısı eşiğin altında (PR-AUC +0.0038, izlemeye değer).
+- Negatif sonuçlar da bilinçli olarak tabloda: "denendi, ölçüldü, eklenmedi".
 
 ### Zaman Serisi: ~46.000 satır, kronolojik split
 
@@ -539,7 +560,7 @@ karşılaştırıyor.
 - **RAG:** pypdf, OpenAI `text-embedding-3-small`, Chroma
 - **Eval:** kural tabanlı checker'lar (`evals/`), sonuçlar JSON
 - **Dashboard:** Streamlit, folium, streamlit-folium
-- **Test:** pytest (70 test, internetsiz çalışır)
+- **Test:** pytest (88 test, internetsiz çalışır)
 - **Otomasyon:** GitHub Actions, Playwright (uyanık tutma), n8n (Docker) + Telegram Bot API
 
 ## Proje Yapısı

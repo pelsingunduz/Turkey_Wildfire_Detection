@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import geopandas as gpd
 import requests
@@ -110,6 +111,45 @@ def add_population_density(panel, grid_location_path="data/processed/grid_locati
 
 WEATHER_FEATURE_COLUMNS = ['temp_max', 'precip_sum', 'wind_speed_max', 'wind_direction_dominant']
 
+# KURULUK feature'ları: tek günün hava durumu "bugün yağmur yok" der ama "3 haftadır
+# yağmur yok" demez. Bitki örtüsü günler içinde kurur; yangın riski bu birikimle artar.
+DRYNESS_FEATURE_COLUMNS = ['days_since_rain', 'precip_7d', 'precip_30d', 'temp_max_7d_mean']
+RAIN_THRESHOLD_MM = 1.0      # 1 mm altı "yağmur" sayılmaz (çiy/çisenti toprağı ıslatmaz)
+DRYNESS_WINDOW_DAYS = 30     # en uzun pencere; days_since_rain da bununla sınırlı
+
+
+def dryness_features(daily):
+    """Tek bir konumun ARDIŞIK günlük hava durumundan kuruluk feature'larını üretir.
+
+    daily: 'date', 'temp_max', 'precip_sum' sütunları (gün atlamadan).
+    Her gün d için SADECE d ve önceki günlere bakılır (d dahil, çünkü d'nin hava
+    durumu zaten feature: eğitimde gerçekleşen, serving'de tahmin edilen değer):
+      days_since_rain  = son >=1 mm yağıştan bu yana geçen gün (d'de yağdıysa 0),
+                         30 günde hiç yağmadıysa 30
+      precip_7d/30d    = son 7/30 günün toplam yağışı (mm)
+      temp_max_7d_mean = son 7 günün ortalama maksimum sıcaklığı
+
+    EĞİTİM (add_weather_features, il bazlı arşiv) ve SERVING (forecast API,
+    past_days=30) aynı fonksiyonu çağırır -> training/serving skew olmaz."""
+    d = daily.sort_values('date').reset_index(drop=True)
+    precip = d['precip_sum'].fillna(0.0)
+    position = pd.Series(np.arange(len(d)), dtype=float)
+    last_rain = position.where(precip >= RAIN_THRESHOLD_MM).ffill()
+    out = pd.DataFrame({'date': d['date']})
+    out['days_since_rain'] = (position - last_rain).fillna(DRYNESS_WINDOW_DAYS).clip(upper=DRYNESS_WINDOW_DAYS)
+    out['precip_7d'] = precip.rolling(7, min_periods=1).sum()
+    out['precip_30d'] = precip.rolling(DRYNESS_WINDOW_DAYS, min_periods=1).sum()
+    out['temp_max_7d_mean'] = d['temp_max'].rolling(7, min_periods=1).mean()
+    return out
+
+
+def add_dryness_to_weather(weather):
+    """weather_by_province tablosuna her il için kuruluk sütunlarını ekler."""
+    weather = weather.sort_values(['province', 'date']).reset_index(drop=True)
+    parts = [dryness_features(group).assign(province=province)
+             for province, group in weather.groupby('province', sort=False)]
+    return weather.merge(pd.concat(parts), on=['province', 'date'], how='left')
+
 
 def add_weather_features(panel, grid_location_path="data/processed/grid_location_names.csv",
                           weather_path="data/external/weather_by_province.csv"):
@@ -122,7 +162,9 @@ def add_weather_features(panel, grid_location_path="data/processed/grid_location
     (örn. API hatası nedeniyle) o tarihin iller arası ortalamasıyla doldurulur."""
     locations = pd.read_csv(grid_location_path)[['grid_id', 'province']]
     weather = pd.read_csv(weather_path)
-    weather['date'] = pd.to_datetime(weather['date']).dt.strftime('%Y-%m-%d')
+    weather['date'] = pd.to_datetime(weather['date'])
+    weather = add_dryness_to_weather(weather)
+    weather['date'] = weather['date'].dt.strftime('%Y-%m-%d')
 
     panel = panel.copy()
     panel['_date_str'] = pd.to_datetime(panel['date']).dt.strftime('%Y-%m-%d')
@@ -132,8 +174,9 @@ def add_weather_features(panel, grid_location_path="data/processed/grid_location
         how='left', suffixes=('', '_weather')
     )
 
-    daily_avg = weather.groupby('date')[WEATHER_FEATURE_COLUMNS].mean()
-    for col in WEATHER_FEATURE_COLUMNS:
+    weather_cols = WEATHER_FEATURE_COLUMNS + DRYNESS_FEATURE_COLUMNS
+    daily_avg = weather.groupby('date')[weather_cols].mean()
+    for col in weather_cols:
         missing = panel[col].isna()
         if missing.any():
             panel.loc[missing, col] = panel.loc[missing, '_date_str'].map(daily_avg[col])
@@ -143,7 +186,7 @@ def add_weather_features(panel, grid_location_path="data/processed/grid_location
         drop_cols.append('date_weather')
     panel = panel.drop(columns=drop_cols)
 
-    missing_total = panel[WEATHER_FEATURE_COLUMNS].isna().sum().sum()
+    missing_total = panel[weather_cols].isna().sum().sum()
     print(f"[add_weather_features] tamamlandı, {missing_total} eksik değer kaldı (ortalamayla doldurulamayan)")
     return panel
 
@@ -189,6 +232,9 @@ def add_calendar_features(panel):
     panel['month'] = panel['date'].dt.month
     panel['day_of_year'] = panel['date'].dt.dayofyear
     panel['is_summer'] = panel['month'].isin([6, 7, 8]).astype(int)
+    # Hafta sonu: piknik/mangal ve tarlada çalışma düzeni hafta içinden farklı olabilir
+    # (insan kaynaklı yangınlar). Cumartesi=5, Pazar=6.
+    panel['is_weekend'] = (panel['date'].dt.dayofweek >= 5).astype(int)
     print(f"[add_calendar_features] tamamlandı")
     return panel
 
@@ -216,6 +262,113 @@ def add_occurrence_lag_features(panel):
     return panel
 
 
+# ---------------------------------------------------------------------------
+# Komşu hücre aktivitesi
+# ---------------------------------------------------------------------------
+# Yangın yayılır ve kümelenir; tarım yakması da bölgesel yapılır. Bir hücrenin
+# kendi geçmişi sıfır olsa bile etrafındaki 8 hücrede dün yangın olduysa risk
+# artmalı. Oran = yangın olan komşu sayısı / 8. Veri setinde hiç tespit olmamış
+# komşular panelde yok; onlar "yangın yok" (0) sayılıyor, bu yüzden payda hep 8.
+NEIGHBOR_FEATURE_COLUMNS = ['neighbor_lag_1_rate', 'neighbor_rolling_7_rate']
+GRID_SIZE = 0.25
+
+
+def neighbor_map(cells, grid_size=GRID_SIZE):
+    """{grid_id: [veri setindeki komşu grid_id'ler]} -- en fazla 8 komşu.
+
+    grid_id metnini (ör. '38.5_26.75') toplayıp yeniden yazmak yerine koordinatı
+    tam sayı indekse çeviriyoruz (38.5 / 0.25 = 154); float yuvarlama hatası olmaz."""
+    index = {
+        (round(lat / grid_size), round(lon / grid_size)): gid
+        for gid, lat, lon in cells[['grid_id', 'grid_lat', 'grid_lon']].itertuples(index=False)
+    }
+    return {
+        gid: [index[(i + di, j + dj)]
+              for di in (-1, 0, 1) for dj in (-1, 0, 1)
+              if (di or dj) and (i + di, j + dj) in index]
+        for (i, j), gid in index.items()
+    }
+
+
+def add_neighbor_features(panel):
+    """EĞİTİM paneli için komşu feature'ları. Kendi lag feature'larıyla aynı mantık:
+    shift(1) ile bugün hariç, rolling pencere shift edilmiş seri üzerinden."""
+    panel = panel.copy()
+    fire = panel.pivot(index='date', columns='grid_id', values='fire_occurred').fillna(0)
+    neighbors = neighbor_map(panel[['grid_id', 'grid_lat', 'grid_lon']].drop_duplicates('grid_id'))
+
+    # Her gün için her hücrenin yangınlı komşu sayısı (gün x hücre matrisi)
+    counts = pd.DataFrame(
+        {gid: fire[nbrs].sum(axis=1) if nbrs else 0 for gid, nbrs in neighbors.items()},
+        index=fire.index,
+    )
+    previous = counts.shift(1)  # bugünü görmesin
+    features = pd.DataFrame({
+        'neighbor_lag_1_rate': (previous / 8).stack(future_stack=True),
+        'neighbor_rolling_7_rate': (previous.rolling(window=7, min_periods=1).mean() / 8).stack(future_stack=True),
+    }).reset_index().rename(columns={'level_1': 'grid_id'})
+    features.columns = ['date', 'grid_id', *NEIGHBOR_FEATURE_COLUMNS]
+
+    panel = panel.merge(features, on=['date', 'grid_id'], how='left')
+    print(f"[add_neighbor_features] tamamlandı")
+    return panel
+
+
+def neighbor_features_as_of(daily_summary_df, as_of_date):
+    """SERVING için komşu feature'ları: as_of_date + 1 gün tahmininde kullanılacak değerler.
+
+    add_neighbor_features ile birebir aynı tanım (training/serving skew olmasın):
+      neighbor_lag_1_rate    = as_of_date günü yangınlı komşu sayısı / 8
+      neighbor_rolling_7_rate = son 7 günde (as_of_date dahil) komşuların yangınlı
+                                gün toplamı / (7 * 8)
+    Komşular, veri setinde en az bir kez tespit olmuş hücreler arasından aranır
+    (eğitim panelindeki hücre kümesiyle aynı)."""
+    daily = daily_summary_df.copy()
+    daily['date'] = pd.to_datetime(daily['date'])
+    as_of = pd.to_datetime(as_of_date)
+
+    window = daily[(daily['date'] > as_of - pd.Timedelta(days=7)) & (daily['date'] <= as_of)
+                   & (daily['fire_count'] > 0)]
+    fire_days = window.groupby('grid_id')['date'].nunique()
+    burning_today = set(window.loc[window['date'] == as_of, 'grid_id'])
+
+    neighbors = neighbor_map(daily[['grid_id', 'grid_lat', 'grid_lon']].drop_duplicates('grid_id'))
+    return pd.DataFrame({
+        'grid_id': list(neighbors),
+        'neighbor_lag_1_rate': [sum(n in burning_today for n in nbrs) / 8 for nbrs in neighbors.values()],
+        'neighbor_rolling_7_rate': [sum(fire_days.get(n, 0) for n in nbrs) / (7 * 8)
+                                    for nbrs in neighbors.values()],
+    })
+
+
+FORECAST_DAILY_VARIABLES = "temperature_2m_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant"
+
+
+def weather_for_target(daily_json, target_str):
+    """Open-Meteo forecast yanıtının 'daily' bölümünden hedef günün hava durumu +
+    kuruluk feature'larını çıkarır. past_days=DRYNESS_WINDOW_DAYS ile istendiği
+    için seride hedef günden önceki 30 gün de var; kuruluk bu seriden, eğitimle
+    AYNI fonksiyonla (dryness_features) hesaplanır. Hedef gün yoksa None."""
+    times = daily_json.get("time", [])
+    if target_str not in times:
+        return None
+    idx = times.index(target_str)
+    series = pd.DataFrame({
+        'date': pd.to_datetime(times[:idx + 1]),
+        'temp_max': pd.to_numeric(pd.Series(daily_json["temperature_2m_max"][:idx + 1]), errors='coerce'),
+        'precip_sum': pd.to_numeric(pd.Series(daily_json["precipitation_sum"][:idx + 1]), errors='coerce'),
+    })
+    dryness = dryness_features(series).iloc[-1]
+    result = {
+        'temp_max': daily_json["temperature_2m_max"][idx],
+        'precip_sum': daily_json["precipitation_sum"][idx],
+        'wind_speed_max': daily_json["wind_speed_10m_max"][idx],
+        'wind_direction_dominant': daily_json["wind_direction_10m_dominant"][idx],
+    }
+    result.update({col: float(dryness[col]) for col in DRYNESS_FEATURE_COLUMNS})
+    return result
+
+
 def fetch_forecast_weather(lat, lon, target_date):
     """SERVING zamanı için YARININ hava durumu tahminini Open-Meteo'nun CANLI
     tahmin API'sinden çeker (archive API geçmişi kapsar, yarın için işe
@@ -230,25 +383,16 @@ def fetch_forecast_weather(lat, lon, target_date):
             params={
                 "latitude": round(lat, 4),
                 "longitude": round(lon, 4),
-                "daily": "temperature_2m_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant",
+                "daily": FORECAST_DAILY_VARIABLES,
                 "timezone": "Europe/Istanbul",
+                "past_days": DRYNESS_WINDOW_DAYS,
                 "forecast_days": 3,
             },
             timeout=10,
         )
         if response.status_code != 200:
             return None
-        data = response.json().get("daily", {})
-        target_str = target_date.strftime('%Y-%m-%d')
-        if target_str not in data.get("time", []):
-            return None
-        idx = data["time"].index(target_str)
-        return {
-            'temp_max': data["temperature_2m_max"][idx],
-            'precip_sum': data["precipitation_sum"][idx],
-            'wind_speed_max': data["wind_speed_10m_max"][idx],
-            'wind_direction_dominant': data["wind_direction_10m_dominant"][idx],
-        }
+        return weather_for_target(response.json().get("daily", {}), target_date.strftime('%Y-%m-%d'))
     except requests.exceptions.RequestException:
         return None
 
@@ -272,8 +416,9 @@ def fetch_forecast_weather_batch(coords, target_date, batch_size=100):
                     params={
                         "latitude": ",".join(str(round(lat, 4)) for lat, _ in chunk),
                         "longitude": ",".join(str(round(lon, 4)) for _, lon in chunk),
-                        "daily": "temperature_2m_max,precipitation_sum,wind_speed_10m_max,wind_direction_10m_dominant",
+                        "daily": FORECAST_DAILY_VARIABLES,
                         "timezone": "Europe/Istanbul",
+                        "past_days": DRYNESS_WINDOW_DAYS,
                         "forecast_days": 3,
                     },
                     timeout=30,
@@ -289,16 +434,7 @@ def fetch_forecast_weather_batch(coords, target_date, batch_size=100):
         if isinstance(payload, dict):
             payload = [payload]
         for offset, location in enumerate(payload):
-            data = location.get("daily", {})
-            if target_str not in data.get("time", []):
-                continue
-            idx = data["time"].index(target_str)
-            results[start + offset] = {
-                'temp_max': data["temperature_2m_max"][idx],
-                'precip_sum': data["precipitation_sum"][idx],
-                'wind_speed_max': data["wind_speed_10m_max"][idx],
-                'wind_direction_dominant': data["wind_direction_10m_dominant"][idx],
-            }
+            results[start + offset] = weather_for_target(location.get("daily", {}), target_str)
     return results
 
 
@@ -349,18 +485,22 @@ def build_latest_occurrence_features(daily_summary_df, grid_id, grid_lat, grid_l
         'month': target_date.month,
         'day_of_year': target_date.dayofyear,
         'is_summer': int(target_date.month in [6, 7, 8]),
+        'is_weekend': int(target_date.dayofweek >= 5),
         'lag_1_occurred': lag_1_occurred,
         'rolling_7_occurrence_rate': rolling_7,
         'rolling_30_occurrence_rate': rolling_30,
     }])
+    neighbors = neighbor_features_as_of(daily_summary_df, as_of_date).set_index('grid_id')
+    for col in NEIGHBOR_FEATURE_COLUMNS:
+        features[col] = float(neighbors[col].get(grid_id, 0.0))
     features = add_population_density(features.assign(grid_id=grid_id))
     features = features.drop(columns=['grid_id'])
 
     if weather_lat is None or weather_lon is None:
         weather_lat, weather_lon = grid_lat, grid_lon
     weather = fetch_forecast_weather(weather_lat, weather_lon, target_date) if fetch_weather else None
-    for col in WEATHER_FEATURE_COLUMNS:
-        features[col] = weather[col] if weather else None
+    for col in WEATHER_FEATURE_COLUMNS + DRYNESS_FEATURE_COLUMNS:
+        features[col] = weather.get(col) if weather else None
 
     return features, target_date
 
@@ -382,6 +522,7 @@ def run_occurrence_panel_pipeline():
     panel = add_weather_features(panel)
     panel = add_calendar_features(panel)
     panel = add_occurrence_lag_features(panel)
+    panel = add_neighbor_features(panel)
 
     # İlk satırlar (lag_1_occurred NaN) kullanılamaz -- her hücrenin ilk günü
     panel_clean = panel.dropna(subset=['lag_1_occurred']).reset_index(drop=True)
