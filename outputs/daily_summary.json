@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-11T14:04+03:00",
-  "target_date": "2026-12-12",
+  "generated_at": "2026-12-12T09:21+03:00",
+  "target_date": "2026-12-13",
   "weather_used": true,
   "regions": [
     {
       "rank": 1,
-      "province": "Samsun",
-      "district": "Bafra",
-      "display_name": "Samsun - Bafra",
-      "probability_pct": 10.6
+      "province": "Şanlıurfa",
+      "district": "Ceylanpınar",
+      "display_name": "Şanlıurfa - Ceylanpınar",
+      "probability_pct": 13.1
     },
     {
       "rank": 2,
-      "province": "Denizli",
-      "district": "Çivril",
-      "display_name": "Denizli - Çivril",
-      "probability_pct": 10.4
+      "province": "Mardin",
+      "district": "Derik",
+      "display_name": "Mardin - Derik",
+      "probability_pct": 13.0
     },
     {
       "rank": 3,
-      "province": "Denizli",
-      "district": "Tavas",
-      "display_name": "Denizli - Tavas",
-      "probability_pct": 5.0
+      "province": "Şanlıurfa",
+      "district": "Viranşehir",
+      "display_name": "Şanlıurfa - Viranşehir",
+      "probability_pct": 10.8
     },
     {
       "rank": 4,
-      "province": "Samsun",
-      "district": "Ladik",
-      "display_name": "Samsun - Ladik",
-      "probability_pct": 4.8
+      "province": "Şanlıurfa",
+      "district": "Akçakale",
+      "display_name": "Şanlıurfa - Akçakale",
+      "probability_pct": 10.8
     },
     {
       "rank": 5,
-      "province": "Samsun",
-      "district": "Bilinmiyor",
-      "display_name": "Samsun",
-      "probability_pct": 4.0
+      "province": "Şanlıurfa",
+      "district": "Harran",
+      "display_name": "Şanlıurfa - Harran",
+      "probability_pct": 10.8
     },
     {
       "rank": 6,
-      "province": "Samsun",
-      "district": "Alaçam",
-      "display_name": "Samsun - Alaçam",
-      "probability_pct": 3.4
+      "province": "Mardin",
+      "district": "Kızıltepe",
+      "display_name": "Mardin - Kızıltepe",
+      "probability_pct": 10.8
     },
     {
       "rank": 7,
-      "province": "Aydın",
-      "district": "Söke",
-      "display_name": "Aydın - Söke",
-      "probability_pct": 2.8
+      "province": "Mardin",
+      "district": "Mazıdağı",
+      "display_name": "Mardin - Mazıdağı",
+      "probability_pct": 5.4
     },
     {
       "rank": 8,
-      "province": "Kocaeli",
-      "district": "Derince",
-      "display_name": "Kocaeli - Derince",
-      "probability_pct": 2.3
+      "province": "Şanlıurfa",
+      "district": "Siverek",
+      "display_name": "Şanlıurfa - Siverek",
+      "probability_pct": 4.3
     },
     {
       "rank": 9,
-      "province": "Samsun",
-      "district": "Kavak",
-      "display_name": "Samsun - Kavak",
-      "probability_pct": 2.1
+      "province": "Şanlıurfa",
+      "district": "Haliliye",
+      "display_name": "Şanlıurfa - Haliliye",
+      "probability_pct": 4.0
     },
     {
       "rank": 10,
-      "province": "Denizli",
-      "district": "Çal",
-      "display_name": "Denizli - Çal",
-      "probability_pct": 1.7
+      "province": "Edirne",
+      "district": "İpsala",
+      "display_name": "Edirne - İpsala",
+      "probability_pct": 3.3
     }
   ]
 }
