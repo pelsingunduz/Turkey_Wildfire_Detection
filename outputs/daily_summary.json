@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-12T09:21+03:00",
-  "target_date": "2026-12-13",
-  "weather_used": true,
+  "generated_at": "2026-12-13T02:58+03:00",
+  "target_date": "2026-12-14",
+  "weather_used": false,
   "regions": [
     {
       "rank": 1,
-      "province": "Şanlıurfa",
-      "district": "Ceylanpınar",
-      "display_name": "Şanlıurfa - Ceylanpınar",
-      "probability_pct": 13.1
+      "province": "Konya",
+      "district": "Yunak",
+      "display_name": "Konya - Yunak",
+      "probability_pct": 5.5
     },
     {
       "rank": 2,
-      "province": "Mardin",
-      "district": "Derik",
-      "display_name": "Mardin - Derik",
-      "probability_pct": 13.0
+      "province": "Bolu",
+      "district": "Mengen",
+      "display_name": "Bolu - Mengen",
+      "probability_pct": 4.2
     },
     {
       "rank": 3,
-      "province": "Şanlıurfa",
-      "district": "Viranşehir",
-      "display_name": "Şanlıurfa - Viranşehir",
-      "probability_pct": 10.8
-    },
-    {
-      "rank": 4,
-      "province": "Şanlıurfa",
-      "district": "Akçakale",
-      "display_name": "Şanlıurfa - Akçakale",
-      "probability_pct": 10.8
-    },
-    {
-      "rank": 5,
-      "province": "Şanlıurfa",
-      "district": "Harran",
-      "display_name": "Şanlıurfa - Harran",
-      "probability_pct": 10.8
-    },
-    {
-      "rank": 6,
-      "province": "Mardin",
-      "district": "Kızıltepe",
-      "display_name": "Mardin - Kızıltepe",
-      "probability_pct": 10.8
-    },
-    {
-      "rank": 7,
-      "province": "Mardin",
-      "district": "Mazıdağı",
-      "display_name": "Mardin - Mazıdağı",
-      "probability_pct": 5.4
-    },
-    {
-      "rank": 8,
-      "province": "Şanlıurfa",
-      "district": "Siverek",
-      "display_name": "Şanlıurfa - Siverek",
-      "probability_pct": 4.3
-    },
-    {
-      "rank": 9,
-      "province": "Şanlıurfa",
-      "district": "Haliliye",
-      "display_name": "Şanlıurfa - Haliliye",
+      "province": "Rize",
+      "district": "Bilinmiyor",
+      "display_name": "Rize",
       "probability_pct": 4.0
     },
     {
+      "rank": 4,
+      "province": "Rize",
+      "district": "Pazar",
+      "display_name": "Rize - Pazar",
+      "probability_pct": 3.4
+    },
+    {
+      "rank": 5,
+      "province": "Ordu",
+      "district": "Altınordu",
+      "display_name": "Ordu - Altınordu",
+      "probability_pct": 3.4
+    },
+    {
+      "rank": 6,
+      "province": "Giresun",
+      "district": "Bilinmiyor",
+      "display_name": "Giresun",
+      "probability_pct": 2.8
+    },
+    {
+      "rank": 7,
+      "province": "Giresun",
+      "district": "Piraziz",
+      "display_name": "Giresun - Piraziz",
+      "probability_pct": 2.8
+    },
+    {
+      "rank": 8,
+      "province": "Ordu",
+      "district": "Gürgentepe",
+      "display_name": "Ordu - Gürgentepe",
+      "probability_pct": 2.8
+    },
+    {
+      "rank": 9,
+      "province": "Giresun",
+      "district": "Tirebolu",
+      "display_name": "Giresun - Tirebolu",
+      "probability_pct": 2.8
+    },
+    {
       "rank": 10,
-      "province": "Edirne",
-      "district": "İpsala",
-      "display_name": "Edirne - İpsala",
-      "probability_pct": 3.3
+      "province": "Giresun",
+      "district": "Yağlıdere",
+      "display_name": "Giresun - Yağlıdere",
+      "probability_pct": 2.8
     }
   ]
 }
