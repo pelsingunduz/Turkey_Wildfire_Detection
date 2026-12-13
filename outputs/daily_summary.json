@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-13T02:58+03:00",
+  "generated_at": "2026-12-13T15:57+03:00",
   "target_date": "2026-12-14",
-  "weather_used": false,
+  "weather_used": true,
   "regions": [
     {
       "rank": 1,
-      "province": "Konya",
-      "district": "Yunak",
-      "display_name": "Konya - Yunak",
-      "probability_pct": 5.5
+      "province": "Kocaeli",
+      "district": "Derince",
+      "display_name": "Kocaeli - Derince",
+      "probability_pct": 37.0
     },
     {
       "rank": 2,
-      "province": "Bolu",
-      "district": "Mengen",
-      "display_name": "Bolu - Mengen",
-      "probability_pct": 4.2
+      "province": "Şanlıurfa",
+      "district": "Ceylanpınar",
+      "display_name": "Şanlıurfa - Ceylanpınar",
+      "probability_pct": 30.7
     },
     {
       "rank": 3,
-      "province": "Rize",
-      "district": "Bilinmiyor",
-      "display_name": "Rize",
-      "probability_pct": 4.0
+      "province": "Mardin",
+      "district": "Derik",
+      "display_name": "Mardin - Derik",
+      "probability_pct": 20.8
     },
     {
       "rank": 4,
-      "province": "Rize",
-      "district": "Pazar",
-      "display_name": "Rize - Pazar",
-      "probability_pct": 3.4
+      "province": "Mardin",
+      "district": "Kızıltepe",
+      "display_name": "Mardin - Kızıltepe",
+      "probability_pct": 18.9
     },
     {
       "rank": 5,
-      "province": "Ordu",
-      "district": "Altınordu",
-      "display_name": "Ordu - Altınordu",
-      "probability_pct": 3.4
+      "province": "Aydın",
+      "district": "Söke",
+      "display_name": "Aydın - Söke",
+      "probability_pct": 18.9
     },
     {
       "rank": 6,
-      "province": "Giresun",
-      "district": "Bilinmiyor",
-      "display_name": "Giresun",
-      "probability_pct": 2.8
+      "province": "Şanlıurfa",
+      "district": "Harran",
+      "display_name": "Şanlıurfa - Harran",
+      "probability_pct": 16.5
     },
     {
       "rank": 7,
-      "province": "Giresun",
-      "district": "Piraziz",
-      "display_name": "Giresun - Piraziz",
-      "probability_pct": 2.8
+      "province": "Şanlıurfa",
+      "district": "Viranşehir",
+      "display_name": "Şanlıurfa - Viranşehir",
+      "probability_pct": 15.9
     },
     {
       "rank": 8,
-      "province": "Ordu",
-      "district": "Gürgentepe",
-      "display_name": "Ordu - Gürgentepe",
-      "probability_pct": 2.8
+      "province": "Şanlıurfa",
+      "district": "Akçakale",
+      "display_name": "Şanlıurfa - Akçakale",
+      "probability_pct": 14.9
     },
     {
       "rank": 9,
-      "province": "Giresun",
-      "district": "Tirebolu",
-      "display_name": "Giresun - Tirebolu",
-      "probability_pct": 2.8
+      "province": "Denizli",
+      "district": "Çivril",
+      "display_name": "Denizli - Çivril",
+      "probability_pct": 10.2
     },
     {
       "rank": 10,
-      "province": "Giresun",
-      "district": "Yağlıdere",
-      "display_name": "Giresun - Yağlıdere",
-      "probability_pct": 2.8
+      "province": "Aydın",
+      "district": "Sultanhisar",
+      "display_name": "Aydın - Sultanhisar",
+      "probability_pct": 10.2
     }
   ]
 }
