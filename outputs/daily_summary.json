@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-16T12:49+03:00",
+  "generated_at": "2026-12-16T23:56+03:00",
   "target_date": "2026-12-17",
   "weather_used": true,
   "regions": [
     {
       "rank": 1,
+      "province": "Tekirdağ",
+      "district": "Malkara",
+      "display_name": "Tekirdağ - Malkara",
+      "probability_pct": 36.8
+    },
+    {
+      "rank": 2,
+      "province": "Edirne",
+      "district": "Lalapaşa",
+      "display_name": "Edirne - Lalapaşa",
+      "probability_pct": 30.3
+    },
+    {
+      "rank": 3,
       "province": "Kocaeli",
       "district": "Derince",
       "display_name": "Kocaeli - Derince",
       "probability_pct": 25.9
     },
     {
-      "rank": 2,
-      "province": "Denizli",
-      "district": "Çivril",
-      "display_name": "Denizli - Çivril",
-      "probability_pct": 14.4
-    },
-    {
-      "rank": 3,
-      "province": "Edirne",
-      "district": "Lalapaşa",
-      "display_name": "Edirne - Lalapaşa",
-      "probability_pct": 14.4
-    },
-    {
       "rank": 4,
-      "province": "Isparta",
-      "district": "Gönen",
-      "display_name": "Isparta - Gönen",
-      "probability_pct": 10.4
+      "province": "Tekirdağ",
+      "district": "Hayrabolu",
+      "display_name": "Tekirdağ - Hayrabolu",
+      "probability_pct": 22.3
     },
     {
       "rank": 5,
-      "province": "Aydın",
-      "district": "Söke",
-      "display_name": "Aydın - Söke",
-      "probability_pct": 8.9
+      "province": "Denizli",
+      "district": "Çivril",
+      "display_name": "Denizli - Çivril",
+      "probability_pct": 12.1
     },
     {
       "rank": 6,
-      "province": "Antalya",
-      "district": "Serik",
-      "display_name": "Antalya - Serik",
-      "probability_pct": 8.1
+      "province": "Aydın",
+      "district": "Söke",
+      "display_name": "Aydın - Söke",
+      "probability_pct": 10.4
     },
     {
       "rank": 7,
       "province": "Adana",
       "district": "Yumurtalık",
       "display_name": "Adana - Yumurtalık",
-      "probability_pct": 7.6
+      "probability_pct": 8.9
     },
     {
       "rank": 8,
-      "province": "Denizli",
-      "district": "Tavas",
-      "display_name": "Denizli - Tavas",
-      "probability_pct": 5.5
+      "province": "Antalya",
+      "district": "Serik",
+      "display_name": "Antalya - Serik",
+      "probability_pct": 8.1
     },
     {
       "rank": 9,
-      "province": "İzmir",
-      "district": "Kemalpaşa",
-      "display_name": "İzmir - Kemalpaşa",
-      "probability_pct": 4.7
+      "province": "Isparta",
+      "district": "Gönen",
+      "display_name": "Isparta - Gönen",
+      "probability_pct": 7.6
     },
     {
       "rank": 10,
-      "province": "Denizli",
-      "district": "Acıpayam",
-      "display_name": "Denizli - Acıpayam",
-      "probability_pct": 4.7
+      "province": "Konya",
+      "district": "Yunak",
+      "display_name": "Konya - Yunak",
+      "probability_pct": 5.5
     }
   ]
 }
