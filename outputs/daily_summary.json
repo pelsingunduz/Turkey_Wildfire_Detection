@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:49+03:00",
+  "generated_at": "2026-12-17T17:58+03:00",
   "target_date": "2026-12-18",
   "weather_used": true,
   "regions": [
@@ -8,70 +8,70 @@
       "province": "Şanlıurfa",
       "district": "Ceylanpınar",
       "display_name": "Şanlıurfa - Ceylanpınar",
-      "probability_pct": 43.9
+      "probability_pct": 73.9
     },
     {
       "rank": 2,
       "province": "Bursa",
       "district": "Orhaneli",
       "display_name": "Bursa - Orhaneli",
-      "probability_pct": 43.9
+      "probability_pct": 46.9
     },
     {
       "rank": 3,
+      "province": "Şanlıurfa",
+      "district": "Viranşehir",
+      "display_name": "Şanlıurfa - Viranşehir",
+      "probability_pct": 43.9
+    },
+    {
+      "rank": 4,
       "province": "Kocaeli",
       "district": "Derince",
       "display_name": "Kocaeli - Derince",
       "probability_pct": 41.6
     },
     {
-      "rank": 4,
+      "rank": 5,
       "province": "Denizli",
       "district": "Çivril",
       "display_name": "Denizli - Çivril",
       "probability_pct": 32.6
     },
     {
-      "rank": 5,
+      "rank": 6,
       "province": "Şanlıurfa",
       "district": "Harran",
       "display_name": "Şanlıurfa - Harran",
-      "probability_pct": 23.1
-    },
-    {
-      "rank": 6,
-      "province": "Şanlıurfa",
-      "district": "Akçakale",
-      "display_name": "Şanlıurfa - Akçakale",
-      "probability_pct": 23.1
+      "probability_pct": 32.2
     },
     {
       "rank": 7,
+      "province": "Şanlıurfa",
+      "district": "Akçakale",
+      "display_name": "Şanlıurfa - Akçakale",
+      "probability_pct": 29.4
+    },
+    {
+      "rank": 8,
+      "province": "Tekirdağ",
+      "district": "Hayrabolu",
+      "display_name": "Tekirdağ - Hayrabolu",
+      "probability_pct": 23.1
+    },
+    {
+      "rank": 9,
       "province": "Edirne",
       "district": "Lalapaşa",
       "display_name": "Edirne - Lalapaşa",
       "probability_pct": 23.1
     },
     {
-      "rank": 8,
-      "province": "Şanlıurfa",
-      "district": "Viranşehir",
-      "display_name": "Şanlıurfa - Viranşehir",
-      "probability_pct": 23.1
-    },
-    {
-      "rank": 9,
-      "province": "İzmir",
-      "district": "Selçuk",
-      "display_name": "İzmir - Selçuk",
-      "probability_pct": 20.2
-    },
-    {
       "rank": 10,
-      "province": "İzmir",
-      "district": "Kınık",
-      "display_name": "İzmir - Kınık",
-      "probability_pct": 16.7
+      "province": "Tekirdağ",
+      "district": "Malkara",
+      "display_name": "Tekirdağ - Malkara",
+      "probability_pct": 23.1
     }
   ]
 }
