@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:58+03:00",
+  "generated_at": "2026-12-17T23:24+03:00",
   "target_date": "2026-12-18",
   "weather_used": true,
   "regions": [
@@ -15,41 +15,41 @@
       "province": "Bursa",
       "district": "Orhaneli",
       "display_name": "Bursa - Orhaneli",
-      "probability_pct": 46.9
+      "probability_pct": 43.9
     },
     {
       "rank": 3,
-      "province": "Şanlıurfa",
-      "district": "Viranşehir",
-      "display_name": "Şanlıurfa - Viranşehir",
+      "province": "Kocaeli",
+      "district": "Derince",
+      "display_name": "Kocaeli - Derince",
       "probability_pct": 43.9
     },
     {
       "rank": 4,
-      "province": "Kocaeli",
-      "district": "Derince",
-      "display_name": "Kocaeli - Derince",
+      "province": "Şanlıurfa",
+      "district": "Viranşehir",
+      "display_name": "Şanlıurfa - Viranşehir",
       "probability_pct": 41.6
     },
     {
       "rank": 5,
-      "province": "Denizli",
-      "district": "Çivril",
-      "display_name": "Denizli - Çivril",
-      "probability_pct": 32.6
+      "province": "Şanlıurfa",
+      "district": "Harran",
+      "display_name": "Şanlıurfa - Harran",
+      "probability_pct": 29.4
     },
     {
       "rank": 6,
       "province": "Şanlıurfa",
-      "district": "Harran",
-      "display_name": "Şanlıurfa - Harran",
-      "probability_pct": 32.2
+      "district": "Akçakale",
+      "display_name": "Şanlıurfa - Akçakale",
+      "probability_pct": 29.4
     },
     {
       "rank": 7,
-      "province": "Şanlıurfa",
-      "district": "Akçakale",
-      "display_name": "Şanlıurfa - Akçakale",
+      "province": "Edirne",
+      "district": "Lalapaşa",
+      "display_name": "Edirne - Lalapaşa",
       "probability_pct": 29.4
     },
     {
@@ -57,20 +57,20 @@
       "province": "Tekirdağ",
       "district": "Hayrabolu",
       "display_name": "Tekirdağ - Hayrabolu",
-      "probability_pct": 23.1
+      "probability_pct": 27.8
     },
     {
       "rank": 9,
-      "province": "Edirne",
-      "district": "Lalapaşa",
-      "display_name": "Edirne - Lalapaşa",
-      "probability_pct": 23.1
-    },
-    {
-      "rank": 10,
       "province": "Tekirdağ",
       "district": "Malkara",
       "display_name": "Tekirdağ - Malkara",
+      "probability_pct": 27.8
+    },
+    {
+      "rank": 10,
+      "province": "İzmir",
+      "district": "Selçuk",
+      "display_name": "İzmir - Selçuk",
       "probability_pct": 23.1
     }
   ]
