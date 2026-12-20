@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:10+03:00",
+  "generated_at": "2026-12-20T20:00+03:00",
   "target_date": "2026-12-21",
   "weather_used": true,
   "regions": [
@@ -22,55 +22,55 @@
       "province": "Mardin",
       "district": "Derik",
       "display_name": "Mardin - Derik",
-      "probability_pct": 18.2
+      "probability_pct": 21.6
     },
     {
       "rank": 4,
       "province": "Mardin",
       "district": "Kızıltepe",
       "display_name": "Mardin - Kızıltepe",
-      "probability_pct": 13.9
+      "probability_pct": 15.1
     },
     {
       "rank": 5,
-      "province": "Kocaeli",
-      "district": "Derince",
-      "display_name": "Kocaeli - Derince",
-      "probability_pct": 13.2
-    },
-    {
-      "rank": 6,
       "province": "Balıkesir",
       "district": "Altıeylül",
       "display_name": "Balıkesir - Altıeylül",
       "probability_pct": 11.7
     },
     {
-      "rank": 7,
-      "province": "Çanakkale",
-      "district": "Bilinmiyor",
-      "display_name": "Çanakkale",
-      "probability_pct": 11.5
+      "rank": 6,
+      "province": "Kocaeli",
+      "district": "Derince",
+      "display_name": "Kocaeli - Derince",
+      "probability_pct": 11.7
     },
     {
-      "rank": 8,
+      "rank": 7,
       "province": "Tekirdağ",
       "district": "Hayrabolu",
       "display_name": "Tekirdağ - Hayrabolu",
       "probability_pct": 11.5
     },
     {
+      "rank": 8,
+      "province": "İstanbul",
+      "district": "Tuzla",
+      "display_name": "İstanbul - Tuzla",
+      "probability_pct": 8.8
+    },
+    {
       "rank": 9,
-      "province": "Edirne",
-      "district": "Keşan",
-      "display_name": "Edirne - Keşan",
+      "province": "Çanakkale",
+      "district": "Bilinmiyor",
+      "display_name": "Çanakkale",
       "probability_pct": 8.8
     },
     {
       "rank": 10,
-      "province": "İstanbul",
-      "district": "Tuzla",
-      "display_name": "İstanbul - Tuzla",
+      "province": "Şanlıurfa",
+      "district": "Ceylanpınar",
+      "display_name": "Şanlıurfa - Ceylanpınar",
       "probability_pct": 8.8
     }
   ]
