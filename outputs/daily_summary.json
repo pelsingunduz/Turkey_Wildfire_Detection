@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T20:43+03:00",
-  "target_date": "2026-12-22",
+  "generated_at": "2026-12-22T05:06+03:00",
+  "target_date": "2026-12-23",
   "weather_used": true,
   "regions": [
     {
@@ -8,70 +8,70 @@
       "province": "Mardin",
       "district": "Kızıltepe",
       "display_name": "Mardin - Kızıltepe",
-      "probability_pct": 72.5
+      "probability_pct": 39.6
     },
     {
       "rank": 2,
       "province": "Mardin",
       "district": "Derik",
       "display_name": "Mardin - Derik",
-      "probability_pct": 63.7
+      "probability_pct": 27.6
     },
     {
       "rank": 3,
-      "province": "Şanlıurfa",
-      "district": "Ceylanpınar",
-      "display_name": "Şanlıurfa - Ceylanpınar",
-      "probability_pct": 34.1
+      "province": "Bursa",
+      "district": "Orhaneli",
+      "display_name": "Bursa - Orhaneli",
+      "probability_pct": 13.6
     },
     {
       "rank": 4,
-      "province": "Şanlıurfa",
-      "district": "Haliliye",
-      "display_name": "Şanlıurfa - Haliliye",
-      "probability_pct": 22.3
+      "province": "Mardin",
+      "district": "Ömerli",
+      "display_name": "Mardin - Ömerli",
+      "probability_pct": 8.5
     },
     {
       "rank": 5,
       "province": "Şanlıurfa",
-      "district": "Siverek",
-      "display_name": "Şanlıurfa - Siverek",
-      "probability_pct": 22.3
+      "district": "Akçakale",
+      "display_name": "Şanlıurfa - Akçakale",
+      "probability_pct": 6.4
     },
     {
       "rank": 6,
       "province": "Şanlıurfa",
-      "district": "Akçakale",
-      "display_name": "Şanlıurfa - Akçakale",
-      "probability_pct": 19.9
+      "district": "Ceylanpınar",
+      "display_name": "Şanlıurfa - Ceylanpınar",
+      "probability_pct": 6.4
     },
     {
       "rank": 7,
       "province": "Şanlıurfa",
       "district": "Viranşehir",
       "display_name": "Şanlıurfa - Viranşehir",
-      "probability_pct": 17.1
+      "probability_pct": 6.4
     },
     {
       "rank": 8,
-      "province": "Mardin",
-      "district": "Ömerli",
-      "display_name": "Mardin - Ömerli",
-      "probability_pct": 12.4
+      "province": "İzmir",
+      "district": "Kınık",
+      "display_name": "İzmir - Kınık",
+      "probability_pct": 6.4
     },
     {
       "rank": 9,
       "province": "Şanlıurfa",
-      "district": "Harran",
-      "display_name": "Şanlıurfa - Harran",
-      "probability_pct": 12.4
+      "district": "Haliliye",
+      "display_name": "Şanlıurfa - Haliliye",
+      "probability_pct": 6.4
     },
     {
       "rank": 10,
-      "province": "Bursa",
-      "district": "Orhaneli",
-      "display_name": "Bursa - Orhaneli",
-      "probability_pct": 8.7
+      "province": "İzmir",
+      "district": "Selçuk",
+      "display_name": "İzmir - Selçuk",
+      "probability_pct": 6.4
     }
   ]
 }
