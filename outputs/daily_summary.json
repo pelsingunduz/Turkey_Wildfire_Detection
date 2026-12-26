@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-26T00:12+03:00",
+  "generated_at": "2026-12-26T08:35+03:00",
   "target_date": "2026-12-27",
   "weather_used": true,
   "regions": [
     {
       "rank": 1,
-      "province": "Gaziantep",
-      "district": "Oğuzeli",
-      "display_name": "Gaziantep - Oğuzeli",
-      "probability_pct": 84.4
+      "province": "Şanlıurfa",
+      "district": "Ceylanpınar",
+      "display_name": "Şanlıurfa - Ceylanpınar",
+      "probability_pct": 44.8
     },
     {
       "rank": 2,
-      "province": "Gaziantep",
-      "district": "Yavuzeli",
-      "display_name": "Gaziantep - Yavuzeli",
-      "probability_pct": 73.7
+      "province": "Şanlıurfa",
+      "district": "Akçakale",
+      "display_name": "Şanlıurfa - Akçakale",
+      "probability_pct": 40.5
     },
     {
       "rank": 3,
-      "province": "Gaziantep",
-      "district": "Karkamış",
-      "display_name": "Gaziantep - Karkamış",
-      "probability_pct": 73.7
+      "province": "Şanlıurfa",
+      "district": "Viranşehir",
+      "display_name": "Şanlıurfa - Viranşehir",
+      "probability_pct": 38.4
     },
     {
       "rank": 4,
-      "province": "Mardin",
-      "district": "Kızıltepe",
-      "display_name": "Mardin - Kızıltepe",
-      "probability_pct": 40.2
+      "province": "Şanlıurfa",
+      "district": "Siverek",
+      "display_name": "Şanlıurfa - Siverek",
+      "probability_pct": 33.1
     },
     {
       "rank": 5,
-      "province": "Gaziantep",
-      "district": "Şahinbey",
-      "display_name": "Gaziantep - Şahinbey",
-      "probability_pct": 40.2
+      "province": "Şanlıurfa",
+      "district": "Harran",
+      "display_name": "Şanlıurfa - Harran",
+      "probability_pct": 33.1
     },
     {
       "rank": 6,
-      "province": "Mardin",
-      "district": "Ömerli",
-      "display_name": "Mardin - Ömerli",
-      "probability_pct": 32.8
+      "province": "Şanlıurfa",
+      "district": "Haliliye",
+      "display_name": "Şanlıurfa - Haliliye",
+      "probability_pct": 33.0
     },
     {
       "rank": 7,
-      "province": "Gaziantep",
-      "district": "Araban",
-      "display_name": "Gaziantep - Araban",
-      "probability_pct": 29.6
+      "province": "Mardin",
+      "district": "Kızıltepe",
+      "display_name": "Mardin - Kızıltepe",
+      "probability_pct": 33.0
     },
     {
       "rank": 8,
-      "province": "Gaziantep",
-      "district": "Şehitkamil",
-      "display_name": "Gaziantep - Şehitkamil",
-      "probability_pct": 29.6
+      "province": "Mardin",
+      "district": "Derik",
+      "display_name": "Mardin - Derik",
+      "probability_pct": 33.0
     },
     {
       "rank": 9,
       "province": "Şanlıurfa",
-      "district": "Akçakale",
-      "display_name": "Şanlıurfa - Akçakale",
-      "probability_pct": 29.6
+      "district": "Hilvan",
+      "display_name": "Şanlıurfa - Hilvan",
+      "probability_pct": 11.0
     },
     {
       "rank": 10,
-      "province": "Mardin",
-      "district": "Derik",
-      "display_name": "Mardin - Derik",
-      "probability_pct": 26.3
+      "province": "Şanlıurfa",
+      "district": "Bozova",
+      "display_name": "Şanlıurfa - Bozova",
+      "probability_pct": 10.1
     }
   ]
 }
