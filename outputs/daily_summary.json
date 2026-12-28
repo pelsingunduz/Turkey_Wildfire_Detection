@@ -1,69 +1,69 @@
 {
-  "generated_at": "2026-12-27T18:17+03:00",
-  "target_date": "2026-12-28",
+  "generated_at": "2026-12-28T08:45+03:00",
+  "target_date": "2026-12-29",
   "weather_used": true,
   "regions": [
     {
       "rank": 1,
-      "province": "Denizli",
-      "district": "Tavas",
-      "display_name": "Denizli - Tavas",
-      "probability_pct": 16.0
+      "province": "Edirne",
+      "district": "Lalapaşa",
+      "display_name": "Edirne - Lalapaşa",
+      "probability_pct": 28.9
     },
     {
       "rank": 2,
       "province": "Denizli",
       "district": "Çivril",
       "display_name": "Denizli - Çivril",
-      "probability_pct": 11.9
+      "probability_pct": 16.8
     },
     {
       "rank": 3,
-      "province": "Diyarbakır",
-      "district": "Bismil",
-      "display_name": "Diyarbakır - Bismil",
-      "probability_pct": 8.5
+      "province": "Denizli",
+      "district": "Tavas",
+      "display_name": "Denizli - Tavas",
+      "probability_pct": 11.7
     },
     {
       "rank": 4,
-      "province": "Isparta",
-      "district": "Gönen",
-      "display_name": "Isparta - Gönen",
+      "province": "Aydın",
+      "district": "Söke",
+      "display_name": "Aydın - Söke",
       "probability_pct": 8.0
     },
     {
       "rank": 5,
-      "province": "Diyarbakır",
-      "district": "Sur",
-      "display_name": "Diyarbakır - Sur",
-      "probability_pct": 7.8
+      "province": "Konya",
+      "district": "Yunak",
+      "display_name": "Konya - Yunak",
+      "probability_pct": 8.0
     },
     {
       "rank": 6,
-      "province": "Balıkesir",
-      "district": "Manyas",
-      "display_name": "Balıkesir - Manyas",
-      "probability_pct": 6.3
+      "province": "Bursa",
+      "district": "Orhaneli",
+      "display_name": "Bursa - Orhaneli",
+      "probability_pct": 7.0
     },
     {
       "rank": 7,
-      "province": "Burdur",
-      "district": "Karamanlı",
-      "display_name": "Burdur - Karamanlı",
+      "province": "Karaman",
+      "district": "Bilinmiyor",
+      "display_name": "Karaman",
       "probability_pct": 5.6
     },
     {
       "rank": 8,
-      "province": "Denizli",
-      "district": "Çal",
-      "display_name": "Denizli - Çal",
+      "province": "İzmir",
+      "district": "Selçuk",
+      "display_name": "İzmir - Selçuk",
       "probability_pct": 5.6
     },
     {
       "rank": 9,
-      "province": "Balıkesir",
-      "district": "Bandırma",
-      "display_name": "Balıkesir - Bandırma",
+      "province": "Denizli",
+      "district": "Çal",
+      "display_name": "Denizli - Çal",
       "probability_pct": 5.6
     },
     {
