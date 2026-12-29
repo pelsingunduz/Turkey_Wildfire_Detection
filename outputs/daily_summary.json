@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-12-29T15:05+03:00",
-  "target_date": "2026-12-30",
+  "generated_at": "2026-12-30T01:04+03:00",
+  "target_date": "2026-12-31",
   "weather_used": true,
   "regions": [
     {
       "rank": 1,
-      "province": "İzmir",
-      "district": "Selçuk",
-      "display_name": "İzmir - Selçuk",
-      "probability_pct": 18.2
+      "province": "Şanlıurfa",
+      "district": "Ceylanpınar",
+      "display_name": "Şanlıurfa - Ceylanpınar",
+      "probability_pct": 27.6
     },
     {
       "rank": 2,
-      "province": "Kocaeli",
-      "district": "Derince",
-      "display_name": "Kocaeli - Derince",
-      "probability_pct": 18.2
+      "province": "Şanlıurfa",
+      "district": "Akçakale",
+      "display_name": "Şanlıurfa - Akçakale",
+      "probability_pct": 25.7
     },
     {
       "rank": 3,
-      "province": "Aydın",
-      "district": "Söke",
-      "display_name": "Aydın - Söke",
-      "probability_pct": 18.2
+      "province": "Şanlıurfa",
+      "district": "Viranşehir",
+      "display_name": "Şanlıurfa - Viranşehir",
+      "probability_pct": 21.3
     },
     {
       "rank": 4,
-      "province": "Bursa",
-      "district": "Orhaneli",
-      "display_name": "Bursa - Orhaneli",
-      "probability_pct": 11.8
+      "province": "Şanlıurfa",
+      "district": "Harran",
+      "display_name": "Şanlıurfa - Harran",
+      "probability_pct": 17.4
     },
     {
       "rank": 5,
-      "province": "Aydın",
-      "district": "Sultanhisar",
-      "display_name": "Aydın - Sultanhisar",
-      "probability_pct": 11.8
+      "province": "Şanlıurfa",
+      "district": "Siverek",
+      "display_name": "Şanlıurfa - Siverek",
+      "probability_pct": 17.4
     },
     {
       "rank": 6,
-      "province": "Edirne",
-      "district": "Lalapaşa",
-      "display_name": "Edirne - Lalapaşa",
-      "probability_pct": 9.3
+      "province": "Şanlıurfa",
+      "district": "Haliliye",
+      "display_name": "Şanlıurfa - Haliliye",
+      "probability_pct": 15.6
     },
     {
       "rank": 7,
-      "province": "Burdur",
-      "district": "Karamanlı",
-      "display_name": "Burdur - Karamanlı",
-      "probability_pct": 9.3
+      "province": "Adana",
+      "district": "Bilinmiyor",
+      "display_name": "Adana",
+      "probability_pct": 14.4
     },
     {
       "rank": 8,
-      "province": "Denizli",
-      "district": "Tavas",
-      "display_name": "Denizli - Tavas",
-      "probability_pct": 6.7
+      "province": "Bursa",
+      "district": "Orhaneli",
+      "display_name": "Bursa - Orhaneli",
+      "probability_pct": 14.4
     },
     {
       "rank": 9,
-      "province": "İzmir",
-      "district": "Kınık",
-      "display_name": "İzmir - Kınık",
-      "probability_pct": 5.8
+      "province": "Mardin",
+      "district": "Ömerli",
+      "display_name": "Mardin - Ömerli",
+      "probability_pct": 14.4
     },
     {
       "rank": 10,
-      "province": "Aydın",
-      "district": "Kuyucak",
-      "display_name": "Aydın - Kuyucak",
-      "probability_pct": 4.6
+      "province": "İzmir",
+      "district": "Selçuk",
+      "display_name": "İzmir - Selçuk",
+      "probability_pct": 13.7
     }
   ]
 }
