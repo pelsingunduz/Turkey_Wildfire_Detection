@@ -1,21 +1,21 @@
 {
-  "generated_at": "2027-01-01T05:16+03:00",
+  "generated_at": "2027-01-01T15:20+03:00",
   "target_date": "2027-01-02",
   "weather_used": true,
   "regions": [
     {
       "rank": 1,
       "province": "Şanlıurfa",
-      "district": "Siverek",
-      "display_name": "Şanlıurfa - Siverek",
+      "district": "Viranşehir",
+      "display_name": "Şanlıurfa - Viranşehir",
       "probability_pct": 27.9
     },
     {
       "rank": 2,
       "province": "Şanlıurfa",
-      "district": "Viranşehir",
-      "display_name": "Şanlıurfa - Viranşehir",
-      "probability_pct": 27.9
+      "district": "Siverek",
+      "display_name": "Şanlıurfa - Siverek",
+      "probability_pct": 26.7
     },
     {
       "rank": 3,
@@ -33,23 +33,23 @@
     },
     {
       "rank": 5,
-      "province": "Diyarbakır",
-      "district": "Bismil",
-      "display_name": "Diyarbakır - Bismil",
-      "probability_pct": 21.3
+      "province": "Mardin",
+      "district": "Kızıltepe",
+      "display_name": "Mardin - Kızıltepe",
+      "probability_pct": 23.7
     },
     {
       "rank": 6,
-      "province": "Şanlıurfa",
-      "district": "Akçakale",
-      "display_name": "Şanlıurfa - Akçakale",
+      "province": "Mardin",
+      "district": "Derik",
+      "display_name": "Mardin - Derik",
       "probability_pct": 21.3
     },
     {
       "rank": 7,
-      "province": "Diyarbakır",
-      "district": "Sur",
-      "display_name": "Diyarbakır - Sur",
+      "province": "Şanlıurfa",
+      "district": "Akçakale",
+      "display_name": "Şanlıurfa - Akçakale",
       "probability_pct": 21.3
     },
     {
@@ -62,16 +62,16 @@
     {
       "rank": 9,
       "province": "Mardin",
-      "district": "Derik",
-      "display_name": "Mardin - Derik",
-      "probability_pct": 21.3
+      "district": "Ömerli",
+      "display_name": "Mardin - Ömerli",
+      "probability_pct": 12.6
     },
     {
       "rank": 10,
-      "province": "Mardin",
-      "district": "Kızıltepe",
-      "display_name": "Mardin - Kızıltepe",
-      "probability_pct": 21.3
+      "province": "Şanlıurfa",
+      "district": "Hilvan",
+      "display_name": "Şanlıurfa - Hilvan",
+      "probability_pct": 12.6
     }
   ]
 }
